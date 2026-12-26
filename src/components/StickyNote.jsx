@@ -324,7 +324,7 @@ export default function StickyNote({
                   key={t}
                   onClick={(e) => handleToggleTag(t, e)}
                   className={`text-[10px] font-bold px-2 py-1 rounded-md text-left transition-colors flex items-center justify-between ${
-                    isAttached ? 'bg-indigo-50 text-indigo-700' : 'hover:bg-slate-50 text-slate-600'
+                    isAttached ? 'bg-[#3b6750]/10 text-[#3b6750]' : 'hover:bg-slate-50 text-slate-600'
                   }`}
                 >
                   <span>{t}</span>
@@ -416,18 +416,18 @@ export default function StickyNote({
             title="Click to claim note or change author"
           >
             {note.author && note.author !== 'Anonymous' ? (
-              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-white/70 hover:bg-white text-slate-700 border border-black/10 truncate max-w-[85px] shadow-2xs group-hover/author:border-indigo-400 group-hover/author:text-indigo-700 flex items-center gap-1">
+              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-white/70 hover:bg-white text-slate-700 border border-black/10 truncate max-w-[85px] shadow-2xs group-hover/author:border-indigo-400 group-hover/author:text-[#3b6750] flex items-center gap-1">
                 <span className="truncate">{note.author}</span>
                 <span className="text-[8px] opacity-40 group-hover/author:opacity-100">✏️</span>
               </span>
             ) : (
-              <span className="text-[9px] text-slate-500 font-semibold px-1.5 py-0.5 rounded-md bg-black/5 hover:bg-white hover:text-indigo-600 border border-transparent hover:border-black/10 transition-colors flex items-center gap-1">
+              <span className="text-[9px] text-slate-500 font-semibold px-1.5 py-0.5 rounded-md bg-black/5 hover:bg-white hover:text-[#3b6750] border border-transparent hover:border-black/10 transition-colors flex items-center gap-1">
                 <span>🎭 Anonymous</span>
                 <span className="text-[8px] opacity-40">✏️</span>
               </span>
             )}
             {isPrivateWriting && isAuthor && !areNotesRevealed && (
-              <span className="text-[9px] font-bold text-indigo-700 bg-indigo-100/80 px-1 rounded-sm">
+              <span className="text-[9px] font-bold text-[#3b6750] bg-indigo-100/80 px-1 rounded-sm">
                 You
               </span>
             )}
@@ -442,7 +442,7 @@ export default function StickyNote({
             >
               <div className="text-[10px] font-semibold text-slate-400 tracking-normal px-1 pb-1 border-b border-slate-100 flex items-center justify-between">
                 <span>Note Author</span>
-                <span className="text-[9px] text-indigo-600 font-bold bg-indigo-50 px-1.5 py-0.5 rounded-full">1-Click</span>
+                <span className="text-[9px] text-[#3b6750] font-bold bg-[#3b6750]/10 px-1.5 py-0.5 rounded-full">1-Click</span>
               </div>
 
               {/* Quick Action 1: Claim as Current User */}
@@ -450,11 +450,11 @@ export default function StickyNote({
                 onClick={(e) => handleSetAuthor(currentUser?.name || 'Me', e)}
                 className={`w-full flex items-center gap-2 px-2 py-1.5 rounded-xl text-xs font-bold transition-colors text-left ${
                   note.author === (currentUser?.name || 'Me')
-                    ? 'bg-indigo-50 text-indigo-700 border border-indigo-200'
+                    ? 'bg-[#3b6750]/10 text-[#3b6750] border border-[#3b6750]/25'
                     : 'hover:bg-slate-50 text-slate-700'
                 }`}
               >
-                <UserCheck size={13} className="text-indigo-600 shrink-0" />
+                <UserCheck size={13} className="text-[#3b6750] shrink-0" />
                 <span className="truncate">Claim as <strong>{currentUser?.name || 'Me'}</strong></span>
               </button>
 
@@ -481,8 +481,8 @@ export default function StickyNote({
                       onClick={(e) => handleSetAuthor(u.name, e)}
                       className={`text-[10px] font-bold px-2 py-0.5 rounded-lg border transition-colors ${
                         note.author === u.name
-                          ? 'bg-indigo-600 text-white border-indigo-600 shadow-2xs'
-                          : 'bg-slate-50 hover:bg-indigo-50 hover:text-indigo-700 text-slate-600 border-slate-200'
+                          ? 'bg-[#3b6750] text-white border-indigo-600 shadow-2xs'
+                          : 'bg-slate-50 hover:bg-[#3b6750]/10 hover:text-[#3b6750] text-slate-600 border-slate-200'
                       }`}
                     >
                       {u.avatar} {u.name}
@@ -512,7 +512,7 @@ export default function StickyNote({
             onClick={handleVote}
             className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold transition-transform shadow-xs ${
               (note.votes || 0) > 0
-                ? 'bg-indigo-600 text-white'
+                ? 'bg-[#3b6750] text-white'
                 : 'bg-white/80 hover:bg-white text-slate-700 border border-black/5'
             }`}
             title="Vote on this sticky note (+1)"

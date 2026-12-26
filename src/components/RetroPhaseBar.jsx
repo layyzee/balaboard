@@ -146,7 +146,7 @@ export default function RetroPhaseBar({
                 }}
                 className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-xl text-xs font-bold transition-colors ${
                   isActive
-                    ? 'bg-indigo-600 text-white shadow-sm ring-2 ring-indigo-500/20 scale-105'
+                    ? 'bg-[#3b6750] text-white shadow-sm ring-2 ring-indigo-500/20 scale-105'
                     : isCompleted
                     ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
                     : 'text-slate-400 hover:text-slate-700 hover:bg-slate-100'

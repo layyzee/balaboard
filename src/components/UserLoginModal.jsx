@@ -42,7 +42,7 @@ export default function UserLoginModal({
         {/* Header */}
         <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-md">
+            <div className="w-10 h-10 rounded-2xl bg-[#3b6750] text-white flex items-center justify-center shadow-md">
               <LogIn size={20} />
             </div>
             <div>
@@ -78,7 +78,7 @@ export default function UserLoginModal({
                     }}
                     className={`flex items-center justify-between p-3 rounded-2xl border text-left transition-colors ${
                       isSelected
-                        ? 'border-indigo-500 bg-indigo-50/70 shadow-sm ring-2 ring-indigo-500/20'
+                        ? 'border-[#3b6750] bg-[#3b6750]/10/70 shadow-sm ring-2 ring-indigo-500/20'
                         : 'border-slate-200 hover:border-slate-300 hover:bg-slate-50'
                     }`}
                   >
@@ -99,7 +99,7 @@ export default function UserLoginModal({
                       </div>
                     </div>
                     {isSelected && (
-                      <div className="w-6 h-6 rounded-full bg-indigo-600 text-white flex items-center justify-center">
+                      <div className="w-6 h-6 rounded-full bg-[#3b6750] text-white flex items-center justify-center">
                         <Check size={14} />
                       </div>
                     )}
@@ -126,7 +126,7 @@ export default function UserLoginModal({
                 placeholder="e.g. Maya Chen"
                 value={customName}
                 onChange={(e) => setCustomName(e.target.value)}
-                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-indigo-500"
+                className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[#3b6750]"
               />
             </div>
 
@@ -138,7 +138,7 @@ export default function UserLoginModal({
                   placeholder="e.g. DevOps Lead"
                   value={customRole}
                   onChange={(e) => setCustomRole(e.target.value)}
-                  className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 text-sm bg-white border border-slate-300 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[#3b6750]"
                 />
               </div>
               <div>
@@ -150,7 +150,7 @@ export default function UserLoginModal({
                       type="button"
                       onClick={() => setCustomAvatar(emoji)}
                       className={`text-lg p-1.5 rounded-lg border transition-transform ${
-                        customAvatar === emoji ? 'border-indigo-500 bg-indigo-50 scale-110' : 'border-slate-200 bg-white'
+                        customAvatar === emoji ? 'border-[#3b6750] bg-[#3b6750]/10 scale-110' : 'border-slate-200 bg-white'
                       }`}
                     >
                       {emoji}
@@ -163,7 +163,7 @@ export default function UserLoginModal({
             <button
               type="submit"
               disabled={!customName.trim()}
-              className="w-full mt-2 py-2.5 px-4 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-50 text-white rounded-xl text-xs font-bold transition-colors shadow-sm"
+              className="w-full mt-2 py-2.5 px-4 bg-[#3b6750] hover:bg-[#2f5340] disabled:opacity-50 text-white rounded-xl text-xs font-bold transition-colors shadow-sm"
             >
               Sign In as {customName.trim() || 'Custom User'}
             </button>

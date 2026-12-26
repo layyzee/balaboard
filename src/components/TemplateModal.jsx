@@ -48,7 +48,7 @@ export default function TemplateModal({ isOpen, onClose, currentTemplateId, onSe
                 }}
                 className={`flex flex-col p-4 rounded-2xl border-2 transition-colors cursor-pointer group text-left ${
                   isSelected
-                    ? 'border-indigo-600 bg-indigo-50/40 shadow-sm'
+                    ? 'border-indigo-600 bg-[#3b6750]/10/40 shadow-sm'
                     : 'border-slate-200 hover:border-slate-400 hover:shadow-md bg-white'
                 }`}
               >
@@ -62,7 +62,7 @@ export default function TemplateModal({ isOpen, onClose, currentTemplateId, onSe
                     </span>
                   </div>
                   {isSelected && (
-                    <div className="w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center">
+                    <div className="w-5 h-5 rounded-full bg-[#3b6750] text-white flex items-center justify-center">
                       <Check size={12} />
                     </div>
                   )}

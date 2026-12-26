@@ -75,7 +75,7 @@ export const TEMPLATES = {
     teamSize: '3-10 people',
     description: 'The standard 4-quadrant agile retrospective. Fast, direct, and focused on quick improvements.',
     icon: 'Zap',
-    badgeColor: 'bg-indigo-500/10 text-indigo-600 border-indigo-500/20',
+    badgeColor: 'bg-indigo-500/10 text-[#3b6750] border-[#3b6750]/20',
     zones: [
       {
         id: 'went-well',
@@ -397,7 +397,7 @@ export const TEMPLATES = {
         y: 100,
         width: 480,
         height: 380,
-        color: 'border-indigo-300 bg-indigo-50/70 text-indigo-900',
+        color: 'border-indigo-300 bg-[#3b6750]/10/70 text-indigo-900',
         headerBg: 'bg-indigo-100/90 text-indigo-800',
         stickyColor: 'purple'
       },
@@ -485,7 +485,7 @@ export const TEMPLATES = {
         y: 100,
         width: 360,
         height: 700,
-        color: 'border-indigo-300 bg-indigo-50/60 text-indigo-900',
+        color: 'border-indigo-300 bg-[#3b6750]/10 text-indigo-900',
         headerBg: 'bg-indigo-100/90 text-indigo-800',
         stickyColor: 'purple'
       },

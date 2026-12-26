@@ -58,7 +58,7 @@ export default function Minimap({
       <button
         onClick={onToggleGrid}
         className={`p-1.5 rounded-lg transition-colors ${
-          showGrid ? 'bg-slate-100 text-indigo-600' : 'text-slate-400 hover:bg-slate-100'
+          showGrid ? 'bg-slate-100 text-[#3b6750]' : 'text-slate-400 hover:bg-slate-100'
         }`}
         title="Toggle Dot Grid Pattern"
       >

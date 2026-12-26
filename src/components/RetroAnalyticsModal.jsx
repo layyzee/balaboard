@@ -173,7 +173,7 @@ export default function RetroAnalyticsModal({
             </div>
 
             <div className="text-right shrink-0">
-              <span className="text-2xl font-semibold text-indigo-700 block">
+              <span className="text-2xl font-semibold text-[#3b6750] block">
                 {sentimentScore}%
               </span>
               <span className="text-[10px] text-slate-500 font-bold uppercase">
@@ -185,15 +185,15 @@ export default function RetroAnalyticsModal({
           {/* 4 Pillars Metric Cards */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             {/* Card 1: Sentiment */}
-            <div className="p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-100 flex flex-col justify-between">
-              <div className="flex items-center justify-between text-indigo-600 mb-2">
+            <div className="p-3.5 rounded-2xl bg-[#3b6750]/10 border border-indigo-100 flex flex-col justify-between">
+              <div className="flex items-center justify-between text-[#3b6750] mb-2">
                 <TrendingUp size={16} />
                 <span className="text-[10px] font-bold tracking-normal">Sentiment</span>
               </div>
               <div className="text-xl font-semibold text-indigo-950">
                 {positivePercent}%
               </div>
-              <span className="text-[10px] text-indigo-700/80 font-medium mt-1">
+              <span className="text-[10px] text-[#3b6750]/80 font-medium mt-1">
                 Positive Momentum
               </span>
             </div>
@@ -313,7 +313,7 @@ export default function RetroAnalyticsModal({
                           <ExternalLink size={9} />
                         </a>
                       )}
-                      <span className="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 font-bold text-xs">
+                      <span className="px-2 py-0.5 rounded-full bg-[#3b6750]/10 text-[#3b6750] font-bold text-xs">
                         {note.votes || 0} votes
                       </span>
                     </div>
@@ -338,7 +338,7 @@ export default function RetroAnalyticsModal({
             </button>
             <button
               onClick={handleCopyExecutiveReport}
-              className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md flex items-center gap-1.5 transition-colors"
+              className="px-4 py-2 rounded-xl bg-[#3b6750] hover:bg-[#2f5340] text-white font-bold text-xs shadow-md flex items-center gap-1.5 transition-colors"
             >
               {copiedReport ? <Check size={14} className="text-emerald-300" /> : <Copy size={14} />}
               <span>{copiedReport ? 'Report Copied to Clipboard!' : 'Copy Executive Report (Markdown)'}</span>

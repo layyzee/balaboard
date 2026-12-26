@@ -64,7 +64,7 @@ export default function RecruiterSandboxModal({
       <div className="bg-white rounded-2xl shadow-sm border border-slate-200/90 w-full max-w-2xl overflow-hidden flex flex-col max-h-[95vh] animate-scaleUp">
         
         {/* Top Header Banner with Gradient */}
-        <div className="relative px-6 py-5 bg-indigo-600 text-white overflow-hidden">
+        <div className="relative px-6 py-5 bg-[#3b6750] text-white overflow-hidden">
           <div className="absolute -right-8 -top-8 w-36 h-36 bg-white/10 rounded-full blur-2xl pointer-events-none" />
           
           <div className="flex items-start justify-between relative z-10">
@@ -145,7 +145,7 @@ export default function RecruiterSandboxModal({
 
               <button
                 onClick={handleLaunchDemo}
-                className="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:from-amber-600 hover:to-orange-600 text-white font-bold text-xs shadow-md flex items-center justify-center gap-1.5 transition-transform"
+                className="w-full py-2.5 px-3 rounded-xl bg-[#3b6750] hover:from-amber-600 hover:to-orange-600 text-white font-bold text-xs shadow-md flex items-center justify-center gap-1.5 transition-transform"
               >
                 <span>Launch Recruiter Sandbox</span>
                 <Rocket size={13} />
@@ -155,11 +155,11 @@ export default function RecruiterSandboxModal({
             {/* OPTION 2: CLEAN AGILE TEAM ROOM */}
             <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-sm transition-colors flex flex-col justify-between space-y-4 group">
               <div className="space-y-2.5">
-                <div className="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center">
-                  <Layers size={18} className="text-indigo-600" />
+                <div className="w-9 h-9 rounded-xl bg-[#3b6750]/10 text-[#3b6750] flex items-center justify-center">
+                  <Layers size={18} className="text-[#3b6750]" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm text-slate-800 group-hover:text-indigo-700 transition-colors">
+                  <h3 className="font-bold text-sm text-slate-800 group-hover:text-[#3b6750] transition-colors">
                     Start Blank Agile Room
                   </h3>
                   <p className="text-[11px] text-slate-500 leading-relaxed mt-1">
@@ -185,7 +185,7 @@ export default function RecruiterSandboxModal({
 
               <button
                 onClick={handleStartClean}
-                className="w-full py-2.5 px-3 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-xs border border-indigo-200/80 flex items-center justify-center gap-1.5 transition-colors"
+                className="w-full py-2.5 px-3 rounded-xl bg-[#3b6750]/10 hover:bg-[#3b6750]/15 text-[#3b6750] font-bold text-xs border border-[#3b6750]/25/80 flex items-center justify-center gap-1.5 transition-colors"
               >
                 <span>Create Clean Team Room</span>
                 <ArrowRight size={13} />
@@ -203,7 +203,7 @@ export default function RecruiterSandboxModal({
                   value={customRoomInput}
                   onChange={(e) => setCustomRoomInput(e.target.value)}
                   placeholder="Or join specific room (e.g. sprint-25, payments)..."
-                  className="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:bg-white transition-colors"
+                  className="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#3b6750] focus:bg-white transition-colors"
                 />
               </div>
               <button
@@ -223,7 +223,7 @@ export default function RecruiterSandboxModal({
                 type="checkbox"
                 checked={dontShowAgain}
                 onChange={(e) => setDontShowAgain(e.target.checked)}
-                className="rounded border-slate-300 text-indigo-600 focus:ring-0"
+                className="rounded border-slate-300 text-[#3b6750] focus:ring-0"
               />
               <span>Don't show this welcome screen on startup</span>
             </label>

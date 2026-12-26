@@ -196,7 +196,7 @@ export default function IntegrationsModal({
             onClick={() => setActiveTab('slack')}
             className={`flex items-center gap-2 pb-3 px-3 text-xs font-bold border-b-2 transition-colors ${
               activeTab === 'slack'
-                ? 'border-indigo-600 text-indigo-600'
+                ? 'border-indigo-600 text-[#3b6750]'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -207,7 +207,7 @@ export default function IntegrationsModal({
             onClick={() => setActiveTab('jira')}
             className={`flex items-center gap-2 pb-3 px-3 text-xs font-bold border-b-2 transition-colors ${
               activeTab === 'jira'
-                ? 'border-indigo-600 text-indigo-600'
+                ? 'border-indigo-600 text-[#3b6750]'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -218,7 +218,7 @@ export default function IntegrationsModal({
             onClick={() => setActiveTab('github')}
             className={`flex items-center gap-2 pb-3 px-3 text-xs font-bold border-b-2 transition-colors ${
               activeTab === 'github'
-                ? 'border-indigo-600 text-indigo-600'
+                ? 'border-indigo-600 text-[#3b6750]'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -240,7 +240,7 @@ export default function IntegrationsModal({
                   placeholder="https://hooks.slack.com/services/T.../B.../..."
                   value={slackWebhookUrl}
                   onChange={(e) => setSlackWebhookUrl(e.target.value)}
-                  className="w-full px-3 py-2 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[#3b6750]"
                 />
                 <p className="text-[11px] text-slate-400 mt-1">
                   Create an Incoming Webhook in your Slack App Directory to post to your retro channel.
@@ -293,7 +293,7 @@ export default function IntegrationsModal({
                 <span className="text-xs font-bold text-slate-700">Jira Wiki Markup Format</span>
                 <button
                   onClick={handleCopyJira}
-                  className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors"
+                  className="px-3 py-1.5 bg-[#3b6750]/10 hover:bg-[#3b6750]/15 text-[#3b6750] rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors"
                 >
                   {copiedJira ? <Check size={14} /> : <Copy size={14} />}
                   <span>{copiedJira ? 'Copied!' : 'Copy for Jira'}</span>
@@ -315,7 +315,7 @@ export default function IntegrationsModal({
                 <span className="text-xs font-bold text-slate-700">GitHub Markdown Format</span>
                 <button
                   onClick={handleCopyGithub}
-                  className="px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors"
+                  className="px-3 py-1.5 bg-[#3b6750]/10 hover:bg-[#3b6750]/15 text-[#3b6750] rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors"
                 >
                   {copiedGithub ? <Check size={14} /> : <Copy size={14} />}
                   <span>{copiedGithub ? 'Copied!' : 'Copy for GitHub'}</span>

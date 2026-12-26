@@ -97,7 +97,7 @@ export default function PreRetroSetupModal({
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-lg font-bold text-slate-800">Miro Retrospective Hub</h1>
-                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-[#3b6750]">
                   Pre-Meeting Setup
                 </span>
               </div>
@@ -128,7 +128,7 @@ export default function PreRetroSetupModal({
                   placeholder="Search Miro retro templates (e.g. Sailboat, Start Stop, 4Ls, DAKI)..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-indigo-500"
+                  className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[#3b6750]"
                 />
               </div>
 
@@ -181,7 +181,7 @@ export default function PreRetroSetupModal({
                       {/* Title & Icon */}
                       <div className="flex items-start gap-2.5 mb-2">
                         <div className={`p-2 rounded-xl transition-colors ${
-                          isSelected ? 'bg-indigo-600 text-white' : 'bg-slate-100 text-slate-700 group-hover:bg-slate-200'
+                          isSelected ? 'bg-[#3b6750] text-white' : 'bg-slate-100 text-slate-700 group-hover:bg-slate-200'
                         }`}>
                           <IconComponent size={18} />
                         </div>
@@ -207,7 +207,7 @@ export default function PreRetroSetupModal({
                       </div>
 
                       {isSelected && (
-                        <div className="mt-3 flex items-center gap-1.5 text-xs font-bold text-indigo-600">
+                        <div className="mt-3 flex items-center gap-1.5 text-xs font-bold text-[#3b6750]">
                           <Check size={14} />
                           <span>Selected Template</span>
                         </div>
@@ -241,7 +241,7 @@ export default function PreRetroSetupModal({
                   value={meetingTitle}
                   onChange={(e) => setMeetingTitle(e.target.value)}
                   placeholder="e.g. Sprint 24 Retrospective"
-                  className="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-indigo-500"
+                  className="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[#3b6750]"
                 />
               </div>
 
@@ -298,7 +298,7 @@ export default function PreRetroSetupModal({
                     type="checkbox"
                     checked={isPrivateMode}
                     onChange={(e) => setIsPrivateMode(e.target.checked)}
-                    className="mt-0.5 rounded-sm text-indigo-600 focus:ring-indigo-500"
+                    className="mt-0.5 rounded-sm text-[#3b6750] focus:ring-[#3b6750]"
                   />
                   <div>
                     <div className="flex items-center gap-1.5">
@@ -317,7 +317,7 @@ export default function PreRetroSetupModal({
                     type="checkbox"
                     checked={enableIcebreaker}
                     onChange={(e) => setEnableIcebreaker(e.target.checked)}
-                    className="mt-0.5 rounded-sm text-indigo-600 focus:ring-indigo-500"
+                    className="mt-0.5 rounded-sm text-[#3b6750] focus:ring-[#3b6750]"
                   />
                   <div>
                     <div className="flex items-center gap-1.5">
@@ -352,7 +352,7 @@ export default function PreRetroSetupModal({
             <div className="pt-4 border-t border-slate-100">
               <button
                 onClick={handleLaunch}
-                className="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl text-xs font-bold shadow-sm flex items-center justify-center gap-2 transition-colors"
+                className="w-full py-3 px-4 bg-[#3b6750] hover:bg-[#2f5340] text-white rounded-2xl text-xs font-bold shadow-sm flex items-center justify-center gap-2 transition-colors"
               >
                 <span>Launch {selectedTemplate.title.split('(')[0]}</span>
                 <ArrowRight size={16} />

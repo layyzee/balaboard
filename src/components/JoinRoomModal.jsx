@@ -104,7 +104,7 @@ export default function JoinRoomModal({
                     setName(e.target.value);
                     setSelectedPreset(null);
                   }}
-                  className="w-full pl-3.5 pr-10 py-2.5 text-sm font-medium bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-colors text-slate-800 placeholder:text-slate-400"
+                  className="w-full pl-3.5 pr-10 py-2.5 text-sm font-medium bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white focus:outline-hidden focus:ring-2 focus:ring-[#3b6750] focus:border-[#3b6750] transition-colors text-slate-800 placeholder:text-slate-400"
                 />
                 <User size={16} className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
               </div>
@@ -125,8 +125,8 @@ export default function JoinRoomModal({
                       onClick={() => handleSelectPreset(user)}
                       className={`text-xs font-bold px-2.5 py-1.5 rounded-xl border transition-colors flex items-center gap-1.5 ${
                         isChosen
-                          ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm scale-105'
-                          : 'bg-slate-50 hover:bg-indigo-50 hover:text-indigo-700 text-slate-700 border-slate-200'
+                          ? 'bg-[#3b6750] text-white border-indigo-600 shadow-sm scale-105'
+                          : 'bg-slate-50 hover:bg-[#3b6750]/10 hover:text-[#3b6750] text-slate-700 border-slate-200'
                       }`}
                     >
                       <span>{user.avatar}</span>
@@ -141,7 +141,7 @@ export default function JoinRoomModal({
             <button
               type="submit"
               disabled={!name.trim()}
-              className="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-2xl text-xs font-semibold transition-colors shadow-sm flex items-center justify-center gap-2"
+              className="w-full py-3 px-4 bg-[#3b6750] hover:bg-[#2f5340] disabled:opacity-40 disabled:cursor-not-allowed text-white rounded-2xl text-xs font-semibold transition-colors shadow-sm flex items-center justify-center gap-2"
             >
               <span>Join Retrospective</span>
               <ArrowRight size={14} />

@@ -41,7 +41,7 @@ export default function ShareBoardModal({
         {/* Header */}
         <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-md">
+            <div className="w-10 h-10 rounded-2xl bg-[#3b6750] text-white flex items-center justify-center shadow-md">
               <Share2 size={20} />
             </div>
             <div>
@@ -71,7 +71,7 @@ export default function ShareBoardModal({
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-xs font-bold text-slate-700 tracking-normal">
-                {isLocal ? <Wifi size={14} className="text-indigo-600" /> : <Globe size={14} className="text-indigo-600" />}
+                {isLocal ? <Wifi size={14} className="text-[#3b6750]" /> : <Globe size={14} className="text-[#3b6750]" />}
                 <span>{isLocal ? 'Local Network Link' : 'Public Cloud Collaboration Link'}</span>
               </div>
               <span className="text-[11px] text-emerald-600 font-semibold flex items-center gap-1">
@@ -92,7 +92,7 @@ export default function ShareBoardModal({
                 className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors shadow-xs ${
                   copiedLink
                     ? 'bg-emerald-600 text-white'
-                    : 'bg-indigo-600 hover:bg-indigo-700 text-white'
+                    : 'bg-[#3b6750] hover:bg-[#2f5340] text-white'
                 }`}
               >
                 {copiedLink ? <Check size={14} /> : <Copy size={14} />}
@@ -108,11 +108,11 @@ export default function ShareBoardModal({
 
           {/* Cloud Status Banner */}
           {!isLocal && (
-            <div className="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-200/60 flex items-start gap-2.5">
-              <ShieldCheck size={16} className="text-indigo-600 shrink-0 mt-0.5" />
+            <div className="p-3.5 rounded-2xl bg-[#3b6750]/10/70 border border-[#3b6750]/25 flex items-start gap-2.5">
+              <ShieldCheck size={16} className="text-[#3b6750] shrink-0 mt-0.5" />
               <div className="text-xs text-indigo-900">
                 <span className="font-bold block mb-0.5">Global Real-Time Mesh Active ($0.00 Hosting)</span>
-                <p className="text-[11px] text-indigo-700/80 leading-relaxed">
+                <p className="text-[11px] text-[#3b6750]/80 leading-relaxed">
                   Every participant joining this URL is connected to the live Render WebSocket server. Sticky notes, votes, timers, live cursors, and action items update across all screens instantly.
                 </p>
               </div>
@@ -146,8 +146,8 @@ export default function ShareBoardModal({
           {/* Room Details */}
           <div className="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs">
             <div className="flex items-center gap-2 text-slate-800 font-semibold">
-              <Users size={15} className="text-indigo-600" />
-              <span>Room ID: <strong className="font-mono text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-200/60">{roomId}</strong></span>
+              <Users size={15} className="text-[#3b6750]" />
+              <span>Room ID: <strong className="font-mono text-[#3b6750] bg-[#3b6750]/10 px-2 py-0.5 rounded-md border border-[#3b6750]/25">{roomId}</strong></span>
             </div>
             <span className="text-[11px] text-emerald-700 font-semibold flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />

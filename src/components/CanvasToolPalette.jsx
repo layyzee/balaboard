@@ -48,7 +48,7 @@ export default function CanvasToolPalette({
         }}
         className={`p-2 rounded-xl text-xs font-bold transition-colors ${
           activeTool === 'select'
-            ? 'bg-indigo-600 text-white shadow-sm'
+            ? 'bg-[#3b6750] text-white shadow-sm'
             : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
         }`}
         title="Select & Pan Tool (V)"
@@ -66,7 +66,7 @@ export default function CanvasToolPalette({
           }}
           className={`p-2 rounded-xl text-xs font-bold transition-colors relative ${
             activeTool === 'pen'
-              ? 'bg-indigo-600 text-white shadow-sm'
+              ? 'bg-[#3b6750] text-white shadow-sm'
               : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
           }`}
           title="Freehand Pen Sketch Tool (P)"
@@ -88,7 +88,7 @@ export default function CanvasToolPalette({
         }}
         className={`p-2 rounded-xl text-xs font-bold transition-colors ${
           activeTool === 'highlighter'
-            ? 'bg-indigo-600 text-white shadow-sm'
+            ? 'bg-[#3b6750] text-white shadow-sm'
             : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
         }`}
         title="Highlighter Tool (H)"
@@ -121,7 +121,7 @@ export default function CanvasToolPalette({
         }}
         className={`p-2 rounded-xl text-xs font-bold transition-colors relative ${
           activeTool === 'connector'
-            ? 'bg-indigo-600 text-white shadow-sm animate-pulse'
+            ? 'bg-[#3b6750] text-white shadow-sm animate-pulse'
             : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
         }`}
         title="Connector Arrow: Click first note, then second note to link them"
@@ -151,7 +151,7 @@ export default function CanvasToolPalette({
           playSound('pop');
           onOpenAiModal();
         }}
-        className="p-2 rounded-xl bg-indigo-600 hover:from-indigo-600 hover:to-purple-700 text-white shadow-md transition-transform"
+        className="p-2 rounded-xl bg-[#3b6750] hover:from-indigo-600 hover:to-purple-700 text-white shadow-md transition-transform"
         title="BalaBoard AI: Sprint theme synthesis & SMART Action Items"
       >
         <Sparkles size={18} />

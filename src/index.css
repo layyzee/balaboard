@@ -3,9 +3,17 @@
 @tailwind utilities;
 
 :root {
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  color: #0f172a;
+  font-family: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
+  color: #171c23;
   background-color: #f8fafc;
+}
+
+.font-editorial {
+  font-family: 'Newsreader', Georgia, serif;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
 }
 
 /* Handwritten font for realistic sticky note look */
@@ -25,9 +33,9 @@
   will-change: transform;
 }
 
-/* Quiet keyboard focus ring */
+/* Quiet keyboard focus ring matching portfolio forest accent */
 :focus-visible {
-  outline: 2px solid #4f46e5;
+  outline: 2px solid #3b6750;
   outline-offset: 2px;
 }
 

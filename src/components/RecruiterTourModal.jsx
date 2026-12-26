@@ -177,7 +177,7 @@ export default function RecruiterTourModal({
         {/* Card Header */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-xl shadow-md shadow-orange-500/20">
+            <div className="w-10 h-10 rounded-2xl bg-[#3b6750] text-white flex items-center justify-center text-xl shadow-md shadow-orange-500/20">
               {currentTourStep.icon}
             </div>
             <div>
@@ -205,7 +205,7 @@ export default function RecruiterTourModal({
 
         {/* Step Content */}
         <div className="space-y-2 text-xs">
-          <p className="font-semibold text-indigo-700 text-[11px]">
+          <p className="font-semibold text-[#3b6750] text-[11px]">
             {currentTourStep.subtitle}
           </p>
           <p className="text-slate-600 leading-relaxed text-xs">
@@ -217,7 +217,7 @@ export default function RecruiterTourModal({
         <div className="pt-1">
           <button
             onClick={handleTriggerAction}
-            className="w-full py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md flex items-center justify-center gap-2 transition-transform"
+            className="w-full py-2.5 rounded-2xl bg-[#3b6750] hover:bg-[#2f5340] text-white font-bold text-xs shadow-md flex items-center justify-center gap-2 transition-transform"
           >
             <Sparkles size={14} className="text-amber-300 animate-spin" />
             <span>{currentTourStep.actionText}</span>
@@ -247,7 +247,7 @@ export default function RecruiterTourModal({
                 }}
                 className={`h-2 rounded-full transition-colors ${
                   i === currentStepIndex
-                    ? 'w-6 bg-indigo-600'
+                    ? 'w-6 bg-[#3b6750]'
                     : 'w-2 bg-slate-200 hover:bg-slate-300'
                 }`}
                 title={`Go to Step ${i + 1}`}
