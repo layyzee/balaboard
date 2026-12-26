@@ -276,6 +276,102 @@ export default function Canvas({
           </div>
         )}
 
+        {/* Hot Air Balloon Illustrated Sky Scene */}
+        {template?.id === 'hotAirBalloon' && (
+          <div
+            style={{ transform: 'translate(40px, 40px)', width: '1300px', height: '720px' }}
+            className="absolute pointer-events-none select-none overflow-hidden rounded-3xl"
+            aria-hidden="true"
+          >
+            <svg width="1300" height="720" viewBox="0 0 1300 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="1300" height="720" fill="#F0F9FF" opacity="0.55" />
+              {/* Soft clouds */}
+              <g fill="#FFFFFF" opacity="0.85">
+                <ellipse cx="260" cy="180" rx="90" ry="30" />
+                <ellipse cx="1020" cy="150" rx="110" ry="34" />
+                <ellipse cx="1040" cy="540" rx="120" ry="36" fill="#DDD6FE" opacity="0.5" />
+              </g>
+              {/* Sun */}
+              <circle cx="1110" cy="110" r="50" fill="#FDE68A" opacity="0.65" />
+              {/* Hot Air Balloon Centerpiece */}
+              <g transform="translate(520, 120)">
+                <ellipse cx="130" cy="160" rx="115" ry="125" fill="#F97316" opacity="0.72" />
+                <path d="M130 35 Q185 160 130 285 Q75 160 130 35 Z" fill="#FDE047" opacity="0.8" />
+                <path d="M130 35 Q148 160 130 285 Q112 160 130 35 Z" fill="#0EA5E9" opacity="0.65" />
+                <line x1="98" y1="278" x2="110" y2="335" stroke="#475569" strokeWidth="3" />
+                <line x1="162" y1="278" x2="150" y2="335" stroke="#475569" strokeWidth="3" />
+                <rect x="98" y="335" width="64" height="46" rx="8" fill="#92400E" opacity="0.75" />
+                {/* Sandbags */}
+                <circle cx="88" cy="390" r="14" fill="#F43F5E" opacity="0.6" />
+                <circle cx="172" cy="390" r="14" fill="#F43F5E" opacity="0.6" />
+              </g>
+            </svg>
+          </div>
+        )}
+
+        {/* Mountain Climber Illustrated Alpine Scene */}
+        {template?.id === 'mountainClimber' && (
+          <div
+            style={{ transform: 'translate(40px, 40px)', width: '1300px', height: '720px' }}
+            className="absolute pointer-events-none select-none overflow-hidden rounded-3xl"
+            aria-hidden="true"
+          >
+            <svg width="1300" height="720" viewBox="0 0 1300 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="1300" height="720" fill="#ECFDF5" opacity="0.45" />
+              <circle cx="1050" cy="115" r="48" fill="#FDE68A" opacity="0.55" />
+              {/* Distant peak */}
+              <polygon points="180,680 460,260 740,680" fill="#CBD5E1" opacity="0.45" />
+              {/* Main alpine peak */}
+              <polygon points="340,680 650,180 960,680" fill="#10B981" opacity="0.32" />
+              <polygon points="560,325 650,180 740,325 695,305 650,335 605,305" fill="#FFFFFF" opacity="0.85" />
+              {/* Summit flag */}
+              <line x1="650" y1="180" x2="650" y2="115" stroke="#0F172A" strokeWidth="4" />
+              <polygon points="650,115 710,132 650,150" fill="#177354" />
+              {/* Dotted climb path */}
+              <path d="M410 660 Q540 500 590 410 T650 205" stroke="#0F172A" strokeWidth="3" strokeDasharray="8 7" opacity="0.35" />
+            </svg>
+          </div>
+        )}
+
+        {/* Speed Car Open-Road Illustrated Scene */}
+        {template?.id === 'speedCar' && (
+          <div
+            style={{ transform: 'translate(40px, 40px)', width: '1300px', height: '720px' }}
+            className="absolute pointer-events-none select-none overflow-hidden rounded-3xl"
+            aria-hidden="true"
+          >
+            <svg width="1300" height="720" viewBox="0 0 1300 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="0" y="0" width="1300" height="720" fill="#F8FAFC" opacity="0.7" />
+              {/* Road band across center */}
+              <rect x="0" y="340" width="1300" height="110" fill="#334155" opacity="0.14" />
+              <line x1="0" y1="395" x2="1300" y2="395" stroke="#F59E0B" strokeWidth="4" strokeDasharray="24 20" opacity="0.55" />
+              {/* Parachute (left drag) */}
+              <path d="M470 365 C430 305 360 305 360 395 C360 485 430 485 470 425" fill="#F43F5E" opacity="0.45" />
+              <line x1="470" y1="365" x2="560" y2="395" stroke="#475569" strokeWidth="2" />
+              <line x1="470" y1="425" x2="560" y2="395" stroke="#475569" strokeWidth="2" />
+              {/* Race car */}
+              <g transform="translate(550, 345)">
+                <rect x="0" y="24" width="190" height="44" rx="16" fill="#177354" opacity="0.85" />
+                <path d="M40 26 L75 0 H135 L165 26 Z" fill="#38BDF8" opacity="0.7" />
+                <circle cx="42" cy="70" r="18" fill="#0F172A" />
+                <circle cx="148" cy="70" r="18" fill="#0F172A" />
+                <circle cx="42" cy="70" r="7" fill="#E5DCBD" />
+                <circle cx="148" cy="70" r="7" fill="#E5DCBD" />
+              </g>
+              {/* Checkered flag marker on right */}
+              <g transform="translate(880, 315)" opacity="0.55">
+                <line x1="0" y1="0" x2="0" y2="110" stroke="#0F172A" strokeWidth="4" />
+                <rect x="0" y="0" width="52" height="36" fill="#0F172A" />
+                <rect x="0" y="0" width="17" height="12" fill="#FFFFFF" />
+                <rect x="34" y="0" width="18" height="12" fill="#FFFFFF" />
+                <rect x="17" y="12" width="17" height="12" fill="#FFFFFF" />
+                <rect x="0" y="24" width="17" height="12" fill="#FFFFFF" />
+                <rect x="34" y="24" width="18" height="12" fill="#FFFFFF" />
+              </g>
+            </svg>
+          </div>
+        )}
+
         {/* Fishbone / Ishikawa Spine Diagram Backdrop */}
         {template?.id === 'fishbone' && (
           <div

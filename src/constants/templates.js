@@ -966,5 +966,59 @@ export const TEMPLATES = {
       { id: "wa-commit", title: "Shared Commitments", subtitle: "Agreements everyone signs off to uphold", x: 1322, y: 100, width: 390, height: 580, color: "border-[#c4dfd3] bg-[#f0f7f4]/60 text-[#1e3a2d]", headerBg: "bg-[#f0f7f4] text-[#1e3a2d]", stickyColor: "green" }
     ],
     defaultStickyNotes: []
+  },
+  hotAirBalloon: {
+    id: "hotAirBalloon",
+    title: "Hot Air Balloon",
+    category: "Visual & Metaphor",
+    badge: "Illustrated",
+    recommendedTime: "35 mins",
+    teamSize: "3-12 people",
+    description: "Spot what lifts the team higher, what sunny skies lie ahead, what sandbags weigh you down, and which storm clouds to watch.",
+    icon: "Cloud",
+    badgeColor: "bg-sky-500/10 text-sky-700 border-sky-200",
+    zones: [
+      { id: "hab-air", title: "Hot Air (Lifting Us)", subtitle: "Energy, wins, and habits pushing us up", x: 60, y: 90, width: 380, height: 270, color: "border-orange-300 bg-orange-50/80 text-orange-950", headerBg: "bg-orange-100 text-orange-900", stickyColor: "orange" },
+      { id: "hab-sky", title: "Sunny Skies (Ahead)", subtitle: "Opportunities and bright outcomes coming", x: 920, y: 90, width: 380, height: 270, color: "border-sky-300 bg-sky-50/80 text-sky-950", headerBg: "bg-sky-100 text-sky-900", stickyColor: "blue" },
+      { id: "hab-bags", title: "Sandbags (Weight)", subtitle: "Blockers, toil, and friction slowing ascent", x: 60, y: 450, width: 380, height: 270, color: "border-rose-300 bg-rose-50/80 text-rose-950", headerBg: "bg-rose-100 text-rose-900", stickyColor: "pink" },
+      { id: "hab-storm", title: "Storm Clouds (Risks)", subtitle: "Upcoming uncertainties to prepare for", x: 920, y: 450, width: 380, height: 270, color: "border-violet-300 bg-violet-50/80 text-violet-950", headerBg: "bg-violet-100 text-violet-900", stickyColor: "purple" }
+    ],
+    defaultStickyNotes: []
+  },
+  mountainClimber: {
+    id: "mountainClimber",
+    title: "Mountain Climber",
+    category: "Visual & Metaphor",
+    badge: "Illustrated",
+    recommendedTime: "40 mins",
+    teamSize: "4-12 people",
+    description: "Map your sprint climb: celebrate the summit goal, credit your climbing gear, call out steep cliffs, and plan the next basecamp.",
+    icon: "TrendingUp",
+    badgeColor: "bg-emerald-500/10 text-emerald-700 border-emerald-200",
+    zones: [
+      { id: "mc-summit", title: "The Summit (Goal)", subtitle: "What reaching peak success looks like", x: 470, y: 60, width: 400, height: 230, color: "border-emerald-300 bg-emerald-50/80 text-emerald-950", headerBg: "bg-emerald-100 text-emerald-900", stickyColor: "green" },
+      { id: "mc-gear", title: "Climbing Gear", subtitle: "Tools, teamwork, and habits that helped", x: 60, y: 260, width: 370, height: 260, color: "border-sky-300 bg-sky-50/80 text-sky-950", headerBg: "bg-sky-100 text-sky-900", stickyColor: "blue" },
+      { id: "mc-cliffs", title: "Steep Cliffs", subtitle: "Hard obstacles and surprises on the climb", x: 930, y: 260, width: 370, height: 260, color: "border-rose-300 bg-rose-50/80 text-rose-950", headerBg: "bg-rose-100 text-rose-900", stickyColor: "pink" },
+      { id: "mc-camp", title: "Next Basecamp", subtitle: "Action items before our next ascent", x: 470, y: 490, width: 400, height: 230, color: "border-amber-300 bg-amber-50/80 text-amber-950", headerBg: "bg-amber-100 text-amber-900", stickyColor: "yellow" }
+    ],
+    defaultStickyNotes: []
+  },
+  speedCar: {
+    id: "speedCar",
+    title: "Speed Car",
+    category: "Visual & Metaphor",
+    badge: "Illustrated",
+    recommendedTime: "30 mins",
+    teamSize: "3-10 people",
+    description: "A fast, energetic metaphor: what turbocharged delivery, what parachute dragged velocity, roadblocks ahead, and the finish line.",
+    icon: "Zap",
+    badgeColor: "bg-amber-500/10 text-amber-700 border-amber-200",
+    zones: [
+      { id: "sc-engine", title: "Turbo Engine", subtitle: "What accelerated delivery this sprint", x: 60, y: 110, width: 380, height: 270, color: "border-emerald-300 bg-emerald-50/80 text-emerald-950", headerBg: "bg-emerald-100 text-emerald-900", stickyColor: "green" },
+      { id: "sc-finish", title: "Finish Line", subtitle: "Next sprint goal & target outcome", x: 920, y: 110, width: 380, height: 270, color: "border-sky-300 bg-sky-50/80 text-sky-950", headerBg: "bg-sky-100 text-sky-900", stickyColor: "blue" },
+      { id: "sc-chute", title: "Parachute (Drag)", subtitle: "What slowed the car down", x: 60, y: 450, width: 380, height: 270, color: "border-rose-300 bg-rose-50/80 text-rose-950", headerBg: "bg-rose-100 text-rose-900", stickyColor: "pink" },
+      { id: "sc-road", title: "Roadblocks Ahead", subtitle: "Risks, potholes, and dependencies", x: 920, y: 450, width: 380, height: 270, color: "border-amber-300 bg-amber-50/80 text-amber-950", headerBg: "bg-amber-100 text-amber-900", stickyColor: "yellow" }
+    ],
+    defaultStickyNotes: []
   }
 };
