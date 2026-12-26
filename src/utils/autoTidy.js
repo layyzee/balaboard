@@ -3,8 +3,8 @@
 export function autoTidyNotesIntoZones(notes = [], zones = []) {
   if (!zones.length || !notes.length) return { notes, zoneHeights: {} };
 
-  const HEADER_OFFSET = 92;
-  const FOOTER_PADDING = 56;
+  const HEADER_OFFSET = 46;
+  const FOOTER_PADDING = 36;
   const PAD_X = 20;
   const GAP_X = 16;
   const GAP_Y = 16;
