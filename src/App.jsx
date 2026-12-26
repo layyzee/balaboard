@@ -962,6 +962,16 @@ export default function App() {
         onToggleActionItem={handleToggleActionItem}
         onDeleteActionItem={handleDeleteActionItem}
         onConvertNoteToAction={handleConvertNoteToAction}
+        onStartNextSprint={() => {
+          const carried = actionItems.filter(a => !a.completed);
+          setActionItems(carried);
+          sendActionItemsUpdate(carried);
+          setStickyNotes([]);
+          sendNotesBatch([]);
+          setDrawings([]);
+          sendDrawingsClear();
+          playSound('reveal');
+        }}
         onOpenJiraModal={handleOpenJiraModal}
       />
 

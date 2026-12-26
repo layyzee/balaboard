@@ -47,8 +47,17 @@ export default function StickyNote({
     onUpdate(note.id, { text });
   };
 
+  const VOTE_BUDGET = 5;
+
   const handleVote = (e) => {
     e.stopPropagation();
+    const used = Number(localStorage.getItem('balaboard_votes_used') || '0');
+    if (used >= VOTE_BUDGET) {
+      alert(`You've used all ${VOTE_BUDGET} dot votes for this sprint. Start Next Sprint in the Action Items drawer to reset your budget.`);
+      return;
+    }
+    localStorage.setItem('balaboard_votes_used', String(used + 1));
+    window.dispatchEvent(new Event('balaboard:votes-changed'));
     playSound('vote');
     onUpdate(note.id, { votes: (note.votes || 0) + 1 });
   };

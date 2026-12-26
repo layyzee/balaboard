@@ -11,12 +11,15 @@ export default function ActionItemsDrawer({
   onToggleActionItem,
   onDeleteActionItem,
   onConvertNoteToAction,
-  onOpenJiraModal
+  onOpenJiraModal,
+  onStartNextSprint
 }) {
+  const VOTE_BUDGET = 5;
   const [newTitle, setNewTitle] = useState('');
   const [newAssignee, setNewAssignee] = useState('');
   const [copied, setCopied] = useState(false);
   const [snapshotSaved, setSnapshotSaved] = useState(false);
+  const [votesUsed, setVotesUsed] = useState(() => Number(localStorage.getItem('balaboard_votes_used') || '0'));
   const [snapshots, setSnapshots] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem('balaboard_snapshots') || '[]');
@@ -24,6 +27,12 @@ export default function ActionItemsDrawer({
       return [];
     }
   });
+
+  React.useEffect(() => {
+    const syncVotes = () => setVotesUsed(Number(localStorage.getItem('balaboard_votes_used') || '0'));
+    window.addEventListener('balaboard:votes-changed', syncVotes);
+    return () => window.removeEventListener('balaboard:votes-changed', syncVotes);
+  }, []);
 
   if (!isOpen) return null;
 
@@ -120,6 +129,18 @@ export default function ActionItemsDrawer({
   };
 
   const totalVotes = stickyNotes.reduce((sum, n) => sum + (n.votes || 0), 0);
+
+  const votesLeft = Math.max(0, VOTE_BUDGET - votesUsed);
+
+  const handleStartNextSprint = () => {
+    if (!window.confirm('Start Next Sprint? This will save a snapshot, archive completed actions, carry open actions forward, reset your dot-vote budget (5/5), and clear the sticky notes.')) {
+      return;
+    }
+    handleSaveSnapshot();
+    localStorage.setItem('balaboard_votes_used', '0');
+    window.dispatchEvent(new Event('balaboard:votes-changed'));
+    onStartNextSprint?.();
+  };
 
   return (
     <aside className="fixed inset-y-0 right-0 z-50 w-full sm:w-96 bg-white border-l border-slate-200/80 shadow-sm flex flex-col animate-slide-left">
@@ -299,13 +320,24 @@ export default function ActionItemsDrawer({
       {/* Drawer Footer */}
       <div className="p-4 border-t border-slate-100 bg-slate-50/80 space-y-2">
         <div className="flex items-center justify-between text-[11px] text-slate-500 pb-1">
-          <span className="font-mono tabular-nums">{totalVotes} votes cast · {actionItems.filter(a => !a.completed).length} open</span>
-          <button
-            onClick={handleSaveSnapshot}
-            className="text-[#3b6750] hover:underline font-medium"
-          >
-            {snapshotSaved ? 'Saved' : 'Save sprint snapshot'}
-          </button>
+          <span className="font-mono tabular-nums">{votesLeft}/{VOTE_BUDGET} votes left · {totalVotes} total</span>
+          <div className="flex items-center gap-3">
+            <button
+              onClick={handleSaveSnapshot}
+              className="text-[#3b6750] hover:underline font-medium"
+            >
+              {snapshotSaved ? 'Saved' : 'Save snapshot'}
+            </button>
+            {onStartNextSprint && (
+              <button
+                onClick={handleStartNextSprint}
+                className="text-slate-700 hover:text-[#171c23] hover:underline font-medium"
+                title="Archive completed actions, carry open actions forward, and clear the board"
+              >
+                Next sprint →
+              </button>
+            )}
+          </div>
         </div>
         {snapshots.length > 0 && (
           <div className="text-[11px] text-slate-500 bg-white border border-slate-200/80 rounded-lg p-2 space-y-1 max-h-24 overflow-y-auto">
