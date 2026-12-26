@@ -530,7 +530,7 @@ export default function App() {
       minX = Math.min(minX, z.x);
       minY = Math.min(minY, z.y);
       maxX = Math.max(maxX, z.x + (z.width || 480));
-      maxY = Math.max(maxY, z.y + (z.height || 380));
+      maxY = Math.max(maxY, z.y + Math.max(z.height || 380, 740));
     });
 
     if (notes && notes.length > 0) {
@@ -587,6 +587,38 @@ export default function App() {
       clearTimeout(resizeTimer);
       window.removeEventListener('resize', handleResize);
     };
+  }, [handleFitScreen]);
+
+  // Global keyboard shortcuts for fast workshop facilitation
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      const tag = e.target?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || e.target?.isContentEditable) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+      const key = e.key.toLowerCase();
+      if (key === 'f') {
+        e.preventDefault();
+        handleFitScreen();
+      } else if (key === 'n') {
+        e.preventDefault();
+        handleAddStickyNote('yellow');
+      } else if (e.key === 'Escape') {
+        setIsActionDrawerOpen(false);
+        setIsPreRetroModalOpen(false);
+        setIsUserModalOpen(false);
+        setIsAnalyticsOpen(false);
+        setIsAiModalOpen(false);
+        setIsShareModalOpen(false);
+        setIsJiraModalOpen(false);
+        setIsIntegrationsModalOpen(false);
+        setIsSandboxModalOpen(false);
+        setIsTourOpen(false);
+        setIsJoinModalOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, [handleFitScreen]);
 
   // Action Items Handlers

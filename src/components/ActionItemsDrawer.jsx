@@ -72,6 +72,29 @@ export default function ActionItemsDrawer({
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const handleExportJiraCsv = () => {
+    const esc = (v = '') => `"${String(v).replace(/"/g, '""')}"`;
+    const rows = [
+      ['Summary', 'Issue Type', 'Priority', 'Assignee', 'Status', 'Labels'],
+      ...actionItems.map(item => [
+        item.title,
+        'Task',
+        'Medium',
+        item.assignee || 'Unassigned',
+        item.completed ? 'Done' : 'To Do',
+        'sprint-retro'
+      ])
+    ];
+    const csv = rows.map(r => r.map(esc).join(',')).join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `balaboard-jira-actions-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <aside className="fixed inset-y-0 right-0 z-50 w-full sm:w-96 bg-white border-l border-slate-200/80 shadow-sm flex flex-col animate-slide-left">
       {/* Drawer Header */}
@@ -248,15 +271,15 @@ export default function ActionItemsDrawer({
       </div>
 
       {/* Drawer Footer */}
-      <div className="p-4 border-t border-slate-100 bg-slate-50/80">
+      <div className="p-4 border-t border-slate-100 bg-slate-50/80 space-y-2">
         <button
           onClick={handleCopyMarkdown}
-          className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold shadow-md transition-colors"
+          className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#171c23] hover:bg-slate-800 text-white text-xs font-semibold shadow-sm transition-colors"
         >
           {copied ? (
             <>
               <Check size={14} className="text-emerald-400" />
-              <span>Copied for Jira / Confluence!</span>
+              <span>Copied for Jira / Confluence</span>
             </>
           ) : (
             <>
@@ -264,6 +287,13 @@ export default function ActionItemsDrawer({
               <span>Copy Action Items (Markdown)</span>
             </>
           )}
+        </button>
+        <button
+          onClick={handleExportJiraCsv}
+          disabled={actionItems.length === 0}
+          className="flex items-center justify-center gap-2 w-full py-2 rounded-xl bg-white hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-[#171c23] border border-slate-200/90 text-xs font-medium transition-colors"
+        >
+          <span>Export Jira CSV (RFC-4180)</span>
         </button>
       </div>
     </aside>

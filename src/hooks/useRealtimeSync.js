@@ -26,10 +26,16 @@ export function useRealtimeSync({
 
   const lastCursorSentRef = useRef(0);
 
-  // Connect to WebSocket
+  // Connect to WebSocket (skip cleanly on static hosts like GitHub Pages)
   useEffect(() => {
-    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
     const host = window.location.hostname || 'localhost';
+    const isStaticHost = host.endsWith('github.io') || host.endsWith('vercel.app') || host.endsWith('netlify.app');
+    if (isStaticHost) {
+      setConnectionStatus('local');
+      return;
+    }
+
+    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
     const wsUrl = (window.location.port === '5175')
       ? `${protocol}//${host}:5176`
       : `${protocol}//${window.location.host}`;

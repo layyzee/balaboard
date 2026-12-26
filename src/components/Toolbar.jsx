@@ -335,13 +335,20 @@ export default function Toolbar({
     <div ref={toolbarRef} className={`fixed ${positionClass} left-1 right-1 sm:left-3 sm:right-3 z-40 flex ${dockPosition === 'bottom' ? 'flex-col-reverse' : 'flex-col'} items-center pointer-events-none transition-colors`}>
       {/* Main Single-Bar Navigation Island */}
       <header className="w-full max-w-full overflow-x-auto flex items-center justify-between gap-1 sm:gap-2 pointer-events-auto pb-0.5">
-        {/* Left Section: Logo & Miro Templates */}
+        {/* Left Section: Portfolio Link, Logo & Templates */}
         <div className="flex items-center gap-1 sm:gap-1.5 bg-white/95 backdrop-blur-md border border-slate-200/90 px-2 sm:px-3 py-1 sm:py-1.5 rounded-2xl shadow-sm shrink-0">
+          <a
+            href={typeof window !== 'undefined' && window.location.pathname.includes('retro-studio') ? '../' : 'https://layyzee.github.io/scrum-master-career-portal/'}
+            className="hidden md:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium text-slate-500 hover:text-[#171c23] hover:bg-slate-100 transition-colors"
+            title="Back to Balaji's Scrum Master Portfolio"
+          >
+            ← Portfolio
+          </a>
           <div className="flex items-center gap-1 sm:gap-1.5 pr-1.5 sm:pr-2 border-r border-slate-200">
-            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-xl bg-[#3b6750] flex items-center justify-center text-white shadow-sm font-bold text-xs sm:text-sm">
+            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-xl bg-[#3b6750] flex items-center justify-center text-white shadow-sm font-semibold text-xs sm:text-sm">
               B
             </div>
-            <span className="font-bold text-slate-800 tracking-tight text-xs sm:text-sm hidden lg:inline">BalaBoard</span>
+            <span className="font-editorial font-semibold text-[#171c23] tracking-tight text-sm sm:text-base hidden lg:inline">BalaBoard</span>
           </div>
 
           {/* Miro Retrospective Templates Button */}
