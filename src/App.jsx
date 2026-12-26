@@ -20,6 +20,7 @@ import RecruiterSandboxModal from './components/RecruiterSandboxModal';
 import { RECRUITER_SANDBOX_NOTES, RECRUITER_SANDBOX_ACTIONS } from './constants/sandboxData';
 import { useRealtimeSync } from './hooks/useRealtimeSync';
 import { playSound } from './utils/sound';
+import { autoTidyNotesIntoZones } from './utils/autoTidy';
 
 export default function App() {
   // Room ID from URL (?room=sprint-24) or default to 'main'
@@ -450,10 +451,18 @@ export default function App() {
     confetti({ particleCount: 60, spread: 60, origin: { y: 0.3 } });
   };
 
-  // Auto-Cluster Sticky Notes into Template Zones
+  // Auto-Cluster & Tidy Sticky Notes into clean 2-column grids inside Template Zones
   const handleAutoCluster = () => {
     if (!activeTemplate.zones || activeTemplate.zones.length === 0) return;
 
+    const { notes: finalNotes } = autoTidyNotesIntoZones(stickyNotes, activeTemplate.zones);
+    setStickyNotes(finalNotes);
+    sendNotesBatch(finalNotes);
+    playSound('pop');
+    confetti({ particleCount: 25, spread: 45, origin: { y: 0.4 } });
+  };
+
+  const _legacyClusterPlaceholder = () => {
     const zones = activeTemplate.zones;
     const updatedNotes = [...stickyNotes];
 
@@ -600,6 +609,9 @@ export default function App() {
       if (key === 'f') {
         e.preventDefault();
         handleFitScreen();
+      } else if (key === 't') {
+        e.preventDefault();
+        handleAutoCluster();
       } else if (key === 'n') {
         e.preventDefault();
         handleAddStickyNote('yellow');

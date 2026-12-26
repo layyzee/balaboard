@@ -63,34 +63,32 @@ export default function RecruiterSandboxModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-5 bg-slate-950/70 backdrop-blur-md animate-fadeIn select-none">
       <div className="bg-white rounded-2xl shadow-sm border border-slate-200/90 w-full max-w-2xl overflow-hidden flex flex-col max-h-[95vh] animate-scaleUp">
         
-        {/* Top Header Banner with Gradient */}
-        <div className="relative px-6 py-5 bg-[#3b6750] text-white overflow-hidden">
-          <div className="absolute -right-8 -top-8 w-36 h-36 bg-white/10 rounded-full blur-2xl pointer-events-none" />
-          
-          <div className="flex items-start justify-between relative z-10">
+        {/* Top Header Banner */}
+        <div className="px-6 py-5 bg-[#171c23] text-white border-b border-white/10">
+          <div className="flex items-start justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-white font-bold text-2xl shadow-inner border border-white/30">
+              <div className="w-10 h-10 rounded-xl bg-[#3b6750] flex items-center justify-center text-white font-semibold text-lg">
                 B
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="text-xl font-semibold tracking-tight">Welcome to BalaBoard</h1>
-                  <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-white/25 text-white backdrop-blur-xs border border-white/30">
-                    $0.00 Free Tier
+                  <h1 className="font-editorial text-2xl font-medium tracking-tight">BalaBoard</h1>
+                  <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-white/10 text-white/80 border border-white/15">
+                    Free &amp; open source
                   </span>
                 </div>
-                <p className="text-xs text-amber-100 font-medium mt-0.5">
-                  The Real-Time Agile Retrospective & Facilitation Whiteboard
+                <p className="text-xs text-white/70 mt-0.5">
+                  Calm, real-time retrospective whiteboard for Scrum teams
                 </p>
               </div>
             </div>
 
             <button
               onClick={onClose}
-              className="p-1.5 rounded-full hover:bg-white/20 text-white/80 hover:text-white transition-colors"
+              className="p-1.5 rounded-lg hover:bg-white/10 text-white/70 hover:text-white transition-colors"
               title="Close Welcome Screen"
             >
-              <X size={20} />
+              <X size={18} />
             </button>
           </div>
         </div>

@@ -65,24 +65,20 @@ export default function JoinRoomModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-md animate-fadeIn">
       <div className="bg-white rounded-2xl shadow-sm border border-slate-200/90 w-full max-w-md overflow-hidden flex flex-col animate-scaleUp">
         {/* Header Banner */}
-        <div className="px-6 pt-6 pb-4 bg-slate-900 text-white relative">
+        <div className="px-6 pt-6 pb-5 bg-[#171c23] text-white border-b border-white/10">
           <div className="flex items-center gap-2 mb-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-white/20 text-white/90 text-[10px] font-bold tracking-normal border border-white/20">
-              Live Retrospective
+            <span className="px-2 py-0.5 rounded-full bg-[#3b6750] text-white text-[11px] font-medium">
+              Retrospective room
             </span>
-            <span className="text-white/60 text-xs font-mono">• {roomId}</span>
+            <span className="text-white/50 text-xs font-mono">{roomId}</span>
           </div>
 
-          <h2 className="text-xl font-semibold tracking-tight text-white flex items-center gap-2">
-            <span>Joining {displayRoomTitle}</span>
+          <h2 className="font-editorial text-2xl font-medium tracking-tight text-white">
+            Join {displayRoomTitle}
           </h2>
-          <p className="text-indigo-100/90 text-xs mt-1">
-            What should your teammates call you during this session?
+          <p className="text-white/70 text-xs mt-1">
+            Enter your name to appear on sticky notes and live cursors — no password required
           </p>
-
-          <div className="absolute top-4 right-4 text-3xl opacity-20 pointer-events-none select-none">
-            🚀
-          </div>
         </div>
 
         {/* Form Body */}

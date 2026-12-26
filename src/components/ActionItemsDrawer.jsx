@@ -16,6 +16,14 @@ export default function ActionItemsDrawer({
   const [newTitle, setNewTitle] = useState('');
   const [newAssignee, setNewAssignee] = useState('');
   const [copied, setCopied] = useState(false);
+  const [snapshotSaved, setSnapshotSaved] = useState(false);
+  const [snapshots, setSnapshots] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem('balaboard_snapshots') || '[]');
+    } catch {
+      return [];
+    }
+  });
 
   if (!isOpen) return null;
 
@@ -94,6 +102,24 @@ export default function ActionItemsDrawer({
     a.click();
     URL.revokeObjectURL(url);
   };
+
+  const handleSaveSnapshot = () => {
+    const snap = {
+      id: Date.now().toString(),
+      date: new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }),
+      noteCount: stickyNotes.filter(n => n.text && n.text.trim()).length,
+      openActions: actionItems.filter(a => !a.completed).length,
+      doneActions: actionItems.filter(a => a.completed).length,
+      topTheme: topVotedNotes[0]?.text || 'No notes yet'
+    };
+    const next = [snap, ...snapshots].slice(0, 6);
+    setSnapshots(next);
+    localStorage.setItem('balaboard_snapshots', JSON.stringify(next));
+    setSnapshotSaved(true);
+    setTimeout(() => setSnapshotSaved(false), 1800);
+  };
+
+  const totalVotes = stickyNotes.reduce((sum, n) => sum + (n.votes || 0), 0);
 
   return (
     <aside className="fixed inset-y-0 right-0 z-50 w-full sm:w-96 bg-white border-l border-slate-200/80 shadow-sm flex flex-col animate-slide-left">
@@ -272,6 +298,26 @@ export default function ActionItemsDrawer({
 
       {/* Drawer Footer */}
       <div className="p-4 border-t border-slate-100 bg-slate-50/80 space-y-2">
+        <div className="flex items-center justify-between text-[11px] text-slate-500 pb-1">
+          <span className="font-mono tabular-nums">{totalVotes} votes cast · {actionItems.filter(a => !a.completed).length} open</span>
+          <button
+            onClick={handleSaveSnapshot}
+            className="text-[#3b6750] hover:underline font-medium"
+          >
+            {snapshotSaved ? 'Saved' : 'Save sprint snapshot'}
+          </button>
+        </div>
+        {snapshots.length > 0 && (
+          <div className="text-[11px] text-slate-500 bg-white border border-slate-200/80 rounded-lg p-2 space-y-1 max-h-24 overflow-y-auto">
+            <div className="font-medium text-[#171c23]">Past snapshots ({snapshots.length})</div>
+            {snapshots.slice(0, 3).map((s) => (
+              <div key={s.id} className="flex items-center justify-between gap-2 truncate">
+                <span className="font-mono text-[10px] text-slate-400 shrink-0">{s.date}</span>
+                <span className="truncate">{s.topTheme}</span>
+              </div>
+            ))}
+          </div>
+        )}
         <button
           onClick={handleCopyMarkdown}
           className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#171c23] hover:bg-slate-800 text-white text-xs font-semibold shadow-sm transition-colors"
