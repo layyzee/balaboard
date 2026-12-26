@@ -1,7 +1,7 @@
 // BalaBoard AI Retrospective Intelligence Service
 // Powered by Groq Cloud (Qwen 3.8 27B / GPT-OSS 120B) and local Ollama fallback
 
-const DEFAULT_GROQ_KEY = 'gsk_' + 'BXpU0bpmJUYLzZr8onZSWGdyb3FYvx7ZxP7uG6Wk1GFpE1fq9QPU';
+const DEFAULT_GROQ_KEY = import.meta.env.VITE_GROQ_API_KEY || '';
 const DEFAULT_MODEL = 'qwen/qwen3.8-27b';
 
 export function getAiConfig() {
