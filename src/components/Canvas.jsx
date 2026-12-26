@@ -254,6 +254,59 @@ export default function Canvas({
           </div>
         )}
 
+        {/* Fishbone / Ishikawa Spine Diagram Backdrop */}
+        {template?.id === 'fishbone' && (
+          <div
+            style={{ transform: 'translate(80px, 100px)', width: '1600px', height: '580px' }}
+            className="absolute pointer-events-none select-none"
+            aria-hidden="true"
+          >
+            <svg width="1600" height="580" viewBox="0 0 1600 580" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-[0.18]">
+              {/* Main horizontal spine */}
+              <line x1="40" y1="290" x2="1460" y2="290" stroke="#151B26" strokeWidth="4" strokeLinecap="round" />
+              <polygon points="1450,276 1485,290 1450,304" fill="#177354" />
+              {/* Diagonal causal ribs */}
+              <line x1="160" y1="70" x2="310" y2="290" stroke="#486596" strokeWidth="2.5" strokeDasharray="8 6" />
+              <line x1="160" y1="510" x2="310" y2="290" stroke="#486596" strokeWidth="2.5" strokeDasharray="8 6" />
+              <line x1="560" y1="70" x2="710" y2="290" stroke="#486596" strokeWidth="2.5" strokeDasharray="8 6" />
+              <line x1="560" y1="510" x2="710" y2="290" stroke="#486596" strokeWidth="2.5" strokeDasharray="8 6" />
+              <line x1="960" y1="70" x2="1110" y2="290" stroke="#486596" strokeWidth="2.5" strokeDasharray="8 6" />
+              <line x1="960" y1="510" x2="1110" y2="290" stroke="#486596" strokeWidth="2.5" strokeDasharray="8 6" />
+              {/* Fish head target circle */}
+              <circle cx="1520" cy="290" r="36" stroke="#177354" strokeWidth="3" fill="#177354" fillOpacity="0.08" />
+            </svg>
+          </div>
+        )}
+
+        {/* 5 Whys & Lean Coffee Directional Chain Arrows */}
+        {(template?.id === 'fiveWhys' || template?.id === 'leanCoffee') && (
+          <div
+            style={{ transform: 'translate(80px, 340px)', width: template?.id === 'fiveWhys' ? '1700px' : '1320px', height: '80px' }}
+            className="absolute pointer-events-none select-none flex items-center justify-around"
+            aria-hidden="true"
+          >
+            {Array.from({ length: (template?.zones?.length || 4) - 1 }).map((_, i) => (
+              <svg key={i} width="32" height="32" viewBox="0 0 32 32" fill="none" className="opacity-30">
+                <path d="M6 16H26M26 16L18 8M26 16L18 24" stroke="#177354" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            ))}
+          </div>
+        )}
+
+        {/* Impact vs Effort subtle axis guides */}
+        {template?.id === 'impactEffort' && (
+          <div
+            style={{ transform: 'translate(80px, 80px)', width: '1600px', height: '620px' }}
+            className="absolute pointer-events-none select-none"
+            aria-hidden="true"
+          >
+            <div className="w-full h-full border-l-2 border-b-2 border-[#33455B]/20 relative">
+              <span className="absolute -left-16 top-2 text-[11px] font-mono text-[#33455B]/60 -rotate-90 origin-right">HIGH IMPACT →</span>
+              <span className="absolute right-2 -bottom-6 text-[11px] font-mono text-[#33455B]/60">EFFORT →</span>
+            </div>
+          </div>
+        )}
+
         {/* Template Visual Zones */}
         {template?.zones?.map((zone) => (
           <TemplateZone
