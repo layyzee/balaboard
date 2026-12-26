@@ -338,9 +338,9 @@ export default function Toolbar({
         {/* Left Section: Portfolio Link, Logo & Templates */}
         <div className="flex items-center gap-1 sm:gap-1.5 bg-white/95 backdrop-blur-md border border-slate-200/90 px-2 sm:px-3 py-1 sm:py-1.5 rounded-2xl shadow-sm shrink-0">
           <a
-            href={typeof window !== 'undefined' && window.location.pathname.includes('retro-studio') ? '../' : 'https://layyzee.github.io/scrum-master-career-portal/'}
+            href="https://layyzee.github.io/"
             className="hidden md:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium text-slate-500 hover:text-[#171c23] hover:bg-slate-100 transition-colors"
-            title="Back to Balaji's Scrum Master Portfolio"
+            title="Back to Balaji Palani's Portfolio"
           >
             ← Portfolio
           </a>
