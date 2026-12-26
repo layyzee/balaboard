@@ -121,7 +121,7 @@ export default function CanvasToolPalette({
         }}
         className={`p-2 rounded-xl text-xs font-bold transition-colors relative ${
           activeTool === 'connector'
-            ? 'bg-[#177354] text-white shadow-sm animate-pulse'
+            ? 'bg-[#177354] text-white shadow-sm'
             : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
         }`}
         title="Connector Arrow: Click first note, then second note to link them"
@@ -145,13 +145,13 @@ export default function CanvasToolPalette({
 
       <div className="w-full h-[1px] bg-slate-200 my-0.5" />
 
-      {/* 6. AI Intelligence Modal Trigger */}
+      {/* 6. AI Intelligence Modal Trigger (ghost button so only active tool is solid) */}
       <button
         onClick={() => {
           playSound('pop');
           onOpenAiModal();
         }}
-        className="p-2 rounded-xl bg-[#177354] hover:from-indigo-600 hover:to-purple-700 text-white shadow-md transition-transform"
+        className="p-2 rounded-xl text-[#177354] hover:bg-[#177354]/10 transition-colors"
         title="Cadence AI: Sprint theme synthesis & SMART Action Items"
       >
         <Sparkles size={18} />

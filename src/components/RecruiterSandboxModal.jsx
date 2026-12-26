@@ -98,94 +98,88 @@ export default function RecruiterSandboxModal({
           
           {/* Tagline */}
           <p className="text-xs text-slate-600 leading-relaxed">
-            Engineered to eliminate costly SaaS whiteboard licenses ($16/seat) and meeting friction. Choose how you would like to explore Cadence:
+            Run calm sprint retrospectives, root cause analyses, and team workshops with zero signup friction. Choose how to start:
           </p>
 
-          {/* Two Primary Option Cards */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* Two Perfectly Aligned Option Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
             
-            {/* OPTION 1: RECRUITER DEMO SANDBOX (HERO CARD) */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-amber-50/50 border border-amber-300 shadow-sm hover:border-amber-400 transition-colors flex flex-col justify-between space-y-4 group relative overflow-hidden">
-              <div className="absolute top-2 right-2">
-                <span className="text-[9px] font-semibold uppercase px-2 py-0.5 rounded-full bg-amber-500 text-white shadow-xs">
-                  Recruiter Pick
-                </span>
-              </div>
-
-              <div className="space-y-2.5">
-                <div className="w-9 h-9 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center">
-                  <Sparkles size={18} className="text-amber-600" />
+            {/* OPTION 1: SAMPLE BOARD */}
+            <div className="p-5 rounded-xl bg-white border border-[#D6E0EA] hover:border-[#177354] transition-colors flex flex-col justify-between gap-4">
+              <div className="space-y-3">
+                <div className="w-9 h-9 rounded-lg bg-[#177354]/10 text-[#177354] flex items-center justify-center">
+                  <Sparkles size={18} />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm text-slate-800 group-hover:text-amber-800 transition-colors">
-                    Recruiter Demo Sandbox
+                  <h3 className="font-display font-semibold text-sm text-[#151B26]">
+                    Explore Sample Board
                   </h3>
-                  <p className="text-[11px] text-slate-500 leading-relaxed mt-1">
-                    Pre-populated with 12 real engineering sticky notes, dot votes, connected Jira ticket badges, and launches the 60-second guided tour.
+                  <p className="text-xs text-slate-500 leading-relaxed mt-1">
+                    Pre-loaded with realistic sprint topics, dot votes, and action items so you can test the flow immediately.
                   </p>
                 </div>
 
-                <div className="space-y-1 text-[11px] text-slate-600 font-medium pt-1">
+                <div className="space-y-1.5 text-[11px] text-slate-600 pt-1">
                   <div className="flex items-center gap-1.5">
-                    <CheckCircle2 size={12} className="text-emerald-500 shrink-0" />
-                    <span>12 realistic sprint topics pre-seeded</span>
+                    <CheckCircle2 size={13} className="text-[#177354] shrink-0" />
+                    <span>12 sample sprint notes ready to drag</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <CheckCircle2 size={12} className="text-emerald-500 shrink-0" />
-                    <span>Jira Cloud issue linking with badges</span>
+                    <CheckCircle2 size={13} className="text-[#177354] shrink-0" />
+                    <span>5-vote budget &amp; Jira CSV export</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <CheckCircle2 size={12} className="text-emerald-500 shrink-0" />
-                    <span>Auto-starts guided demo tour</span>
+                    <CheckCircle2 size={13} className="text-[#177354] shrink-0" />
+                    <span>Optional 60-second guided tour</span>
                   </div>
                 </div>
               </div>
 
               <button
                 onClick={handleLaunchDemo}
-                className="w-full py-2.5 px-3 rounded-xl bg-[#177354] hover:from-amber-600 hover:to-orange-600 text-white font-bold text-xs shadow-md flex items-center justify-center gap-1.5 transition-transform"
+                className="w-full py-2.5 px-3 rounded-lg bg-[#177354] hover:bg-[#486596] text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors"
               >
-                <span>Launch Recruiter Sandbox</span>
-                <Rocket size={13} />
+                <span>Open sample board</span>
+                <ArrowRight size={13} />
               </button>
             </div>
 
-            {/* OPTION 2: CLEAN AGILE TEAM ROOM */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-sm transition-colors flex flex-col justify-between space-y-4 group">
-              <div className="space-y-2.5">
-                <div className="w-9 h-9 rounded-xl bg-[#177354]/10 text-[#177354] flex items-center justify-center">
-                  <Layers size={18} className="text-[#177354]" />
+            {/* OPTION 2: CLEAN TEAM ROOM */}
+            <div className="p-5 rounded-xl bg-white border border-[#D6E0EA] hover:border-[#177354] transition-colors flex flex-col justify-between gap-4">
+              <div className="space-y-3">
+                <div className="w-9 h-9 rounded-lg bg-[#F4F7FA] text-[#151B26] border border-[#D6E0EA] flex items-center justify-center">
+                  <Layers size={18} />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm text-slate-800 group-hover:text-[#177354] transition-colors">
-                    Start Blank Agile Room
+                  <h3 className="font-display font-semibold text-sm text-[#151B26]">
+                    Start Blank Room
                   </h3>
-                  <p className="text-[11px] text-slate-500 leading-relaxed mt-1">
-                    Create a fresh, empty retrospective board for your engineering team with 12 Miro templates and live cloud sync.
+                  <p className="text-xs text-slate-500 leading-relaxed mt-1">
+                    Open a fresh board for your squad with 18 retro, workshop, and root cause analysis templates.
                   </p>
                 </div>
 
-                <div className="space-y-1 text-[11px] text-slate-600 font-medium pt-1">
+                <div className="space-y-1.5 text-[11px] text-slate-600 pt-1">
                   <div className="flex items-center gap-1.5">
-                    <CheckCircle2 size={12} className="text-indigo-500 shrink-0" />
-                    <span>100% clean canvas for your sprint</span>
+                    <CheckCircle2 size={13} className="text-[#177354] shrink-0" />
+                    <span>Clean canvas for your next sprint</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <CheckCircle2 size={12} className="text-indigo-500 shrink-0" />
-                    <span>1-click shareable link for teammates</span>
+                    <CheckCircle2 size={13} className="text-[#177354] shrink-0" />
+                    <span>Shareable room link for teammates</span>
                   </div>
                   <div className="flex items-center gap-1.5">
-                    <CheckCircle2 size={12} className="text-indigo-500 shrink-0" />
-                    <span>Real-time cross-internet WebSockets</span>
+                    <CheckCircle2 size={13} className="text-[#177354] shrink-0" />
+                    <span>Real-time multiplayer sync</span>
                   </div>
                 </div>
               </div>
 
               <button
                 onClick={handleStartClean}
-                className="w-full py-2.5 px-3 rounded-xl bg-[#177354]/10 hover:bg-[#177354]/15 text-[#177354] font-bold text-xs border border-[#177354]/25/80 flex items-center justify-center gap-1.5 transition-colors"
+                className="w-full py-2.5 px-3 rounded-lg bg-[#F4F7FA] hover:bg-[#E5DCBD]/30 text-[#151B26] font-semibold text-xs border border-[#D6E0EA] flex items-center justify-center gap-1.5 transition-colors"
               >
-                <span>Create Clean Team Room</span>
+                <span>Create blank room</span>
                 <ArrowRight size={13} />
               </button>
             </div>

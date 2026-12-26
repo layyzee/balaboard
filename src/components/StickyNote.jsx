@@ -166,15 +166,15 @@ export default function StickyNote({
   // Filter dimming
   const isDimmed = activeTagFilter && (!note.tags || !note.tags.includes(activeTagFilter));
 
-  // Voting Heatmap Glow Logic
+  // Calm matte paper emphasis for high-voted cards (no neon/amber glow halos)
   const votes = note.votes || 0;
   let heatmapClass = '';
   if (votes >= 6) {
-    heatmapClass = 'ring-3 ring-amber-400 shadow-[0_0_28px_rgba(245,158,11,0.65)]';
+    heatmapClass = 'ring-1 ring-[#177354]/60 shadow-[0_2px_6px_rgba(15,23,42,0.08)]';
   } else if (votes >= 3) {
-    heatmapClass = 'ring-2 ring-indigo-400 shadow-[0_0_16px_rgba(99,102,241,0.45)]';
-  } else if (votes >= 1) {
-    heatmapClass = 'shadow-md';
+    heatmapClass = 'ring-1 ring-[#486596]/40 shadow-[0_1px_3px_rgba(15,23,42,0.06)]';
+  } else {
+    heatmapClass = 'shadow-[0_1px_2px_rgba(15,23,42,0.04)]';
   }
 
   return (
@@ -182,27 +182,26 @@ export default function StickyNote({
       ref={noteRef}
       onMouseDown={handleMouseDown}
       style={{
-        transform: `translate(${note.x}px, ${note.y}px) ${rotationStyle}`,
+        transform: `translate(${note.x}px, ${note.y}px)`,
         width: `${note.width || 170}px`,
         minHeight: `${note.height || 150}px`
       }}
-      className={`absolute select-none rounded-2xl p-3 transition-colors group flex flex-col justify-between border ${
+      className={`absolute select-none rounded-xl p-3 transition-colors group flex flex-col justify-between border ${
         palette.bg
       } ${palette.border} ${
         isConnectorSource
-          ? 'ring-4 ring-indigo-500 scale-105 z-40'
+          ? 'ring-2 ring-[#177354] z-40'
           : isDragging
-          ? 'shadow-sticky-drag z-30 cursor-grabbing scale-105'
+          ? 'shadow-md z-30 cursor-grabbing'
           : activeTool === 'connector'
-          ? 'cursor-pointer hover:ring-2 hover:ring-indigo-400'
-          : heatmapClass ? `${heatmapClass} cursor-grab hover:shadow-sm` : 'shadow-sticky cursor-grab hover:shadow-sm'
+          ? 'cursor-pointer hover:ring-1 hover:ring-[#177354]'
+          : `${heatmapClass} cursor-grab hover:border-[#177354]/50`
       } ${isDimmed ? 'opacity-20' : 'opacity-100'}`}
     >
-      {/* Radiant Top Voted Pill Badge for 6+ Votes */}
+      {/* Clean single-line Top Voted badge */}
       {votes >= 6 && (
-        <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber-600 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full shadow-sm flex items-center gap-1 z-20 pointer-events-none">
-          <span>🏆</span>
-          <span>Top Voted ({votes})</span>
+        <div className="absolute -top-2.5 right-2.5 bg-[#177354] text-white text-[10px] font-mono font-medium px-2 py-0.5 rounded-full whitespace-nowrap z-20 pointer-events-none">
+          Top · {votes}
         </div>
       )}
       {/* Top Header Controls (Visible on hover or active) */}

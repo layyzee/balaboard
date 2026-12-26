@@ -351,39 +351,36 @@ export default function Toolbar({
             <span className="font-editorial font-semibold text-[#151B26] tracking-tight text-sm sm:text-base hidden lg:inline">Cadence</span>
           </div>
 
-          {/* Miro Retrospective Templates Button */}
+          {/* Templates Picker */}
           <button
             onClick={onOpenPreRetroModal}
-            className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-xl bg-[#177354]/10 hover:bg-[#177354]/15 text-xs font-bold text-[#177354] transition-colors border border-[#177354]/25"
-            title="Browse 12 Miro Retrospective Templates & Pre-Meeting Setup"
+            className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[#F4F7FA] hover:bg-slate-200/70 text-xs font-medium text-[#151B26] transition-colors border border-[#D6E0EA]"
+            title="Browse 18 retrospective, workshop, and RCA templates"
           >
             <LayoutGrid size={13} className="text-[#177354] shrink-0" />
-            <span className="truncate max-w-[85px] sm:max-w-[125px]">{activeTemplate?.title?.split('(')[0] || 'Templates'}</span>
-            <ChevronDown size={12} className="text-indigo-400 shrink-0" />
+            <span className="truncate max-w-[90px] sm:max-w-[120px]">{activeTemplate?.title?.split('(')[0].trim() || 'Templates'}</span>
+            <ChevronDown size={12} className="text-slate-400 shrink-0" />
           </button>
 
-          {/* Recruiter & Team Guided Demo Tour */}
+          {/* Compact Guided Tour Trigger */}
           {onStartDemoTour && (
             <button
               onClick={onStartDemoTour}
-              className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-xl bg-[#177354] hover:from-amber-600 hover:to-orange-700 text-white text-xs font-bold shadow-xs transition-colors"
-              title="Start 60-Second Guided Tour for Recruiters & Teams"
+              className="p-1.5 rounded-lg text-slate-500 hover:text-[#151B26] hover:bg-slate-100 transition-colors"
+              title="Start 60-second guided tour"
             >
-              <Sparkles size={12} className="animate-spin text-amber-200" />
-              <span className="hidden 2xl:inline">Demo Tour</span>
-              <span className="hidden sm:inline 2xl:hidden">Tour</span>
+              <Sparkles size={14} />
             </button>
           )}
 
-          {/* 1-Click Recruiter Sandbox Hub */}
+          {/* Compact Rooms / Welcome Trigger */}
           {onOpenSandboxModal && (
             <button
               onClick={onOpenSandboxModal}
-              className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold transition-colors border border-amber-200/80 shadow-xs"
-              title="1-Click Recruiter Demo Sandbox & Room Hub"
+              className="hidden xl:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-slate-600 hover:text-[#151B26] hover:bg-slate-100 text-xs font-medium transition-colors"
+              title="Open sample board & room switcher"
             >
-              <Rocket size={12} className="text-amber-600" />
-              <span className="hidden xl:inline">Sandbox</span>
+              <span>Rooms</span>
             </button>
           )}
         </div>
