@@ -167,42 +167,10 @@ export const TEMPLATES = {
     icon: 'Ship',
     badgeColor: 'bg-blue-500/10 text-blue-600 border-blue-500/20',
     zones: [
-      {
-        id: 'wind',
-        title: 'Wind (What propelled us forward?)',
-        subtitle: 'Things that helped us move fast and succeed this sprint',
-        x: 80, y: 100, width: 390, height: 580,
-        color: 'border-[#cbd5e1] bg-[#f1f5f9]/70 text-sky-900',
-        headerBg: 'bg-sky-100/90 text-sky-800',
-        stickyColor: 'blue'
-      },
-      {
-        id: 'island',
-        title: 'The Island (Our Goals & Vision)',
-        subtitle: 'Where we are aiming to land by next sprint',
-        x: 494, y: 100, width: 390, height: 580,
-        color: 'border-[#c4dfd3] bg-[#f0f7f4]/60 text-emerald-900',
-        headerBg: 'bg-emerald-100/90 text-emerald-800',
-        stickyColor: 'green'
-      },
-      {
-        id: 'anchors',
-        title: 'Anchors (What held us back?)',
-        subtitle: 'Blockers, dependencies, and drag that slowed down delivery',
-        x: 908, y: 100, width: 390, height: 580,
-        color: 'border-[#eccaca] bg-[#fdf2f2]/60 text-rose-900',
-        headerBg: 'bg-rose-100/90 text-rose-800',
-        stickyColor: 'pink'
-      },
-      {
-        id: 'rocks',
-        title: 'Rocks & Reefs (Risks Ahead)',
-        subtitle: 'Hidden obstacles or risks we must navigate around soon',
-        x: 1322, y: 100, width: 390, height: 580,
-        color: 'border-[#e9dca8] bg-[#fef9e7]/60 text-amber-900',
-        headerBg: 'bg-amber-100/90 text-amber-800',
-        stickyColor: 'orange'
-      }
+      { id: "wind", title: "Wind", subtitle: "What pushed us forward fast", x: 60, y: 120, width: 360, height: 290, color: "border-sky-300 bg-sky-50/75 text-sky-950", headerBg: "bg-sky-100 text-sky-900", stickyColor: "blue" },
+      { id: "island", title: "The Island", subtitle: "Our goal and sprint destination", x: 960, y: 80, width: 380, height: 290, color: "border-emerald-300 bg-emerald-50/75 text-emerald-950", headerBg: "bg-emerald-100 text-emerald-900", stickyColor: "green" },
+      { id: "anchors", title: "Anchors", subtitle: "Drag and blockers holding us back", x: 180, y: 460, width: 380, height: 270, color: "border-rose-300 bg-rose-50/75 text-rose-950", headerBg: "bg-rose-100 text-rose-900", stickyColor: "pink" },
+      { id: "rocks", title: "Rocks & Reefs", subtitle: "Hidden risks ahead to navigate", x: 860, y: 450, width: 380, height: 270, color: "border-amber-300 bg-amber-50/75 text-amber-950", headerBg: "bg-amber-100 text-amber-900", stickyColor: "yellow" }
     ],
     defaultStickyNotes: [
       {
@@ -565,51 +533,11 @@ export const TEMPLATES = {
     icon: 'Compass',
     badgeColor: 'bg-cyan-500/10 text-cyan-600 border-cyan-500/20',
     zones: [
-      {
-        id: 'keep-doing',
-        title: 'Keep Doing',
-        subtitle: 'Things delivering continuous value',
-        x: 80, y: 100, width: 390, height: 580,
-        color: 'border-[#cbd5e1] bg-[#f1f5f9]/70 text-sky-900',
-        headerBg: 'bg-sky-100/90 text-sky-800',
-        stickyColor: 'blue'
-      },
-      {
-        id: 'less-of',
-        title: 'Less Of',
-        subtitle: 'Helpful in small doses, but currently overdone',
-        x: 494, y: 100, width: 390, height: 580,
-        color: 'border-[#e9dca8] bg-[#fef9e7]/60 text-amber-900',
-        headerBg: 'bg-amber-100/90 text-amber-800',
-        stickyColor: 'orange'
-      },
-      {
-        id: 'more-of',
-        title: 'More Of',
-        subtitle: 'Valuable efforts that need higher investment',
-        x: 908, y: 100, width: 390, height: 580,
-        color: 'border-[#c4dfd3] bg-[#f0f7f4]/60 text-emerald-900',
-        headerBg: 'bg-emerald-100/90 text-emerald-800',
-        stickyColor: 'green'
-      },
-      {
-        id: 'stop-doing',
-        title: 'Stop Doing',
-        subtitle: 'Clear detractors to velocity and quality',
-        x: 1322, y: 100, width: 390, height: 580,
-        color: 'border-[#eccaca] bg-[#fdf2f2]/60 text-rose-900',
-        headerBg: 'bg-rose-100/90 text-rose-800',
-        stickyColor: 'pink'
-      },
-      {
-        id: 'start-doing',
-        title: 'Start Doing',
-        subtitle: 'Fresh experiments to try next sprint',
-        x: 1736, y: 100, width: 390, height: 580,
-        color: 'border-[#d8d0ea] bg-[#f6f4fb]/60 text-purple-900',
-        headerBg: 'bg-purple-100/90 text-purple-800',
-        stickyColor: 'purple'
-      }
+      { id: "keep", title: "Keep Doing", subtitle: "Working brilliantly — protect it", x: 460, y: 60, width: 350, height: 220, color: "border-emerald-300 bg-emerald-50/80 text-emerald-950", headerBg: "bg-emerald-100 text-emerald-900", stickyColor: "green" },
+      { id: "more", title: "More Of", subtitle: "Amplify these high-value habits", x: 900, y: 200, width: 350, height: 220, color: "border-sky-300 bg-sky-50/80 text-sky-950", headerBg: "bg-sky-100 text-sky-900", stickyColor: "blue" },
+      { id: "start", title: "Start Doing", subtitle: "Fresh experiments to try next", x: 760, y: 480, width: 350, height: 220, color: "border-violet-300 bg-violet-50/80 text-violet-950", headerBg: "bg-violet-100 text-violet-900", stickyColor: "purple" },
+      { id: "stop", title: "Stop Doing", subtitle: "Cut noisy or wasteful practices", x: 160, y: 480, width: 350, height: 220, color: "border-rose-300 bg-rose-50/80 text-rose-950", headerBg: "bg-rose-100 text-rose-900", stickyColor: "pink" },
+      { id: "less", title: "Less Of", subtitle: "Scale back friction & overhead", x: 20, y: 200, width: 350, height: 220, color: "border-amber-300 bg-amber-50/80 text-amber-950", headerBg: "bg-amber-100 text-amber-900", stickyColor: "yellow" }
     ],
     defaultStickyNotes: [
       {
@@ -938,11 +866,11 @@ export const TEMPLATES = {
     icon: "Search",
     badgeColor: "bg-[#177354]/10 text-[#177354] border-[#177354]/20",
     zones: [
-      { id: "problem", title: "Problem Statement", subtitle: "What happened and what was the impact", x: 80, y: 100, width: 390, height: 580, color: "border-[#eccaca] bg-[#fdf2f2]/60 text-[#4a1f1f]", headerBg: "bg-[#fdf2f2] text-[#4a1f1f]", stickyColor: "pink" },
-      { id: "why1", title: "Why 1", subtitle: "First immediate reason", x: 494, y: 100, width: 390, height: 580, color: "border-[#e9dca8] bg-[#fef9e7]/60 text-[#3f3616]", headerBg: "bg-[#fef9e7] text-[#3f3616]", stickyColor: "yellow" },
-      { id: "why2", title: "Why 2", subtitle: "What caused that condition", x: 908, y: 100, width: 390, height: 580, color: "border-[#ebd0b3] bg-[#fff6ed]/60 text-[#472a12]", headerBg: "bg-[#fff6ed] text-[#472a12]", stickyColor: "orange" },
-      { id: "why3", title: "Why 3–5", subtitle: "Deeper systemic or process cause", x: 1322, y: 100, width: 390, height: 580, color: "border-[#d8d0ea] bg-[#f6f4fb]/60 text-[#2e2444]", headerBg: "bg-[#f6f4fb] text-[#2e2444]", stickyColor: "purple" },
-      { id: "rootfix", title: "Root Cause & Fix", subtitle: "Concrete preventive action with owner", x: 1736, y: 100, width: 390, height: 580, color: "border-[#c4dfd3] bg-[#f0f7f4]/60 text-[#1e3a2d]", headerBg: "bg-[#f0f7f4] text-[#1e3a2d]", stickyColor: "green" }
+      { id: "problem", title: "Problem Statement", subtitle: "What happened and what was the impact", x: 60, y: 80, width: 320, height: 240, color: "border-rose-300 bg-rose-50/80 text-rose-950", headerBg: "bg-rose-100 text-rose-900", stickyColor: "pink" },
+      { id: "why1", title: "Why 1", subtitle: "First immediate reason", x: 340, y: 200, width: 320, height: 240, color: "border-amber-300 bg-amber-50/80 text-amber-950", headerBg: "bg-amber-100 text-amber-900", stickyColor: "yellow" },
+      { id: "why2", title: "Why 2", subtitle: "What caused that condition", x: 620, y: 320, width: 320, height: 240, color: "border-orange-300 bg-orange-50/80 text-orange-950", headerBg: "bg-orange-100 text-orange-900", stickyColor: "orange" },
+      { id: "why3", title: "Why 3–5", subtitle: "Deeper systemic or process cause", x: 900, y: 440, width: 320, height: 240, color: "border-violet-300 bg-violet-50/80 text-violet-950", headerBg: "bg-violet-100 text-violet-900", stickyColor: "purple" },
+      { id: "rootfix", title: "Root Cause & Fix", subtitle: "Preventive action with owner", x: 1180, y: 560, width: 320, height: 240, color: "border-emerald-300 bg-emerald-50/80 text-emerald-950", headerBg: "bg-emerald-100 text-emerald-900", stickyColor: "green" }
     ],
     defaultStickyNotes: [
       { id: "fw-1", x: 100, y: 150, width: 280, height: 140, color: "pink", text: "Checkout deploy triggered 12-minute payment timeout on Friday.", author: "Facilitator", votes: 0, rotation: 0 },
@@ -1014,10 +942,10 @@ export const TEMPLATES = {
     icon: "Target",
     badgeColor: "bg-[#177354]/10 text-[#177354] border-[#177354]/20",
     zones: [
-      { id: "ie-quick", title: "Quick Wins", subtitle: "High impact, low effort — do first", x: 80, y: 100, width: 390, height: 580, color: "border-[#c4dfd3] bg-[#f0f7f4]/60 text-[#1e3a2d]", headerBg: "bg-[#f0f7f4] text-[#1e3a2d]", stickyColor: "green" },
-      { id: "ie-major", title: "Major Projects", subtitle: "High impact, high effort — break down and plan", x: 494, y: 100, width: 390, height: 580, color: "border-[#cbd5e1] bg-[#f1f5f9]/70 text-[#1e293b]", headerBg: "bg-[#f1f5f9] text-[#1e293b]", stickyColor: "blue" },
-      { id: "ie-fill", title: "Fill-Ins", subtitle: "Low impact, low effort — batch when idle", x: 908, y: 100, width: 390, height: 580, color: "border-[#e9dca8] bg-[#fef9e7]/60 text-[#3f3616]", headerBg: "bg-[#fef9e7] text-[#3f3616]", stickyColor: "yellow" },
-      { id: "ie-avoid", title: "Defer / Drop", subtitle: "Low impact, high effort — say no clearly", x: 1322, y: 100, width: 390, height: 580, color: "border-[#eccaca] bg-[#fdf2f2]/60 text-[#4a1f1f]", headerBg: "bg-[#fdf2f2] text-[#4a1f1f]", stickyColor: "pink" }
+      { id: "ie-quick", title: "Quick Wins", subtitle: "High impact, low effort — do first", x: 120, y: 90, width: 480, height: 310, color: "border-emerald-300 bg-emerald-50/80 text-emerald-950", headerBg: "bg-emerald-100 text-emerald-900", stickyColor: "green" },
+      { id: "ie-major", title: "Major Projects", subtitle: "High impact, high effort — break down and plan", x: 640, y: 90, width: 480, height: 310, color: "border-sky-300 bg-sky-50/80 text-sky-950", headerBg: "bg-sky-100 text-sky-900", stickyColor: "blue" },
+      { id: "ie-fill", title: "Fill-Ins", subtitle: "Low impact, low effort — batch when idle", x: 120, y: 430, width: 480, height: 310, color: "border-amber-300 bg-amber-50/80 text-amber-950", headerBg: "bg-amber-100 text-amber-900", stickyColor: "yellow" },
+      { id: "ie-avoid", title: "Defer / Drop", subtitle: "Low impact, high effort — say no clearly", x: 640, y: 430, width: 480, height: 310, color: "border-rose-300 bg-rose-50/80 text-rose-950", headerBg: "bg-rose-100 text-rose-900", stickyColor: "pink" }
     ],
     defaultStickyNotes: []
   },

@@ -200,56 +200,78 @@ export default function Canvas({
         }}
         className="canvas-viewport absolute inset-0 w-[5000px] h-[5000px]"
       >
-        {/* Architectural Sailboat Metaphor Panorama Backdrop */}
+        {/* Vibrant Illustrated Sailboat Scene Backdrop (Metro Retro style) */}
         {template?.id === 'sailboat' && (
           <div
-            style={{ transform: 'translate(80px, 50px)', width: '1632px', height: '650px' }}
-            className="absolute pointer-events-none select-none overflow-hidden"
+            style={{ transform: 'translate(40px, 40px)', width: '1340px', height: '720px' }}
+            className="absolute pointer-events-none select-none overflow-hidden rounded-3xl"
             aria-hidden="true"
           >
-            <svg width="1632" height="650" viewBox="0 0 1632 650" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-[0.22]">
-              {/* Horizon waterline */}
-              <path d="M0 365 Q204 345 408 365 T816 365 T1224 365 T1632 365" stroke="#486596" strokeWidth="2.5" strokeDasharray="10 8" />
-              <path d="M0 385 Q240 370 480 385 T960 385 T1440 385 T1632 385" stroke="#486596" strokeWidth="1.5" opacity="0.5" />
+            <svg width="1340" height="720" viewBox="0 0 1340 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+              {/* Soft sunlit sky & ocean split */}
+              <rect x="0" y="0" width="1340" height="390" fill="#EFF6FF" opacity="0.55" />
+              <rect x="0" y="390" width="1340" height="330" fill="#E0F2FE" opacity="0.65" />
+              <circle cx="1160" cy="110" r="56" fill="#FDE68A" opacity="0.55" />
 
-              {/* Wind gusts (Column 1 - Wind) */}
-              <path d="M90 190 H280 C305 190 305 162 280 162" stroke="#177354" strokeWidth="3" strokeLinecap="round" />
-              <path d="M60 230 H320 C350 230 350 202 320 202" stroke="#177354" strokeWidth="2.5" strokeLinecap="round" opacity="0.8" />
-              <path d="M110 270 H260 C282 270 282 294 260 294" stroke="#177354" strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+              {/* Rolling horizon waves */}
+              <path d="M0 390 Q168 370 335 390 T670 390 T1005 390 T1340 390" stroke="#0284C7" strokeWidth="3" opacity="0.35" />
+              <path d="M0 412 Q200 398 400 412 T800 412 T1200 412 T1340 412" stroke="#38BDF8" strokeWidth="2" opacity="0.35" />
 
-              {/* Goal Island & Lighthouse (Column 2 - Island) */}
-              <ellipse cx="670" cy="365" rx="135" ry="26" fill="#E5DCBD" />
-              <path d="M565 365 Q670 305 775 365 Z" fill="#177354" opacity="0.35" />
-              <rect x="662" y="255" width="22" height="72" rx="3" fill="#33455B" opacity="0.6" />
-              <polygon points="658,255 688,255 673,232" fill="#177354" opacity="0.7" />
-              <circle cx="673" cy="246" r="4" fill="#E5DCBD" />
+              {/* Wind gusts (left pushing the sail) */}
+              <path d="M360 225 H520 C548 225 548 195 520 195" stroke="#0EA5E9" strokeWidth="4" strokeLinecap="round" opacity="0.55" />
+              <path d="M340 265 H540 C570 265 570 235 540 235" stroke="#0284C7" strokeWidth="3.5" strokeLinecap="round" opacity="0.45" />
+              <path d="M380 305 H500 C522 305 522 329 500 329" stroke="#38BDF8" strokeWidth="3" strokeLinecap="round" opacity="0.45" />
 
-              {/* Main Sailboat Centerpiece (crossing the horizon) */}
-              <g transform="translate(860, 120)">
-                <line x1="120" y1="10" x2="120" y2="232" stroke="#151B26" strokeWidth="4" strokeLinecap="round" />
-                {/* Billowing main sail */}
-                <path d="M120 20 Q215 110 120 205 Z" fill="#177354" opacity="0.45" />
-                {/* Secondary jib sail */}
-                <path d="M112 45 Q42 130 112 200 Z" fill="#486596" opacity="0.35" />
-                {/* Hull */}
-                <path d="M22 215 H225 L195 256 H52 Z" fill="#33455B" opacity="0.65" />
+              {/* Centerpiece Sailboat */}
+              <g transform="translate(530, 120)">
+                <line x1="120" y1="20" x2="120" y2="255" stroke="#0F172A" strokeWidth="6" strokeLinecap="round" opacity="0.65" />
+                <path d="M120 26 Q230 120 120 218 Z" fill="#10B981" opacity="0.7" />
+                <path d="M112 52 Q36 135 112 212 Z" fill="#38BDF8" opacity="0.75" />
+                <path d="M18 232 H232 L198 278 H50 Z" fill="#1E3A5F" opacity="0.82" />
+                <path d="M18 232 H232 L222 246 H26 Z" fill="#F59E0B" opacity="0.85" />
               </g>
 
-              {/* Anchor & Chain (Column 3 - Anchors) */}
-              <g transform="translate(970, 395)">
-                <line x1="40" y1="0" x2="40" y2="95" stroke="#33455B" strokeWidth="3" strokeDasharray="7 5" />
-                <circle cx="40" cy="105" r="9" stroke="#33455B" strokeWidth="3" />
-                <line x1="20" y1="125" x2="60" y2="125" stroke="#33455B" strokeWidth="3" strokeLinecap="round" />
-                <line x1="40" y1="114" x2="40" y2="168" stroke="#33455B" strokeWidth="3.5" strokeLinecap="round" />
-                <path d="M12 145 Q40 190 68 145" stroke="#33455B" strokeWidth="3.5" strokeLinecap="round" fill="none" />
+              {/* Island & Lighthouse (top right destination) */}
+              <ellipse cx="1090" cy="390" rx="160" ry="30" fill="#FCD34D" opacity="0.5" />
+              <path d="M970 390 Q1090 315 1210 390 Z" fill="#34D399" opacity="0.45" />
+              <rect x="1080" y="275" width="24" height="72" rx="4" fill="#FFFFFF" stroke="#334155" strokeWidth="2" opacity="0.7" />
+              <polygon points="1074,275 1110,275 1092,248" fill="#EF4444" opacity="0.75" />
+
+              {/* Underwater Anchor (bottom left) */}
+              <g transform="translate(595, 405)" opacity="0.55">
+                <line x1="40" y1="0" x2="40" y2="115" stroke="#334155" strokeWidth="4" strokeDasharray="8 6" />
+                <circle cx="40" cy="126" r="10" stroke="#E11D48" strokeWidth="4" />
+                <line x1="18" y1="148" x2="62" y2="148" stroke="#E11D48" strokeWidth="4" strokeLinecap="round" />
+                <line x1="40" y1="136" x2="40" y2="195" stroke="#E11D48" strokeWidth="4.5" strokeLinecap="round" />
+                <path d="M10 170 Q40 218 70 170" stroke="#E11D48" strokeWidth="4.5" strokeLinecap="round" fill="none" />
               </g>
 
-              {/* Rocks & Reefs Ahead (Column 4 - Risks) */}
-              <g transform="translate(1310, 345)">
-                <polygon points="10,165 65,45 125,165" fill="#33455B" opacity="0.4" />
-                <polygon points="95,165 160,15 235,165" fill="#33455B" opacity="0.55" />
-                <polygon points="195,165 250,65 305,165" fill="#33455B" opacity="0.35" />
+              {/* Rocks & Reefs Ahead (bottom right) */}
+              <g transform="translate(890, 385)" opacity="0.45">
+                <polygon points="10,120 70,18 130,120" fill="#64748B" />
+                <polygon points="95,120 170,0 245,120" fill="#475569" />
+                <polygon points="205,120 265,36 325,120" fill="#F59E0B" opacity="0.55" />
               </g>
+            </svg>
+          </div>
+        )}
+
+        {/* Radial Starfish Wheel Hub Backdrop */}
+        {template?.id === 'starfish' && (
+          <div
+            style={{ transform: 'translate(140px, 120px)', width: '1000px', height: '560px' }}
+            className="absolute pointer-events-none select-none flex items-center justify-center"
+            aria-hidden="true"
+          >
+            <svg width="1000" height="560" viewBox="0 0 1000 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="500" cy="275" r="220" stroke="#CBD5E1" strokeWidth="2" strokeDasharray="10 8" opacity="0.7" />
+              <line x1="500" y1="275" x2="500" y2="40" stroke="#10B981" strokeWidth="3" opacity="0.35" />
+              <line x1="500" y1="275" x2="860" y2="180" stroke="#0EA5E9" strokeWidth="3" opacity="0.35" />
+              <line x1="500" y1="275" x2="760" y2="480" stroke="#8B5CF6" strokeWidth="3" opacity="0.35" />
+              <line x1="500" y1="275" x2="240" y2="480" stroke="#F43F5E" strokeWidth="3" opacity="0.35" />
+              <line x1="500" y1="275" x2="140" y2="180" stroke="#F59E0B" strokeWidth="3" opacity="0.35" />
+              <circle cx="500" cy="275" r="56" fill="#FFFFFF" stroke="#177354" strokeWidth="3" />
+              <text x="500" y="280" textAnchor="middle" fill="#151B26" fontSize="13" fontWeight="700" fontFamily="Plus Jakarta Sans, sans-serif">STARFISH</text>
             </svg>
           </div>
         )}

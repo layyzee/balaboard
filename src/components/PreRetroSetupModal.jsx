@@ -162,8 +162,8 @@ export default function PreRetroSetupModal({
                     onClick={() => setSelectedTemplateId(template.id)}
                     className={`group cursor-pointer p-4 rounded-2xl border transition-colors flex flex-col justify-between relative ${
                       isSelected
-                        ? 'bg-white border-indigo-600 shadow-md ring-2 ring-indigo-500/20'
-                        : 'bg-white/80 hover:bg-white border-slate-200 hover:border-slate-300 hover:shadow-xs'
+                        ? 'bg-white border-[#177354] shadow-sm ring-2 ring-[#177354]/15'
+                        : 'bg-white/80 hover:bg-white border-slate-200 hover:border-slate-300'
                     }`}
                   >
                     <div>
@@ -187,6 +187,40 @@ export default function PreRetroSetupModal({
                         </div>
                         <h3 className="text-sm font-bold text-slate-800 leading-snug">{template.title}</h3>
                       </div>
+
+                      {/* Mini Spatial Layout Preview (exact zone shapes & colors) */}
+                      {template.zones && template.zones.length > 0 && (
+                        <div className="mb-2.5 rounded-lg bg-[#F4F7FA] border border-slate-200/70 p-1.5 h-16 flex items-center justify-center overflow-hidden">
+                          <svg viewBox="0 0 180 72" className="w-full h-full">
+                            {(() => {
+                              const xs = template.zones.map(z => z.x);
+                              const ys = template.zones.map(z => z.y);
+                              const maxX = Math.max(...template.zones.map(z => z.x + z.width));
+                              const maxY = Math.max(...template.zones.map(z => z.y + z.height));
+                              const minX = Math.min(...xs);
+                              const minY = Math.min(...ys);
+                              const w = Math.max(maxX - minX, 1);
+                              const h = Math.max(maxY - minY, 1);
+                              const colorMap = {
+                                green: ['#dcfce7', '#10b981'],
+                                blue: ['#e0f2fe', '#0ea5e9'],
+                                pink: ['#ffe4e6', '#f43f5e'],
+                                yellow: ['#fef3c7', '#f59e0b'],
+                                orange: ['#ffedd5', '#f97316'],
+                                purple: ['#ede9fe', '#8b5cf6']
+                              };
+                              return template.zones.map(z => {
+                                const [fill, stroke] = colorMap[z.stickyColor] || ['#f1f5f9', '#64748b'];
+                                const rx = 6 + ((z.x - minX) / w) * 168;
+                                const ry = 4 + ((z.y - minY) / h) * 64;
+                                const rw = Math.max(8, (z.width / w) * 168);
+                                const rh = Math.max(8, (z.height / h) * 64);
+                                return <rect key={z.id} x={rx} y={ry} width={rw} height={rh} rx="3" fill={fill} stroke={stroke} strokeWidth="1.2" />;
+                              });
+                            })()}
+                          </svg>
+                        </div>
+                      )}
 
                       <p className="text-xs text-slate-500 line-clamp-2 mb-3">
                         {template.description}
