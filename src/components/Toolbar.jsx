@@ -334,7 +334,7 @@ export default function Toolbar({
   return (
     <div ref={toolbarRef} className={`fixed ${positionClass} left-1 right-1 sm:left-3 sm:right-3 z-40 flex ${dockPosition === 'bottom' ? 'flex-col-reverse' : 'flex-col'} items-center pointer-events-none transition-colors`}>
       {/* Main Single-Bar Navigation Island */}
-      <header className="w-full max-w-full flex items-center justify-between gap-1 sm:gap-2 pointer-events-auto">
+      <header className="w-full max-w-full overflow-x-auto flex items-center justify-between gap-1 sm:gap-2 pointer-events-auto pb-0.5">
         {/* Left Section: Logo & Miro Templates */}
         <div className="flex items-center gap-1 sm:gap-1.5 bg-white/95 backdrop-blur-md border border-slate-200/90 px-2 sm:px-3 py-1 sm:py-1.5 rounded-2xl shadow-sm shrink-0">
           <div className="flex items-center gap-1 sm:gap-1.5 pr-1.5 sm:pr-2 border-r border-slate-200">

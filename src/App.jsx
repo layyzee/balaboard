@@ -93,8 +93,8 @@ export default function App() {
   });
 
   // Canvas Viewport State (Zoom & Pan)
-  const [scale, setScale] = useState(0.85);
-  const [pan, setPan] = useState({ x: 80, y: 110 });
+  const [scale, setScale] = useState(0.75);
+  const [pan, setPan] = useState({ x: 56, y: 88 });
   const [showGrid, setShowGrid] = useState(true);
 
   // Phase 10: Canvas Tools, Drawings & Connectors

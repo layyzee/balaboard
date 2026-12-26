@@ -10,7 +10,7 @@ export default function TemplateZone({ zone, onAddNote }) {
       style={{
         transform: `translate(${zone.x}px, ${zone.y}px)`,
         width: `${zone.width}px`,
-        height: `${zone.height}px`
+        height: `${Math.max(zone.height, 740)}px`
       }}
       className={`absolute rounded-2xl border-2 border-dashed p-5 flex flex-col justify-between select-none transition-colors shadow-xs ${zone.color}`}
     >
