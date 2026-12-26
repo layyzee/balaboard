@@ -313,7 +313,12 @@ export default function Canvas({
             key={zone.id}
             zone={zone}
             onAddNote={(z) => {
-              onAddNoteAtPos(z.x + 40, z.y + 120, z.stickyColor || 'yellow');
+              const existingInZone = stickyNotes.filter(
+                (n) => n.x >= z.x && n.x < z.x + z.width
+              ).length;
+              const col = existingInZone % 2;
+              const row = Math.floor(existingInZone / 2);
+              onAddNoteAtPos(z.x + 20 + col * 182, z.y + 62 + row * 164, z.stickyColor || 'yellow');
             }}
           />
         ))}

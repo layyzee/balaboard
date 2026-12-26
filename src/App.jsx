@@ -382,7 +382,7 @@ export default function App() {
       votes: 0,
       reactions: {},
       tags: [],
-      rotation: +(Math.random() * 4 - 2).toFixed(1)
+      rotation: 0
     };
     setStickyNotes(prev => [...prev, newNote]);
     sendNoteCreate(newNote);

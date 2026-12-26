@@ -335,7 +335,7 @@ export default function Toolbar({
   return (
     <div ref={toolbarRef} className={`fixed ${positionClass} left-1 right-1 sm:left-3 sm:right-3 z-40 flex ${dockPosition === 'bottom' ? 'flex-col-reverse' : 'flex-col'} items-center pointer-events-none transition-colors`}>
       {/* Main Single-Bar Navigation Island */}
-      <header className="w-full max-w-full overflow-x-auto flex items-center justify-between gap-1 sm:gap-2 pointer-events-auto pb-0.5">
+      <header className="w-full max-w-full flex items-center justify-between gap-1 sm:gap-2 pointer-events-auto pb-0.5 overflow-visible">
         {/* Left Section: Portfolio Link, Logo & Templates */}
         <div className="flex items-center gap-1 sm:gap-1.5 bg-white/95 backdrop-blur-md border border-slate-200/90 px-2 sm:px-3 py-1 sm:py-1.5 rounded-2xl shadow-sm shrink-0">
           <a
@@ -548,20 +548,31 @@ export default function Toolbar({
               title={`Color: ${PASTEL_COLORS[selectedStickyColor].label} (Click to change)`}
             />
             {showColorMenu && (
-              <div className={`absolute ${dockPosition === 'bottom' ? 'bottom-8' : 'top-8'} left-0 bg-white border border-slate-200 rounded-2xl p-1.5 shadow-sm z-50 flex gap-1 animate-fadeIn`}>
-                {Object.keys(PASTEL_COLORS).map(c => (
-                  <button
-                    key={c}
-                    onClick={() => {
-                      setSelectedStickyColor(c);
-                      setShowColorMenu(false);
-                    }}
-                    className={`w-5 h-5 rounded-full border transition-transform ${PASTEL_COLORS[c].dot} ${
-                      selectedStickyColor === c ? 'scale-125 border-slate-700 shadow-sm' : 'border-slate-300'
-                    }`}
-                    title={PASTEL_COLORS[c].label}
-                  />
-                ))}
+              <div className={`absolute ${dockPosition === 'bottom' ? 'bottom-9' : 'top-9'} right-0 bg-white border border-[#D6E0EA] rounded-xl p-2 shadow-md z-[100] w-44 animate-fadeIn`}>
+                <div className="text-[10px] font-mono text-slate-400 px-1.5 pb-1.5 border-b border-slate-100 mb-1">
+                  Sticky note color
+                </div>
+                <div className="space-y-0.5">
+                  {Object.keys(PASTEL_COLORS).map(c => (
+                    <button
+                      key={c}
+                      type="button"
+                      onClick={() => {
+                        setSelectedStickyColor(c);
+                        setShowColorMenu(false);
+                        playSound('pop');
+                      }}
+                      className={`w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                        selectedStickyColor === c
+                          ? 'bg-[#177354]/10 text-[#151B26]'
+                          : 'text-slate-600 hover:bg-[#F4F7FA] hover:text-[#151B26]'
+                      }`}
+                    >
+                      <span className={`w-3.5 h-3.5 rounded-full border border-slate-300/80 shrink-0 ${PASTEL_COLORS[c].dot}`} />
+                      <span className="truncate">{PASTEL_COLORS[c].label}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
             )}
           </div>
