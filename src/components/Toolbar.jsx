@@ -140,7 +140,7 @@ export default function Toolbar({
   // Icebreaker & Stepper Compact State
   const [icebreakerIndex, setIcebreakerIndex] = useState(0);
   const [showIcebreakerBanner, setShowIcebreakerBanner] = useState(false);
-  const [isCompactStepper, setIsCompactStepper] = useState(() => (typeof window !== 'undefined' ? window.innerWidth < 1400 : true));
+  const [isCompactStepper, setIsCompactStepper] = useState(true);
 
   const activePhase = RETRO_PHASES[currentPhaseIndex] || RETRO_PHASES[0];
 
@@ -339,10 +339,11 @@ export default function Toolbar({
         <div className="flex items-center gap-1 sm:gap-1.5 bg-white/95 backdrop-blur-md border border-slate-200/90 px-2 sm:px-3 py-1 sm:py-1.5 rounded-2xl shadow-sm shrink-0">
           <a
             href="https://layyzee.github.io/"
-            className="hidden md:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium text-slate-500 hover:text-[#151B26] hover:bg-slate-100 transition-colors"
+            className="hidden md:inline-flex items-center gap-1 px-1.5 py-1 rounded-lg text-[11px] font-medium text-slate-500 hover:text-[#151B26] hover:bg-slate-100 transition-colors"
             title="Back to Balaji Palani's Portfolio"
           >
-            ← Portfolio
+            <span>←</span>
+            <span className="hidden 2xl:inline">Portfolio</span>
           </a>
           <div className="flex items-center gap-1 sm:gap-1.5 pr-1.5 sm:pr-2 border-r border-slate-200">
             <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-xl bg-[#177354] flex items-center justify-center text-white shadow-sm font-semibold text-xs sm:text-sm">
@@ -377,7 +378,7 @@ export default function Toolbar({
           {onOpenSandboxModal && (
             <button
               onClick={onOpenSandboxModal}
-              className="hidden xl:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-slate-600 hover:text-[#151B26] hover:bg-slate-100 text-xs font-medium transition-colors"
+              className="hidden 2xl:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-slate-600 hover:text-[#151B26] hover:bg-slate-100 text-xs font-medium transition-colors"
               title="Open sample board & room switcher"
             >
               <span>Rooms</span>
