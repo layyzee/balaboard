@@ -19,6 +19,7 @@ export default function ActionItemsDrawer({
   const [newAssignee, setNewAssignee] = useState('');
   const [copied, setCopied] = useState(false);
   const [snapshotSaved, setSnapshotSaved] = useState(false);
+  const [apexSyncState, setApexSyncState] = useState(null); // { ok: bool, msg: string }
   const [votesUsed, setVotesUsed] = useState(() => Number(localStorage.getItem('balaboard_votes_used') || '0'));
   const [snapshots, setSnapshots] = useState(() => {
     try {
@@ -131,6 +132,47 @@ export default function ActionItemsDrawer({
   const totalVotes = stickyNotes.reduce((sum, n) => sum + (n.votes || 0), 0);
 
   const votesLeft = Math.max(0, VOTE_BUDGET - votesUsed);
+
+  const handleSendToApexAgile = async () => {
+    const open = actionItems.filter(a => !a.completed);
+    if (open.length === 0) {
+      setApexSyncState({ ok: false, msg: 'No open action items to send.' });
+      return;
+    }
+    setApexSyncState({ ok: true, msg: 'Sending to Apex Agile…' });
+    const endpoints = [
+      'http://127.0.0.1:3004/api/issues',
+      'https://apex-agile.vercel.app/api/issues'
+    ];
+    let sent = 0;
+    for (const item of open) {
+      const payload = {
+        project_id: 'proj-bfsi',
+        title: item.title,
+        description: `Created from Cadence retrospective action item (Owner: ${item.assignee || 'Unassigned'}).`,
+        issue_type: 'task',
+        priority: 'medium',
+        story_points: 2
+      };
+      for (const url of endpoints) {
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) { sent++; break; }
+        } catch {
+          // Try next endpoint
+        }
+      }
+    }
+    if (sent > 0) {
+      setApexSyncState({ ok: true, msg: `Sent ${sent} action item${sent === 1 ? '' : 's'} to Apex Agile` });
+    } else {
+      setApexSyncState({ ok: false, msg: 'Could not reach Apex Agile (use Export Jira CSV or start :3004).' });
+    }
+  };
 
   const handleStartNextSprint = () => {
     if (!window.confirm('Start Next Sprint? This will save a snapshot, archive completed actions, carry open actions forward, reset your dot-vote budget (5/5), and clear the sticky notes.')) {
@@ -366,13 +408,39 @@ export default function ActionItemsDrawer({
             </>
           )}
         </button>
-        <button
-          onClick={handleExportJiraCsv}
-          disabled={actionItems.length === 0}
-          className="flex items-center justify-center gap-2 w-full py-2 rounded-xl bg-white hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-[#151B26] border border-slate-200/90 text-xs font-medium transition-colors"
-        >
-          <span>Export Jira CSV (RFC-4180)</span>
-        </button>
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            onClick={handleExportJiraCsv}
+            disabled={actionItems.length === 0}
+            className="flex items-center justify-center gap-1.5 py-2 rounded-xl bg-white hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-[#151B26] border border-slate-200/90 text-[11px] font-medium transition-colors"
+          >
+            <span>Jira CSV</span>
+          </button>
+          <button
+            onClick={handleSendToApexAgile}
+            disabled={actionItems.filter(a => !a.completed).length === 0}
+            className="flex items-center justify-center gap-1.5 py-2 rounded-xl bg-[#177354] hover:bg-[#486596] disabled:opacity-40 disabled:cursor-not-allowed text-white text-[11px] font-semibold transition-colors"
+          >
+            <span>Send to Apex ↗</span>
+          </button>
+        </div>
+        {apexSyncState && (
+          <div className={`text-[11px] px-2.5 py-1.5 rounded-lg border flex items-center justify-between gap-2 ${
+            apexSyncState.ok
+              ? 'bg-emerald-50 text-emerald-900 border-emerald-200'
+              : 'bg-amber-50 text-amber-900 border-amber-200'
+          }`}>
+            <span>{apexSyncState.msg}</span>
+            <a
+              href="https://apex-agile.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline font-medium shrink-0"
+            >
+              Open Apex
+            </a>
+          </div>
+        )}
       </div>
     </aside>
   );
