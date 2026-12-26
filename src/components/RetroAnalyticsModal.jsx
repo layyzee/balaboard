@@ -126,9 +126,9 @@ export default function RetroAnalyticsModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 w-full max-w-2xl overflow-hidden flex flex-col max-h-[92vh]">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-purple-700 via-indigo-600 to-blue-700 text-white">
+        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-900 text-white">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center shadow-inner">
               <BarChart2 size={20} className="text-white" />
@@ -136,7 +136,7 @@ export default function RetroAnalyticsModal({
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-base font-bold tracking-tight">Retrospective Analytics & Team Health</h2>
-                <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-400 text-emerald-950">
+                <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-emerald-400 text-emerald-950">
                   Sprint Pulse
                 </span>
               </div>
@@ -160,7 +160,7 @@ export default function RetroAnalyticsModal({
           <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">
+                <span className="text-[10px] font-bold text-slate-500 tracking-normal">
                   Agile Health Assessment
                 </span>
                 <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${healthBadge.color}`}>
@@ -173,7 +173,7 @@ export default function RetroAnalyticsModal({
             </div>
 
             <div className="text-right shrink-0">
-              <span className="text-2xl font-black text-indigo-700 block">
+              <span className="text-2xl font-semibold text-indigo-700 block">
                 {sentimentScore}%
               </span>
               <span className="text-[10px] text-slate-500 font-bold uppercase">
@@ -188,9 +188,9 @@ export default function RetroAnalyticsModal({
             <div className="p-3.5 rounded-2xl bg-indigo-50/60 border border-indigo-100 flex flex-col justify-between">
               <div className="flex items-center justify-between text-indigo-600 mb-2">
                 <TrendingUp size={16} />
-                <span className="text-[10px] font-bold uppercase tracking-wider">Sentiment</span>
+                <span className="text-[10px] font-bold tracking-normal">Sentiment</span>
               </div>
-              <div className="text-xl font-black text-indigo-950">
+              <div className="text-xl font-semibold text-indigo-950">
                 {positivePercent}%
               </div>
               <span className="text-[10px] text-indigo-700/80 font-medium mt-1">
@@ -202,9 +202,9 @@ export default function RetroAnalyticsModal({
             <div className="p-3.5 rounded-2xl bg-emerald-50/60 border border-emerald-100 flex flex-col justify-between">
               <div className="flex items-center justify-between text-emerald-600 mb-2">
                 <Users size={16} />
-                <span className="text-[10px] font-bold uppercase tracking-wider">Engagement</span>
+                <span className="text-[10px] font-bold tracking-normal">Engagement</span>
               </div>
-              <div className="text-xl font-black text-emerald-950">
+              <div className="text-xl font-semibold text-emerald-950">
                 {authorCount} Active
               </div>
               <span className="text-[10px] text-emerald-700/80 font-medium mt-1">
@@ -216,9 +216,9 @@ export default function RetroAnalyticsModal({
             <div className="p-3.5 rounded-2xl bg-amber-50/60 border border-amber-100 flex flex-col justify-between">
               <div className="flex items-center justify-between text-amber-600 mb-2">
                 <ThumbsUp size={16} />
-                <span className="text-[10px] font-bold uppercase tracking-wider">Consensus</span>
+                <span className="text-[10px] font-bold tracking-normal">Consensus</span>
               </div>
-              <div className="text-xl font-black text-amber-950">
+              <div className="text-xl font-semibold text-amber-950">
                 {totalVotes} Votes
               </div>
               <span className="text-[10px] text-amber-700/80 font-medium mt-1">
@@ -230,9 +230,9 @@ export default function RetroAnalyticsModal({
             <div className="p-3.5 rounded-2xl bg-blue-50/60 border border-blue-100 flex flex-col justify-between">
               <div className="flex items-center justify-between text-blue-600 mb-2">
                 <CheckSquare size={16} />
-                <span className="text-[10px] font-bold uppercase tracking-wider">Actions</span>
+                <span className="text-[10px] font-bold tracking-normal">Actions</span>
               </div>
-              <div className="text-xl font-black text-blue-950">
+              <div className="text-xl font-semibold text-blue-950">
                 {actionItems.length} Tasks
               </div>
               <span className="text-[10px] text-blue-700/80 font-medium mt-1">
@@ -244,15 +244,15 @@ export default function RetroAnalyticsModal({
           {/* Feedback Sentiment Distribution Bars */}
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs font-bold text-slate-700">
-              <span className="uppercase tracking-wider">Feedback Sentiment Distribution</span>
+              <span className="tracking-normal">Feedback Sentiment Distribution</span>
               <span className="text-slate-400 font-normal">{totalNotes} Total Notes</span>
             </div>
 
             {/* Combined Bar */}
             <div className="w-full h-3 rounded-full overflow-hidden flex bg-slate-100">
-              <div style={{ width: `${positivePercent}%` }} className="bg-emerald-500 h-full transition-all" title={`Celebrations: ${positivePercent}%`} />
-              <div style={{ width: `${ideaPercent}%` }} className="bg-amber-400 h-full transition-all" title={`Ideas: ${ideaPercent}%`} />
-              <div style={{ width: `${frictionPercent}%` }} className="bg-rose-400 h-full transition-all" title={`Friction: ${frictionPercent}%`} />
+              <div style={{ width: `${positivePercent}%` }} className="bg-emerald-500 h-full transition-colors" title={`Celebrations: ${positivePercent}%`} />
+              <div style={{ width: `${ideaPercent}%` }} className="bg-amber-400 h-full transition-colors" title={`Ideas: ${ideaPercent}%`} />
+              <div style={{ width: `${frictionPercent}%` }} className="bg-rose-400 h-full transition-colors" title={`Friction: ${frictionPercent}%`} />
             </div>
 
             {/* Legend */}
@@ -274,7 +274,7 @@ export default function RetroAnalyticsModal({
 
           {/* Top Voted Priorities */}
           <div className="space-y-2.5 pt-2 border-t border-slate-100">
-            <span className="text-xs font-bold text-slate-700 uppercase tracking-wider block">
+            <span className="text-xs font-bold text-slate-700 tracking-normal block">
               🏆 Top-Voted Team Priorities from Retrospective
             </span>
 
@@ -288,7 +288,7 @@ export default function RetroAnalyticsModal({
                     className="p-3 rounded-2xl bg-white border border-slate-200/90 shadow-xs flex items-center justify-between gap-3"
                   >
                     <div className="flex items-center gap-2.5 flex-1 min-w-0">
-                      <span className="w-6 h-6 rounded-xl bg-amber-100 text-amber-900 font-black flex items-center justify-center text-xs shrink-0">
+                      <span className="w-6 h-6 rounded-xl bg-amber-100 text-amber-900 font-semibold flex items-center justify-center text-xs shrink-0">
                         #{idx + 1}
                       </span>
                       <div className="truncate">
@@ -338,7 +338,7 @@ export default function RetroAnalyticsModal({
             </button>
             <button
               onClick={handleCopyExecutiveReport}
-              className="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold text-xs shadow-md shadow-purple-500/20 flex items-center gap-1.5 transition-all hover:scale-105 active:scale-95"
+              className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md flex items-center gap-1.5 transition-colors"
             >
               {copiedReport ? <Check size={14} className="text-emerald-300" /> : <Copy size={14} />}
               <span>{copiedReport ? 'Report Copied to Clipboard!' : 'Copy Executive Report (Markdown)'}</span>

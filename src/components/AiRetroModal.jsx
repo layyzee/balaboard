@@ -145,11 +145,11 @@ export default function AiRetroModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/60 backdrop-blur-md animate-fadeIn">
-      <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-4xl h-[88vh] flex flex-col overflow-hidden">
+      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 w-full max-w-4xl h-[88vh] flex flex-col overflow-hidden">
         {/* Modal Header */}
-        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-indigo-50/60 via-purple-50/40 to-white">
+        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/25">
+            <div className="w-9 h-9 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-md">
               <Sparkles size={20} />
             </div>
             <div>
@@ -176,7 +176,7 @@ export default function AiRetroModal({
         <div className="flex items-center gap-2 px-6 pt-3 border-b border-slate-100 bg-slate-50/50">
           <button
             onClick={() => setActiveTab('summary')}
-            className={`flex items-center gap-2 pb-3 px-3 text-xs font-bold border-b-2 transition-all ${
+            className={`flex items-center gap-2 pb-3 px-3 text-xs font-bold border-b-2 transition-colors ${
               activeTab === 'summary'
                 ? 'border-indigo-600 text-indigo-600'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -188,7 +188,7 @@ export default function AiRetroModal({
 
           <button
             onClick={() => setActiveTab('smart-actions')}
-            className={`flex items-center gap-2 pb-3 px-3 text-xs font-bold border-b-2 transition-all ${
+            className={`flex items-center gap-2 pb-3 px-3 text-xs font-bold border-b-2 transition-colors ${
               activeTab === 'smart-actions'
                 ? 'border-indigo-600 text-indigo-600'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -205,7 +205,7 @@ export default function AiRetroModal({
 
           <button
             onClick={() => setActiveTab('coach')}
-            className={`flex items-center gap-2 pb-3 px-3 text-xs font-bold border-b-2 transition-all ${
+            className={`flex items-center gap-2 pb-3 px-3 text-xs font-bold border-b-2 transition-colors ${
               activeTab === 'coach'
                 ? 'border-indigo-600 text-indigo-600'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -217,7 +217,7 @@ export default function AiRetroModal({
 
           <button
             onClick={() => setActiveTab('settings')}
-            className={`ml-auto flex items-center gap-1.5 pb-3 px-3 text-xs font-bold border-b-2 transition-all ${
+            className={`ml-auto flex items-center gap-1.5 pb-3 px-3 text-xs font-bold border-b-2 transition-colors ${
               activeTab === 'settings'
                 ? 'border-indigo-600 text-indigo-600'
                 : 'border-transparent text-slate-400 hover:text-slate-700'
@@ -253,7 +253,7 @@ export default function AiRetroModal({
                   <button
                     onClick={handleGenerateSummary}
                     disabled={isLoadingSummary}
-                    className="px-4 py-2 bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow-md shadow-indigo-500/20 disabled:opacity-50 transition-all hover:scale-105"
+                    className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow-md disabled:opacity-50 transition-colors"
                   >
                     {isLoadingSummary ? <Loader2 size={15} className="animate-spin" /> : <Sparkles size={15} />}
                     <span>{summaryText ? 'Re-Analyze Notes' : 'Generate AI Summary'}</span>
@@ -300,7 +300,7 @@ export default function AiRetroModal({
                   {smartActions.length > 0 && (
                     <button
                       onClick={handleImportToBoard}
-                      className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs ${
+                      className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors shadow-xs ${
                         hasImportedActions ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200'
                       }`}
                     >
@@ -311,7 +311,7 @@ export default function AiRetroModal({
                   <button
                     onClick={handleGenerateSmartActions}
                     disabled={isLoadingActions}
-                    className="px-4 py-2 bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow-md shadow-indigo-500/20 disabled:opacity-50 transition-all hover:scale-105"
+                    className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow-md disabled:opacity-50 transition-colors"
                   >
                     {isLoadingActions ? <Loader2 size={15} className="animate-spin" /> : <Target size={15} />}
                     <span>{smartActions.length > 0 ? 'Re-Synthesize' : 'Generate SMART Actions'}</span>
@@ -416,7 +416,7 @@ export default function AiRetroModal({
                   <span>Consulting Agile Coaching Playbook...</span>
                 </div>
               ) : coachAnswer ? (
-                <div className="p-5 bg-gradient-to-br from-indigo-50/60 to-purple-50/40 border border-indigo-100 rounded-2xl text-xs text-slate-800 leading-relaxed whitespace-pre-wrap">
+                <div className="p-5 bg-indigo-600 border border-indigo-100 rounded-2xl text-xs text-slate-800 leading-relaxed whitespace-pre-wrap">
                   {coachAnswer}
                 </div>
               ) : null}
@@ -440,7 +440,7 @@ export default function AiRetroModal({
                   <button
                     type="button"
                     onClick={() => setConfig(c => ({ ...c, provider: 'groq' }))}
-                    className={`p-3 rounded-xl border text-xs font-bold text-left transition-all ${
+                    className={`p-3 rounded-xl border text-xs font-bold text-left transition-colors ${
                       config.provider === 'groq' ? 'border-indigo-600 bg-indigo-50/80 text-indigo-800' : 'border-slate-200 bg-white text-slate-600'
                     }`}
                   >
@@ -450,7 +450,7 @@ export default function AiRetroModal({
                   <button
                     type="button"
                     onClick={() => setConfig(c => ({ ...c, provider: 'ollama' }))}
-                    className={`p-3 rounded-xl border text-xs font-bold text-left transition-all ${
+                    className={`p-3 rounded-xl border text-xs font-bold text-left transition-colors ${
                       config.provider === 'ollama' ? 'border-indigo-600 bg-indigo-50/80 text-indigo-800' : 'border-slate-200 bg-white text-slate-600'
                     }`}
                   >

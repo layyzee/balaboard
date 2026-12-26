@@ -212,7 +212,7 @@ export default function Canvas({
               <path d="M20 105 L180 105 L150 140 L50 140 Z" fill="#0369a1" />
               <line x1="100" y1="10" x2="100" y2="105" stroke="#0f172a" strokeWidth="4" strokeLinecap="round" />
             </svg>
-            <span className="text-xs font-bold text-slate-500 uppercase tracking-widest mt-1">Our Team Sprint Journey</span>
+            <span className="text-xs font-bold text-slate-500 tracking-normal mt-1">Our Team Sprint Journey</span>
           </div>
         )}
 

@@ -177,7 +177,7 @@ export default function StickyNote({
         width: `${note.width || 170}px`,
         minHeight: `${note.height || 150}px`
       }}
-      className={`absolute select-none rounded-2xl p-3 transition-all group flex flex-col justify-between border ${
+      className={`absolute select-none rounded-2xl p-3 transition-colors group flex flex-col justify-between border ${
         palette.bg
       } ${palette.border} ${
         isConnectorSource
@@ -186,12 +186,12 @@ export default function StickyNote({
           ? 'shadow-sticky-drag z-30 cursor-grabbing scale-105'
           : activeTool === 'connector'
           ? 'cursor-pointer hover:ring-2 hover:ring-indigo-400'
-          : heatmapClass ? `${heatmapClass} cursor-grab hover:shadow-xl` : 'shadow-sticky cursor-grab hover:shadow-lg'
+          : heatmapClass ? `${heatmapClass} cursor-grab hover:shadow-sm` : 'shadow-sticky cursor-grab hover:shadow-sm'
       } ${isDimmed ? 'opacity-20' : 'opacity-100'}`}
     >
       {/* Radiant Top Voted Pill Badge for 6+ Votes */}
       {votes >= 6 && (
-        <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-gradient-to-r from-amber-500 to-orange-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow-md flex items-center gap-1 z-20 pointer-events-none animate-bounce">
+        <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-amber-600 text-white text-[10px] font-semibold px-2 py-0.5 rounded-full shadow-sm flex items-center gap-1 z-20 pointer-events-none">
           <span>🏆</span>
           <span>Top Voted ({votes})</span>
         </div>
@@ -278,13 +278,13 @@ export default function StickyNote({
         {showColorPicker && (
           <div
             onClick={(e) => e.stopPropagation()}
-            className="absolute top-7 left-0 z-40 bg-white rounded-xl shadow-xl border border-slate-200 p-2 flex gap-1.5 animate-fadeIn"
+            className="absolute top-7 left-0 z-40 bg-white rounded-xl shadow-sm border border-slate-200 p-2 flex gap-1.5 animate-fadeIn"
           >
             {Object.entries(PASTEL_COLORS).map(([colorKey, clr]) => (
               <button
                 key={colorKey}
                 onClick={(e) => handleColorChange(colorKey, e)}
-                className={`w-5 h-5 rounded-full ${clr.dot} border border-slate-300 hover:scale-125 transition-transform flex items-center justify-center`}
+                className={`w-5 h-5 rounded-full ${clr.dot} border border-slate-300 hover:border-slate-500 transition-colors flex items-center justify-center`}
                 title={clr.label}
               >
                 {note.color === colorKey && <Check size={10} className="text-white" />}
@@ -297,13 +297,13 @@ export default function StickyNote({
         {showReactionsMenu && (
           <div
             onClick={(e) => e.stopPropagation()}
-            className="absolute top-7 left-0 z-40 bg-white rounded-xl shadow-xl border border-slate-200 p-1.5 flex gap-1 animate-fadeIn"
+            className="absolute top-7 left-0 z-40 bg-white rounded-xl shadow-sm border border-slate-200 p-1.5 flex gap-1 animate-fadeIn"
           >
             {QUICK_EMOJIS.map((emoji) => (
               <button
                 key={emoji}
                 onClick={(e) => handleAddReaction(emoji, e)}
-                className="text-base p-1 hover:bg-slate-100 rounded-lg transition-transform hover:scale-125"
+                className="text-base p-1 hover:bg-slate-100 rounded-lg transition-colors"
               >
                 {emoji}
               </button>
@@ -315,7 +315,7 @@ export default function StickyNote({
         {showTagsMenu && (
           <div
             onClick={(e) => e.stopPropagation()}
-            className="absolute top-7 left-0 z-40 bg-white rounded-xl shadow-xl border border-slate-200 p-2 flex flex-col gap-1 w-32 animate-fadeIn"
+            className="absolute top-7 left-0 z-40 bg-white rounded-xl shadow-sm border border-slate-200 p-2 flex flex-col gap-1 w-32 animate-fadeIn"
           >
             {QUICK_TAGS.map((t) => {
               const isAttached = (note.tags || []).includes(t);
@@ -412,7 +412,7 @@ export default function StickyNote({
               setShowReactionsMenu(false);
               setShowTagsMenu(false);
             }}
-            className="flex items-center gap-1 group/author hover:scale-105 active:scale-95 transition-all text-left"
+            className="flex items-center gap-1 group/author transition-colors text-left"
             title="Click to claim note or change author"
           >
             {note.author && note.author !== 'Anonymous' ? (
@@ -438,9 +438,9 @@ export default function StickyNote({
             <div
               ref={authorMenuRef}
               onClick={(e) => e.stopPropagation()}
-              className="absolute bottom-7 left-0 z-50 bg-white rounded-2xl shadow-2xl border border-slate-200/90 p-2.5 flex flex-col gap-1.5 w-48 animate-fadeIn text-slate-800"
+              className="absolute bottom-7 left-0 z-50 bg-white rounded-2xl shadow-sm border border-slate-200/90 p-2.5 flex flex-col gap-1.5 w-48 animate-fadeIn text-slate-800"
             >
-              <div className="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider px-1 pb-1 border-b border-slate-100 flex items-center justify-between">
+              <div className="text-[10px] font-semibold text-slate-400 tracking-normal px-1 pb-1 border-b border-slate-100 flex items-center justify-between">
                 <span>Note Author</span>
                 <span className="text-[9px] text-indigo-600 font-bold bg-indigo-50 px-1.5 py-0.5 rounded-full">1-Click</span>
               </div>
@@ -448,7 +448,7 @@ export default function StickyNote({
               {/* Quick Action 1: Claim as Current User */}
               <button
                 onClick={(e) => handleSetAuthor(currentUser?.name || 'Me', e)}
-                className={`w-full flex items-center gap-2 px-2 py-1.5 rounded-xl text-xs font-bold transition-all text-left ${
+                className={`w-full flex items-center gap-2 px-2 py-1.5 rounded-xl text-xs font-bold transition-colors text-left ${
                   note.author === (currentUser?.name || 'Me')
                     ? 'bg-indigo-50 text-indigo-700 border border-indigo-200'
                     : 'hover:bg-slate-50 text-slate-700'
@@ -461,7 +461,7 @@ export default function StickyNote({
               {/* Quick Action 2: Make Anonymous */}
               <button
                 onClick={(e) => handleSetAuthor('Anonymous', e)}
-                className={`w-full flex items-center gap-2 px-2 py-1.5 rounded-xl text-xs font-medium transition-all text-left ${
+                className={`w-full flex items-center gap-2 px-2 py-1.5 rounded-xl text-xs font-medium transition-colors text-left ${
                   !note.author || note.author === 'Anonymous'
                     ? 'bg-amber-50 text-amber-800 font-bold border border-amber-200'
                     : 'hover:bg-slate-50 text-slate-600'
@@ -479,7 +479,7 @@ export default function StickyNote({
                     <button
                       key={u.id}
                       onClick={(e) => handleSetAuthor(u.name, e)}
-                      className={`text-[10px] font-bold px-2 py-0.5 rounded-lg border transition-all ${
+                      className={`text-[10px] font-bold px-2 py-0.5 rounded-lg border transition-colors ${
                         note.author === u.name
                           ? 'bg-indigo-600 text-white border-indigo-600 shadow-2xs'
                           : 'bg-slate-50 hover:bg-indigo-50 hover:text-indigo-700 text-slate-600 border-slate-200'
@@ -510,7 +510,7 @@ export default function StickyNote({
           {/* Dot Vote Pill */}
           <button
             onClick={handleVote}
-            className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold transition-transform hover:scale-110 active:scale-95 shadow-xs ${
+            className={`flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold transition-transform shadow-xs ${
               (note.votes || 0) > 0
                 ? 'bg-indigo-600 text-white'
                 : 'bg-white/80 hover:bg-white text-slate-700 border border-black/5'

@@ -802,12 +802,12 @@ export default function App() {
 
       {/* Spotlight Audience Banner */}
       {activeSpotlight && (
-        <div className={`fixed ${dockPosition === 'bottom' ? 'bottom-20' : 'top-16'} left-1/2 -translate-x-1/2 z-40 bg-purple-900/95 backdrop-blur-md text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-2xl flex items-center gap-2.5 animate-fadeIn border border-purple-400/40 select-none`}>
+        <div className={`fixed ${dockPosition === 'bottom' ? 'bottom-20' : 'top-16'} left-1/2 -translate-x-1/2 z-40 bg-purple-900/95 backdrop-blur-md text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-sm flex items-center gap-2.5 animate-fadeIn border border-purple-400/40 select-none`}>
           <span className="w-2.5 h-2.5 rounded-full bg-purple-400 animate-ping" />
           <span>Following {activeSpotlight.facilitatorAvatar || '👑'} {activeSpotlight.facilitatorName}'s Spotlight</span>
           <button
             onClick={() => setActiveSpotlight(null)}
-            className="ml-2 px-2.5 py-0.5 rounded-full bg-white/20 hover:bg-white/30 text-[10px] font-extrabold uppercase tracking-wider transition-colors"
+            className="ml-2 px-2.5 py-0.5 rounded-full bg-white/20 hover:bg-white/30 text-[10px] font-semibold tracking-normal transition-colors"
           >
             Stop Following
           </button>

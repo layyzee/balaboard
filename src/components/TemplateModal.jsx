@@ -16,7 +16,7 @@ export default function TemplateModal({ isOpen, onClose, currentTemplateId, onSe
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-fade-in">
       <div 
-        className="bg-white rounded-3xl border border-slate-200/80 shadow-2xl w-full max-w-3xl overflow-hidden flex flex-col max-h-[85vh]"
+        className="bg-white rounded-2xl border border-slate-200/80 shadow-sm w-full max-w-3xl overflow-hidden flex flex-col max-h-[85vh]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
@@ -46,7 +46,7 @@ export default function TemplateModal({ isOpen, onClose, currentTemplateId, onSe
                   onSelectTemplate(template);
                   onClose();
                 }}
-                className={`flex flex-col p-4 rounded-2xl border-2 transition-all cursor-pointer group text-left ${
+                className={`flex flex-col p-4 rounded-2xl border-2 transition-colors cursor-pointer group text-left ${
                   isSelected
                     ? 'border-indigo-600 bg-indigo-50/40 shadow-sm'
                     : 'border-slate-200 hover:border-slate-400 hover:shadow-md bg-white'
@@ -54,7 +54,7 @@ export default function TemplateModal({ isOpen, onClose, currentTemplateId, onSe
               >
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2">
-                    <div className="p-2 rounded-xl bg-slate-100 text-slate-700 group-hover:scale-105 transition-transform">
+                    <div className="p-2 rounded-xl bg-slate-100 text-slate-700 group- transition-transform">
                       <Icon size={18} />
                     </div>
                     <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full border border-slate-200 text-slate-600">

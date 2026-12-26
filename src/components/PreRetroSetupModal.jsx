@@ -87,11 +87,11 @@ export default function PreRetroSetupModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 md:p-6 bg-slate-950/60 backdrop-blur-md animate-fadeIn">
-      <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-5xl h-[92vh] flex flex-col overflow-hidden">
+      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 w-full max-w-5xl h-[92vh] flex flex-col overflow-hidden">
         {/* Top Header */}
-        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-amber-50/50 via-white to-indigo-50/50">
+        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 via-rose-500 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 font-bold text-base">
+            <div className="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-md font-bold text-base">
               B
             </div>
             <div>
@@ -138,7 +138,7 @@ export default function PreRetroSetupModal({
                   <button
                     key={cat}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-3 py-1 rounded-xl text-xs font-semibold whitespace-nowrap transition-all ${
+                    className={`px-3 py-1 rounded-xl text-xs font-semibold whitespace-nowrap transition-colors ${
                       selectedCategory === cat
                         ? 'bg-slate-800 text-white shadow-xs'
                         : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
@@ -160,7 +160,7 @@ export default function PreRetroSetupModal({
                   <div
                     key={template.id}
                     onClick={() => setSelectedTemplateId(template.id)}
-                    className={`group cursor-pointer p-4 rounded-2xl border transition-all flex flex-col justify-between relative ${
+                    className={`group cursor-pointer p-4 rounded-2xl border transition-colors flex flex-col justify-between relative ${
                       isSelected
                         ? 'bg-white border-indigo-600 shadow-md ring-2 ring-indigo-500/20'
                         : 'bg-white/80 hover:bg-white border-slate-200 hover:border-slate-300 hover:shadow-xs'
@@ -223,7 +223,7 @@ export default function PreRetroSetupModal({
           <div className="w-full md:w-80 lg:w-96 p-6 bg-white flex flex-col justify-between overflow-y-auto border-t md:border-t-0 border-slate-100">
             <div className="space-y-5">
               <div>
-                <h2 className="text-sm font-bold text-slate-800 uppercase tracking-wider mb-1">
+                <h2 className="text-sm font-bold text-slate-800 tracking-normal mb-1">
                   Meeting Configuration
                 </h2>
                 <p className="text-xs text-slate-500">
@@ -274,7 +274,7 @@ export default function PreRetroSetupModal({
                       key={mins}
                       type="button"
                       onClick={() => setDurationMinutes(mins)}
-                      className={`py-1.5 text-xs font-bold rounded-xl border transition-all ${
+                      className={`py-1.5 text-xs font-bold rounded-xl border transition-colors ${
                         durationMinutes === mins
                           ? 'bg-slate-800 text-white border-slate-800 shadow-xs'
                           : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
@@ -288,7 +288,7 @@ export default function PreRetroSetupModal({
 
               {/* Facilitation Modes (Miro / Metro Retro Features) */}
               <div className="space-y-3 pt-2 border-t border-slate-100">
-                <span className="text-xs font-bold text-slate-600 uppercase tracking-wider block">
+                <span className="text-xs font-bold text-slate-600 tracking-normal block">
                   Facilitator Modes
                 </span>
 
@@ -352,7 +352,7 @@ export default function PreRetroSetupModal({
             <div className="pt-4 border-t border-slate-100">
               <button
                 onClick={handleLaunch}
-                className="w-full py-3 px-4 bg-gradient-to-r from-indigo-600 via-indigo-700 to-indigo-800 hover:from-indigo-700 hover:to-indigo-900 text-white rounded-2xl text-xs font-bold shadow-lg shadow-indigo-500/25 flex items-center justify-center gap-2 transition-all hover:scale-[1.01]"
+                className="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl text-xs font-bold shadow-sm flex items-center justify-center gap-2 transition-colors"
               >
                 <span>Launch {selectedTemplate.title.split('(')[0]}</span>
                 <ArrowRight size={16} />

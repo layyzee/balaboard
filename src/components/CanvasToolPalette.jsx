@@ -38,7 +38,7 @@ export default function CanvasToolPalette({
   const [showColorPicker, setShowColorPicker] = useState(false);
 
   return (
-    <div className="fixed left-4 top-1/2 -translate-y-1/2 z-30 flex flex-col gap-1.5 bg-white/95 backdrop-blur-md border border-slate-200/90 p-1.5 rounded-2xl shadow-xl select-none animate-fadeIn pointer-events-auto">
+    <div className="fixed left-4 top-1/2 -translate-y-1/2 z-30 flex flex-col gap-1.5 bg-white/95 backdrop-blur-md border border-slate-200/90 p-1.5 rounded-2xl shadow-sm select-none animate-fadeIn pointer-events-auto">
       {/* 1. Select / Pan Tool */}
       <button
         onClick={() => {
@@ -46,7 +46,7 @@ export default function CanvasToolPalette({
           onSelectTool('select');
           onCancelConnecting && onCancelConnecting();
         }}
-        className={`p-2 rounded-xl text-xs font-bold transition-all ${
+        className={`p-2 rounded-xl text-xs font-bold transition-colors ${
           activeTool === 'select'
             ? 'bg-indigo-600 text-white shadow-sm'
             : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
@@ -64,7 +64,7 @@ export default function CanvasToolPalette({
             onSelectTool('pen');
             onCancelConnecting && onCancelConnecting();
           }}
-          className={`p-2 rounded-xl text-xs font-bold transition-all relative ${
+          className={`p-2 rounded-xl text-xs font-bold transition-colors relative ${
             activeTool === 'pen'
               ? 'bg-indigo-600 text-white shadow-sm'
               : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
@@ -86,7 +86,7 @@ export default function CanvasToolPalette({
           onSelectTool('highlighter');
           onCancelConnecting && onCancelConnecting();
         }}
-        className={`p-2 rounded-xl text-xs font-bold transition-all ${
+        className={`p-2 rounded-xl text-xs font-bold transition-colors ${
           activeTool === 'highlighter'
             ? 'bg-indigo-600 text-white shadow-sm'
             : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
@@ -105,7 +105,7 @@ export default function CanvasToolPalette({
               onClick={() => onSelectPenColor(c.color)}
               style={{ backgroundColor: c.color }}
               className={`w-4 h-4 rounded-full border transition-transform ${
-                penColor === c.color ? 'scale-125 border-white ring-2 ring-indigo-500' : 'border-slate-300 hover:scale-110'
+                penColor === c.color ? 'scale-125 border-white ring-2 ring-indigo-500' : 'border-slate-300'
               }`}
               title={c.label}
             />
@@ -119,7 +119,7 @@ export default function CanvasToolPalette({
           playSound('pop');
           onSelectTool(activeTool === 'connector' ? 'select' : 'connector');
         }}
-        className={`p-2 rounded-xl text-xs font-bold transition-all relative ${
+        className={`p-2 rounded-xl text-xs font-bold transition-colors relative ${
           activeTool === 'connector'
             ? 'bg-indigo-600 text-white shadow-sm animate-pulse'
             : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
@@ -151,7 +151,7 @@ export default function CanvasToolPalette({
           playSound('pop');
           onOpenAiModal();
         }}
-        className="p-2 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white shadow-md shadow-indigo-500/25 transition-transform hover:scale-110 active:scale-95"
+        className="p-2 rounded-xl bg-indigo-600 hover:from-indigo-600 hover:to-purple-700 text-white shadow-md transition-transform"
         title="BalaBoard AI: Sprint theme synthesis & SMART Action Items"
       >
         <Sparkles size={18} />
@@ -171,7 +171,7 @@ export default function CanvasToolPalette({
 
       {/* Connector Instruction Pill */}
       {connectingFromNoteId && (
-        <div className="absolute left-14 top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[11px] font-bold px-3 py-1.5 rounded-xl shadow-2xl flex items-center gap-2 whitespace-nowrap animate-slideRight">
+        <div className="absolute left-14 top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[11px] font-bold px-3 py-1.5 rounded-xl shadow-sm flex items-center gap-2 whitespace-nowrap animate-slideRight">
           <span>Click target note to connect</span>
           <button onClick={onCancelConnecting} className="p-0.5 hover:text-slate-300">
             <X size={12} />

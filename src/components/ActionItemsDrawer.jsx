@@ -73,7 +73,7 @@ export default function ActionItemsDrawer({
   };
 
   return (
-    <aside className="fixed inset-y-0 right-0 z-50 w-full sm:w-96 bg-white border-l border-slate-200/80 shadow-2xl flex flex-col animate-slide-left">
+    <aside className="fixed inset-y-0 right-0 z-50 w-full sm:w-96 bg-white border-l border-slate-200/80 shadow-sm flex flex-col animate-slide-left">
       {/* Drawer Header */}
       <div className="flex items-center justify-between p-4 border-b border-slate-100">
         <div className="flex items-center gap-2">
@@ -98,7 +98,7 @@ export default function ActionItemsDrawer({
         {/* Top-Voted Notes Section */}
         <div>
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
+            <span className="text-xs font-bold text-slate-700 tracking-normal flex items-center gap-1">
               <ThumbsUp size={12} className="text-amber-500" /> Top-Voted Sticky Notes
             </span>
             <span className="text-[10px] text-slate-400">Click to convert to action</span>
@@ -113,7 +113,7 @@ export default function ActionItemsDrawer({
               {topVotedNotes.map(n => (
                 <div
                   key={n.id}
-                  className="flex items-center justify-between p-2 rounded-xl border border-slate-200/70 hover:border-indigo-300 bg-white hover:bg-indigo-50/30 transition-all text-xs group"
+                  className="flex items-center justify-between p-2 rounded-xl border border-slate-200/70 hover:border-indigo-300 bg-white hover:bg-indigo-50/30 transition-colors text-xs group"
                 >
                   <div className="flex items-center gap-2 flex-1 min-w-0 pr-2">
                     <span className="bg-amber-100 text-amber-800 font-bold px-1.5 py-0.5 rounded text-[10px] shrink-0">
@@ -137,7 +137,7 @@ export default function ActionItemsDrawer({
         {/* Action Items List */}
         <div>
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold text-slate-700 uppercase tracking-wider flex items-center gap-1">
+            <span className="text-xs font-bold text-slate-700 tracking-normal flex items-center gap-1">
               <CheckSquare size={12} className="text-indigo-500" /> Committed Action Plan
             </span>
             <span className="text-[11px] font-bold text-indigo-600">
@@ -181,7 +181,7 @@ export default function ActionItemsDrawer({
               {actionItems.map(item => (
                 <div
                   key={item.id}
-                  className={`flex items-start justify-between p-2.5 rounded-xl border transition-all text-xs ${
+                  className={`flex items-start justify-between p-2.5 rounded-xl border transition-colors text-xs ${
                     item.completed
                       ? 'bg-emerald-50/50 border-emerald-200 text-slate-400'
                       : 'bg-white border-slate-200/80 text-slate-800 shadow-sm'
@@ -251,7 +251,7 @@ export default function ActionItemsDrawer({
       <div className="p-4 border-t border-slate-100 bg-slate-50/80">
         <button
           onClick={handleCopyMarkdown}
-          className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold shadow-md transition-all active:scale-95"
+          className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold shadow-md transition-colors"
         >
           {copied ? (
             <>

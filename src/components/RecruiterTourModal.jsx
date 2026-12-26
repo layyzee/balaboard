@@ -173,16 +173,16 @@ export default function RecruiterTourModal({
       />
 
       {/* Floating Tour Guide Card */}
-      <div className="relative pointer-events-auto bg-white/98 backdrop-blur-md border border-slate-200/90 rounded-3xl shadow-2xl w-full max-w-lg p-6 flex flex-col space-y-4 animate-scaleUp z-10">
+      <div className="relative pointer-events-auto bg-white/98 backdrop-blur-md border border-slate-200/90 rounded-2xl shadow-sm w-full max-w-lg p-6 flex flex-col space-y-4 animate-scaleUp z-10">
         {/* Card Header */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-100">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-amber-400 via-orange-500 to-indigo-600 text-white flex items-center justify-center text-xl shadow-md shadow-orange-500/20">
+            <div className="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-xl shadow-md shadow-orange-500/20">
               {currentTourStep.icon}
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
+                <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">
                   {currentTourStep.badge}
                 </span>
                 <span className="text-[11px] font-bold text-slate-400">
@@ -217,7 +217,7 @@ export default function RecruiterTourModal({
         <div className="pt-1">
           <button
             onClick={handleTriggerAction}
-            className="w-full py-2.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white font-bold text-xs shadow-md shadow-indigo-500/20 flex items-center justify-center gap-2 transition-transform hover:scale-[1.02] active:scale-[0.98]"
+            className="w-full py-2.5 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-md flex items-center justify-center gap-2 transition-transform"
           >
             <Sparkles size={14} className="text-amber-300 animate-spin" />
             <span>{currentTourStep.actionText}</span>
@@ -245,7 +245,7 @@ export default function RecruiterTourModal({
                   playSound('pop');
                   setCurrentStepIndex(i);
                 }}
-                className={`h-2 rounded-full transition-all ${
+                className={`h-2 rounded-full transition-colors ${
                   i === currentStepIndex
                     ? 'w-6 bg-indigo-600'
                     : 'w-2 bg-slate-200 hover:bg-slate-300'

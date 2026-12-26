@@ -163,9 +163,9 @@ export default function IntegrationsModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/60 backdrop-blur-md animate-fadeIn">
-      <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-2xl overflow-hidden flex flex-col">
+      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 w-full max-w-2xl overflow-hidden flex flex-col">
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-emerald-50/50 via-white to-sky-50/50">
+        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center shadow-md">
               <Plug size={20} />
@@ -194,7 +194,7 @@ export default function IntegrationsModal({
         <div className="flex items-center gap-2 px-6 pt-3 border-b border-slate-100 bg-slate-50/50">
           <button
             onClick={() => setActiveTab('slack')}
-            className={`flex items-center gap-2 pb-3 px-3 text-xs font-bold border-b-2 transition-all ${
+            className={`flex items-center gap-2 pb-3 px-3 text-xs font-bold border-b-2 transition-colors ${
               activeTab === 'slack'
                 ? 'border-indigo-600 text-indigo-600'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -205,7 +205,7 @@ export default function IntegrationsModal({
 
           <button
             onClick={() => setActiveTab('jira')}
-            className={`flex items-center gap-2 pb-3 px-3 text-xs font-bold border-b-2 transition-all ${
+            className={`flex items-center gap-2 pb-3 px-3 text-xs font-bold border-b-2 transition-colors ${
               activeTab === 'jira'
                 ? 'border-indigo-600 text-indigo-600'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -216,7 +216,7 @@ export default function IntegrationsModal({
 
           <button
             onClick={() => setActiveTab('github')}
-            className={`flex items-center gap-2 pb-3 px-3 text-xs font-bold border-b-2 transition-all ${
+            className={`flex items-center gap-2 pb-3 px-3 text-xs font-bold border-b-2 transition-colors ${
               activeTab === 'github'
                 ? 'border-indigo-600 text-indigo-600'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
@@ -249,7 +249,7 @@ export default function IntegrationsModal({
 
               {/* Preview */}
               <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs space-y-1.5 text-slate-600">
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+                <span className="text-[10px] font-bold text-slate-400 tracking-normal block">
                   Message Payload Preview
                 </span>
                 <p className="font-bold text-slate-800">
@@ -277,7 +277,7 @@ export default function IntegrationsModal({
                 <button
                   onClick={handleSendSlack}
                   disabled={isSendingSlack || !slackWebhookUrl.trim()}
-                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow-md shadow-emerald-600/20 disabled:opacity-50 transition-all hover:scale-105"
+                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow-md disabled:opacity-50 transition-colors"
                 >
                   {isSendingSlack ? <Loader2 size={14} className="animate-spin" /> : <Send size={14} />}
                   <span>Post to Slack Channel</span>

@@ -37,11 +37,11 @@ export default function ShareBoardModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-lg overflow-hidden flex flex-col">
+      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 w-full max-w-lg overflow-hidden flex flex-col">
         {/* Header */}
-        <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-indigo-50/50 via-white to-sky-50/50">
+        <div className="px-6 py-5 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20">
+            <div className="w-10 h-10 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-md">
               <Share2 size={20} />
             </div>
             <div>
@@ -70,7 +70,7 @@ export default function ShareBoardModal({
           {/* Main Share Link */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-xs font-bold text-slate-700 uppercase tracking-wider">
+              <div className="flex items-center gap-2 text-xs font-bold text-slate-700 tracking-normal">
                 {isLocal ? <Wifi size={14} className="text-indigo-600" /> : <Globe size={14} className="text-indigo-600" />}
                 <span>{isLocal ? 'Local Network Link' : 'Public Cloud Collaboration Link'}</span>
               </div>
@@ -89,10 +89,10 @@ export default function ShareBoardModal({
               />
               <button
                 onClick={handleCopyLink}
-                className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-xs ${
+                className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors shadow-xs ${
                   copiedLink
                     ? 'bg-emerald-600 text-white'
-                    : 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-indigo-500/20'
+                    : 'bg-indigo-600 hover:bg-indigo-700 text-white'
                 }`}
               >
                 {copiedLink ? <Check size={14} /> : <Copy size={14} />}

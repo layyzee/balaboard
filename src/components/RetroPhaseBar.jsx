@@ -75,7 +75,7 @@ export default function RetroPhaseBar({
   if (isPhaseBarCollapsed) {
     return (
       <div className={`fixed ${topOffset} left-1/2 -translate-x-1/2 z-30 pointer-events-auto animate-fadeIn`}>
-        <div className="flex items-center gap-1.5 bg-white/95 backdrop-blur-md border border-slate-200/90 px-3 py-1 rounded-2xl shadow-lg text-xs font-bold text-slate-700">
+        <div className="flex items-center gap-1.5 bg-white/95 backdrop-blur-md border border-slate-200/90 px-3 py-1 rounded-2xl shadow-sm text-xs font-bold text-slate-700">
           <span className="text-sm">{activePhase.icon}</span>
           <span>Step {currentPhaseIndex + 1}: {activePhase.label}</span>
 
@@ -119,9 +119,9 @@ export default function RetroPhaseBar({
 
   // Expanded Full Stepper Mode
   return (
-    <div className={`fixed ${topOffset} left-1/2 -translate-x-1/2 z-30 flex flex-col items-center pointer-events-none w-full max-w-4xl px-3 transition-all animate-fadeIn`}>
+    <div className={`fixed ${topOffset} left-1/2 -translate-x-1/2 z-30 flex flex-col items-center pointer-events-none w-full max-w-4xl px-3 transition-colors animate-fadeIn`}>
       {/* Facilitation Stepper Pill */}
-      <div className="flex items-center gap-1 bg-white/95 backdrop-blur-md border border-slate-200/90 px-3 py-1.5 rounded-2xl shadow-xl pointer-events-auto">
+      <div className="flex items-center gap-1 bg-white/95 backdrop-blur-md border border-slate-200/90 px-3 py-1.5 rounded-2xl shadow-sm pointer-events-auto">
         <button
           onClick={handlePrevPhase}
           disabled={currentPhaseIndex === 0}
@@ -144,7 +144,7 @@ export default function RetroPhaseBar({
                   playSound('pop');
                   onPhaseChange(idx);
                 }}
-                className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-xl text-xs font-bold transition-all ${
+                className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-xl text-xs font-bold transition-colors ${
                   isActive
                     ? 'bg-indigo-600 text-white shadow-sm ring-2 ring-indigo-500/20 scale-105'
                     : isCompleted
@@ -174,7 +174,7 @@ export default function RetroPhaseBar({
           {currentPhaseIndex === 0 && (
             <button
               onClick={() => setShowIcebreakerBanner(!showIcebreakerBanner)}
-              className={`flex items-center gap-1 px-2 py-1 rounded-xl text-xs font-bold transition-all ${
+              className={`flex items-center gap-1 px-2 py-1 rounded-xl text-xs font-bold transition-colors ${
                 showIcebreakerBanner ? 'bg-amber-100 text-amber-800 border border-amber-300' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
               }`}
               title="Toggle Warm-Up Icebreaker Question Banner"
@@ -190,7 +190,7 @@ export default function RetroPhaseBar({
               playSound('reveal');
               onToggleRevealNotes();
             }}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-bold transition-all ${
+            className={`flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-bold transition-colors ${
               areNotesRevealed
                 ? 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                 : 'bg-amber-500 hover:bg-amber-600 text-white shadow-sm animate-pulse'
@@ -228,11 +228,11 @@ export default function RetroPhaseBar({
 
       {/* Icebreaker Card Banner (Clean Floating Accordion) */}
       {currentPhaseIndex === 0 && showIcebreakerBanner && (
-        <div className="mt-2 bg-gradient-to-r from-amber-50 via-white to-orange-50 border border-amber-200/90 px-4 py-2 rounded-2xl shadow-xl pointer-events-auto flex items-center justify-between gap-3 max-w-xl w-full animate-slideDown">
+        <div className="mt-2 bg-amber-50/70 border border-amber-200/80 px-4 py-2 rounded-xl shadow-sm pointer-events-auto flex items-center justify-between gap-3 max-w-xl w-full animate-slideDown">
           <div className="flex items-center gap-2">
             <span className="text-xl">🎲</span>
             <div>
-              <span className="text-[10px] font-bold text-amber-700 uppercase tracking-wider block">
+              <span className="text-[10px] font-bold text-amber-700 tracking-normal block">
                 Sprint Warm-Up Icebreaker
               </span>
               <p className="text-xs font-semibold text-slate-800">

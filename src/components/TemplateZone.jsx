@@ -12,7 +12,7 @@ export default function TemplateZone({ zone, onAddNote }) {
         width: `${zone.width}px`,
         height: `${zone.height}px`
       }}
-      className={`absolute rounded-3xl border-2 border-dashed p-5 flex flex-col justify-between select-none transition-all shadow-xs ${zone.color}`}
+      className={`absolute rounded-2xl border-2 border-dashed p-5 flex flex-col justify-between select-none transition-colors shadow-xs ${zone.color}`}
     >
       {/* Zone Header */}
       <div>
@@ -20,7 +20,7 @@ export default function TemplateZone({ zone, onAddNote }) {
           <h3 className="font-bold text-base tracking-tight text-slate-800">{zone.title}</h3>
           <button
             onClick={() => onAddNote?.(zone)}
-            className="flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-xl bg-white/90 hover:bg-white text-slate-800 shadow-sm border border-slate-200/80 font-bold transition-all hover:scale-105 active:scale-95"
+            className="flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-xl bg-white/90 hover:bg-white text-slate-800 shadow-sm border border-slate-200/80 font-bold transition-colors"
             title={`Add a matching ${palette.label} sticky note to ${zone.title}`}
           >
             <span className={`w-2.5 h-2.5 rounded-full ${palette.dot} border border-slate-300`} />

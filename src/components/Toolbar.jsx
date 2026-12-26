@@ -209,7 +209,7 @@ export default function Toolbar({
   if (isMinimized) {
     return (
       <header className={`fixed ${positionClass} left-1/2 -translate-x-1/2 z-40 pointer-events-auto animate-fadeIn`}>
-        <div className="flex items-center gap-2 bg-white/95 backdrop-blur-md border border-slate-200/90 px-3.5 py-1.5 rounded-2xl shadow-2xl text-xs font-semibold text-slate-800">
+        <div className="flex items-center gap-2 bg-white/95 backdrop-blur-md border border-slate-200/90 px-3.5 py-1.5 rounded-2xl shadow-sm text-xs font-semibold text-slate-800">
           {/* User Avatar */}
           <div 
             onClick={onOpenUserModal}
@@ -236,7 +236,7 @@ export default function Toolbar({
               playSound('pop');
               onAddStickyNote(selectedStickyColor);
             }}
-            className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold transition-all shadow-xs"
+            className="flex items-center gap-1 px-2.5 py-1 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold transition-colors shadow-xs"
             title="Quick Add Sticky Note"
           >
             <Plus size={14} />
@@ -284,7 +284,7 @@ export default function Toolbar({
           {onStartDemoTour && (
             <button
               onClick={onStartDemoTour}
-              className="px-2 py-0.5 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-bold flex items-center gap-1 shadow-xs"
+              className="px-2 py-0.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold flex items-center gap-1 shadow-sm"
               title="Start 60-Second Guided Tour"
             >
               <Sparkles size={11} className="text-amber-200" />
@@ -332,13 +332,13 @@ export default function Toolbar({
   // 2. UNIFIED FULL EXPANDED HEADER (RESPONSIVE)
   // ==========================================
   return (
-    <div ref={toolbarRef} className={`fixed ${positionClass} left-1 right-1 sm:left-3 sm:right-3 z-40 flex ${dockPosition === 'bottom' ? 'flex-col-reverse' : 'flex-col'} items-center pointer-events-none transition-all`}>
+    <div ref={toolbarRef} className={`fixed ${positionClass} left-1 right-1 sm:left-3 sm:right-3 z-40 flex ${dockPosition === 'bottom' ? 'flex-col-reverse' : 'flex-col'} items-center pointer-events-none transition-colors`}>
       {/* Main Single-Bar Navigation Island */}
       <header className="w-full max-w-full flex items-center justify-between gap-1 sm:gap-2 pointer-events-auto">
         {/* Left Section: Logo & Miro Templates */}
-        <div className="flex items-center gap-1 sm:gap-1.5 bg-white/95 backdrop-blur-md border border-slate-200/90 px-2 sm:px-3 py-1 sm:py-1.5 rounded-2xl shadow-xl shrink-0">
+        <div className="flex items-center gap-1 sm:gap-1.5 bg-white/95 backdrop-blur-md border border-slate-200/90 px-2 sm:px-3 py-1 sm:py-1.5 rounded-2xl shadow-sm shrink-0">
           <div className="flex items-center gap-1 sm:gap-1.5 pr-1.5 sm:pr-2 border-r border-slate-200">
-            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-xl bg-gradient-to-tr from-amber-400 via-rose-500 to-indigo-600 flex items-center justify-center text-white shadow-sm font-bold text-xs sm:text-sm">
+            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-sm font-bold text-xs sm:text-sm">
               B
             </div>
             <span className="font-bold text-slate-800 tracking-tight text-xs sm:text-sm hidden lg:inline">BalaBoard</span>
@@ -347,7 +347,7 @@ export default function Toolbar({
           {/* Miro Retrospective Templates Button */}
           <button
             onClick={onOpenPreRetroModal}
-            className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-xl bg-indigo-50/80 hover:bg-indigo-100 text-xs font-bold text-indigo-700 transition-all border border-indigo-200/60"
+            className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-xl bg-indigo-50/80 hover:bg-indigo-100 text-xs font-bold text-indigo-700 transition-colors border border-indigo-200/60"
             title="Browse 12 Miro Retrospective Templates & Pre-Meeting Setup"
           >
             <LayoutGrid size={13} className="text-indigo-600 shrink-0" />
@@ -359,7 +359,7 @@ export default function Toolbar({
           {onStartDemoTour && (
             <button
               onClick={onStartDemoTour}
-              className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-xl bg-gradient-to-r from-amber-500 via-orange-500 to-amber-600 hover:from-amber-600 hover:to-orange-700 text-white text-xs font-bold shadow-xs transition-all hover:scale-105 active:scale-95"
+              className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-xl bg-indigo-600 hover:from-amber-600 hover:to-orange-700 text-white text-xs font-bold shadow-xs transition-colors"
               title="Start 60-Second Guided Tour for Recruiters & Teams"
             >
               <Sparkles size={12} className="animate-spin text-amber-200" />
@@ -372,7 +372,7 @@ export default function Toolbar({
           {onOpenSandboxModal && (
             <button
               onClick={onOpenSandboxModal}
-              className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold transition-all border border-amber-200/80 shadow-xs hover:scale-105 active:scale-95"
+              className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-bold transition-colors border border-amber-200/80 shadow-xs"
               title="1-Click Recruiter Demo Sandbox & Room Hub"
             >
               <Rocket size={12} className="text-amber-600" />
@@ -382,7 +382,7 @@ export default function Toolbar({
         </div>
 
         {/* Center Section: Facilitation Stepper & Retro Controls */}
-        <div className="flex items-center gap-0.5 sm:gap-1 bg-white/95 backdrop-blur-md border border-slate-200/90 px-1.5 sm:px-2.5 py-1 sm:py-1.5 rounded-2xl shadow-xl shrink-0">
+        <div className="flex items-center gap-0.5 sm:gap-1 bg-white/95 backdrop-blur-md border border-slate-200/90 px-1.5 sm:px-2.5 py-1 sm:py-1.5 rounded-2xl shadow-sm shrink-0">
           {/* Step Prev */}
           <button
             onClick={handlePrevPhase}
@@ -416,7 +416,7 @@ export default function Toolbar({
                       playSound('pop');
                       onPhaseChange(idx);
                     }}
-                    className={`flex items-center gap-1 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-xl text-xs font-bold transition-all shrink-0 ${
+                    className={`flex items-center gap-1 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-xl text-xs font-bold transition-colors shrink-0 ${
                       isActive
                         ? 'bg-indigo-600 text-white shadow-sm ring-2 ring-indigo-500/20'
                         : isCompleted
@@ -448,7 +448,7 @@ export default function Toolbar({
             {currentPhaseIndex === 0 && (
               <button
                 onClick={() => setShowIcebreakerBanner(!showIcebreakerBanner)}
-                className={`flex items-center gap-1 px-1.5 sm:px-2 py-1 rounded-xl text-xs font-bold transition-all ${
+                className={`flex items-center gap-1 px-1.5 sm:px-2 py-1 rounded-xl text-xs font-bold transition-colors ${
                   showIcebreakerBanner ? 'bg-amber-100 text-amber-800 border border-amber-300' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
                 }`}
                 title="Toggle Icebreaker Question"
@@ -464,7 +464,7 @@ export default function Toolbar({
                 playSound('reveal');
                 onToggleRevealNotes();
               }}
-              className={`flex items-center gap-1 px-1.5 sm:px-2.5 py-1 rounded-xl text-xs font-bold transition-all ${
+              className={`flex items-center gap-1 px-1.5 sm:px-2.5 py-1 rounded-xl text-xs font-bold transition-colors ${
                 areNotesRevealed
                   ? 'bg-slate-100 text-slate-700 hover:bg-slate-200'
                   : 'bg-amber-500 hover:bg-amber-600 text-white shadow-sm animate-pulse'
@@ -499,9 +499,9 @@ export default function Toolbar({
                   onSpotlightEveryone && onSpotlightEveryone();
                 }
               }}
-              className={`flex items-center gap-1 px-1.5 sm:px-2 py-1 rounded-xl text-xs font-bold transition-all ${
+              className={`flex items-center gap-1 px-1.5 sm:px-2 py-1 rounded-xl text-xs font-bold transition-colors ${
                 isSpotlightingActive
-                  ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-md ring-2 ring-purple-400 animate-pulse'
+                  ? 'bg-indigo-600 text-white shadow-md ring-2 ring-purple-400 animate-pulse'
                   : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
               }`}
               title={isSpotlightingActive ? "Stop spotlighting" : "Miro Spotlight: Bring everyone's viewport to my view"}
@@ -522,14 +522,14 @@ export default function Toolbar({
         </div>
 
         {/* Right Section: Sticky Add, Timer, Presence & Action Icons (COMPACT & ZERO OVERFLOW) */}
-        <div className="flex items-center gap-1 sm:gap-1.5 bg-white/95 backdrop-blur-md border border-slate-200/90 p-1 sm:p-1.5 rounded-2xl shadow-xl shrink-0">
+        <div className="flex items-center gap-1 sm:gap-1.5 bg-white/95 backdrop-blur-md border border-slate-200/90 p-1 sm:p-1.5 rounded-2xl shadow-sm shrink-0">
           {/* Quick Sticky Note Button */}
           <button
             onClick={() => {
               playSound('pop');
               onAddStickyNote(selectedStickyColor);
             }}
-            className={`flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-xl text-xs font-bold shadow-xs transition-all border ${PASTEL_COLORS[selectedStickyColor].bg} ${PASTEL_COLORS[selectedStickyColor].border} ${PASTEL_COLORS[selectedStickyColor].text} hover:scale-105 active:scale-95`}
+            className={`flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-xl text-xs font-bold shadow-xs transition-colors border ${PASTEL_COLORS[selectedStickyColor].bg} ${PASTEL_COLORS[selectedStickyColor].border} ${PASTEL_COLORS[selectedStickyColor].text}`}
             title="Add new Sticky Note to canvas"
           >
             <Plus size={14} />
@@ -540,11 +540,11 @@ export default function Toolbar({
           <div className="relative">
             <button
               onClick={handleToggleColorMenu}
-              className={`w-4 h-4 sm:w-5 sm:h-5 rounded-full border-2 transition-transform hover:scale-110 flex items-center justify-center shadow-xs ${PASTEL_COLORS[selectedStickyColor].dot} ${PASTEL_COLORS[selectedStickyColor].border}`}
+              className={`w-4 h-4 sm:w-5 sm:h-5 rounded-full border-2 transition-transform flex items-center justify-center shadow-xs ${PASTEL_COLORS[selectedStickyColor].dot} ${PASTEL_COLORS[selectedStickyColor].border}`}
               title={`Color: ${PASTEL_COLORS[selectedStickyColor].label} (Click to change)`}
             />
             {showColorMenu && (
-              <div className={`absolute ${dockPosition === 'bottom' ? 'bottom-8' : 'top-8'} left-0 bg-white border border-slate-200 rounded-2xl p-1.5 shadow-2xl z-50 flex gap-1 animate-fadeIn`}>
+              <div className={`absolute ${dockPosition === 'bottom' ? 'bottom-8' : 'top-8'} left-0 bg-white border border-slate-200 rounded-2xl p-1.5 shadow-sm z-50 flex gap-1 animate-fadeIn`}>
                 {Object.keys(PASTEL_COLORS).map(c => (
                   <button
                     key={c}
@@ -553,7 +553,7 @@ export default function Toolbar({
                       setShowColorMenu(false);
                     }}
                     className={`w-5 h-5 rounded-full border transition-transform ${PASTEL_COLORS[c].dot} ${
-                      selectedStickyColor === c ? 'scale-125 border-slate-700 shadow-sm' : 'border-slate-300 hover:scale-110'
+                      selectedStickyColor === c ? 'scale-125 border-slate-700 shadow-sm' : 'border-slate-300'
                     }`}
                     title={PASTEL_COLORS[c].label}
                   />
@@ -589,7 +589,7 @@ export default function Toolbar({
 
             {/* Timer Presets Dropdown */}
             {showTimerMenu && (
-              <div className={`absolute ${dockPosition === 'bottom' ? 'bottom-10' : 'top-10'} left-0 bg-white border border-slate-200 rounded-2xl p-1.5 shadow-2xl z-50 text-xs w-36 space-y-0.5 animate-fadeIn`}>
+              <div className={`absolute ${dockPosition === 'bottom' ? 'bottom-10' : 'top-10'} left-0 bg-white border border-slate-200 rounded-2xl p-1.5 shadow-sm z-50 text-xs w-36 space-y-0.5 animate-fadeIn`}>
                 <button
                   onClick={() => handleSetTimer(180)}
                   className="w-full text-left px-2 py-1.5 rounded-lg hover:bg-slate-100 text-slate-700 font-medium"
@@ -627,14 +627,14 @@ export default function Toolbar({
           {/* Ambient Lo-Fi Focus Music */}
           <button
             onClick={handleToggleMusic}
-            className={`p-1.5 sm:px-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1 ${
+            className={`p-1.5 sm:px-2 rounded-xl text-xs font-bold transition-colors flex items-center gap-1 ${
               isMusicPlaying
                 ? 'bg-rose-50 text-rose-700 border border-rose-300 ring-2 ring-rose-400/40 shadow-xs'
                 : 'bg-slate-100 hover:bg-slate-200/80 text-slate-700'
             }`}
             title={isMusicPlaying ? 'Stop Lo-Fi Ambient Focus Music' : 'Start Lo-Fi Ambient Music'}
           >
-            <Headphones size={13} className={isMusicPlaying ? 'text-rose-600 animate-bounce' : 'text-slate-500'} />
+            <Headphones size={13} className={isMusicPlaying ? 'text-rose-600' : 'text-slate-500'} />
             <span className="hidden 2xl:inline">{isMusicPlaying ? 'Lo-Fi' : 'Lo-Fi'}</span>
             {isMusicPlaying && <span className="w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping" />}
           </button>
@@ -642,7 +642,7 @@ export default function Toolbar({
           {/* Share Board Button */}
           <button
             onClick={onOpenShareModal}
-            className="flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white text-xs font-bold shadow-md shadow-indigo-500/20 transition-all hover:scale-105 active:scale-95"
+            className="flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-md transition-colors"
             title="Share live board link with team"
           >
             <Share2 size={13} />
@@ -679,7 +679,7 @@ export default function Toolbar({
             {/* Action Items Drawer Toggle Button */}
             <button
               onClick={onOpenActionItems}
-              className="p-1 sm:px-1.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/70 text-xs font-semibold transition-all relative"
+              className="p-1 sm:px-1.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/70 text-xs font-semibold transition-colors relative"
               title="Open Action Items & Voting Summary"
             >
               <CheckSquare size={14} />
@@ -694,7 +694,7 @@ export default function Toolbar({
             {onOpenAnalytics && (
               <button
                 onClick={onOpenAnalytics}
-                className="p-1 sm:px-1.5 py-1 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200/70 text-xs font-semibold transition-all"
+                className="p-1 sm:px-1.5 py-1 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200/70 text-xs font-semibold transition-colors"
                 title="View Retrospective Analytics & Team Health Report"
               >
                 <BarChart2 size={14} />
@@ -712,7 +712,7 @@ export default function Toolbar({
               </button>
 
               {showExportMenu && (
-                <div className={`absolute ${dockPosition === 'bottom' ? 'bottom-10' : 'top-10'} right-0 bg-white border border-slate-200 rounded-2xl p-1.5 shadow-2xl z-50 text-xs w-52 space-y-1 animate-fadeIn`}>
+                <div className={`absolute ${dockPosition === 'bottom' ? 'bottom-10' : 'top-10'} right-0 bg-white border border-slate-200 rounded-2xl p-1.5 shadow-sm z-50 text-xs w-52 space-y-1 animate-fadeIn`}>
                   {onOpenAnalytics && (
                     <button
                       onClick={() => {
@@ -794,11 +794,11 @@ export default function Toolbar({
 
       {/* Icebreaker Card Banner (Positioned directly below center stepper with clear margins) */}
       {currentPhaseIndex === 0 && showIcebreakerBanner && (
-        <div className={`${dockPosition === 'bottom' ? 'mb-2 animate-fadeIn' : 'mt-2 animate-slideDown'} bg-gradient-to-r from-amber-50 via-white to-orange-50 border border-amber-200/90 px-4 py-2 rounded-2xl shadow-xl pointer-events-auto flex items-center justify-between gap-3 max-w-xl w-full`}>
+        <div className={`${dockPosition === 'bottom' ? 'mb-2 animate-fadeIn' : 'mt-2 animate-slideDown'} bg-amber-50/70 border border-amber-200/80 px-4 py-2 rounded-xl shadow-sm pointer-events-auto flex items-center justify-between gap-3 max-w-xl w-full`}>
           <div className="flex items-center gap-2">
             <span className="text-xl">🎲</span>
             <div>
-              <span className="text-[10px] font-bold text-amber-700 uppercase tracking-wider block">
+              <span className="text-[10px] font-bold text-amber-700 tracking-normal block">
                 Sprint Warm-Up Icebreaker
               </span>
               <p className="text-xs font-semibold text-slate-800">

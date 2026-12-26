@@ -129,9 +129,9 @@ export default function JiraIssueModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-white rounded-3xl shadow-2xl border border-slate-200 w-full max-w-xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div className="bg-white rounded-2xl shadow-sm border border-slate-200 w-full max-w-xl overflow-hidden flex flex-col max-h-[92vh]">
         {/* Atlassian Jira Branded Header */}
-        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-blue-700 via-blue-600 to-indigo-700 text-white">
+        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-indigo-600 text-white">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center shadow-inner">
               <svg className="w-5 h-5 fill-white" viewBox="0 0 24 24">
@@ -141,7 +141,7 @@ export default function JiraIssueModal({
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-base font-bold tracking-tight">Create Jira Issue</h2>
-                <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-white/20 text-white border border-white/30">
+                <span className="text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-white/20 text-white border border-white/30">
                   Cloud REST API
                 </span>
               </div>
@@ -168,7 +168,7 @@ export default function JiraIssueModal({
             </div>
 
             <div>
-              <span className="text-xs font-bold text-blue-600 uppercase tracking-wider block mb-1">
+              <span className="text-xs font-bold text-blue-600 tracking-normal block mb-1">
                 Jira Issue Successfully Created!
               </span>
               <h3 className="text-xl font-bold text-slate-800">
@@ -209,7 +209,7 @@ export default function JiraIssueModal({
             <div className="flex gap-3 justify-center pt-2">
               <button
                 onClick={handleDone}
-                className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md shadow-blue-500/20 transition-all hover:scale-105"
+                className="px-6 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-md transition-colors"
               >
                 Back to Retrospective Board
               </button>
@@ -220,7 +220,7 @@ export default function JiraIssueModal({
           <form onSubmit={handleSubmit} className="flex-1 overflow-y-auto p-6 space-y-4 text-xs">
             {/* Jira Instance Host */}
             <div>
-              <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+              <label className="block text-[11px] font-bold text-slate-700 tracking-normal mb-1 flex items-center gap-1.5">
                 <Globe size={13} className="text-blue-600" />
                 <span>Atlassian Jira Domain</span>
               </label>
@@ -242,7 +242,7 @@ export default function JiraIssueModal({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {/* Project */}
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-[11px] font-bold text-slate-700 tracking-normal mb-1">
                   Project
                 </label>
                 <select
@@ -260,7 +260,7 @@ export default function JiraIssueModal({
 
               {/* Issue Type */}
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-[11px] font-bold text-slate-700 tracking-normal mb-1">
                   Issue Type
                 </label>
                 <div className="grid grid-cols-2 gap-1.5">
@@ -272,7 +272,7 @@ export default function JiraIssueModal({
                         key={t.id}
                         type="button"
                         onClick={() => setIssueType(t.id)}
-                        className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-all ${
+                        className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-colors ${
                           isSelected
                             ? 'bg-blue-600 text-white border-blue-600 shadow-xs ring-2 ring-blue-500/20'
                             : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200'
@@ -289,7 +289,7 @@ export default function JiraIssueModal({
 
             {/* Summary */}
             <div>
-              <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+              <label className="block text-[11px] font-bold text-slate-700 tracking-normal mb-1">
                 Summary <span className="text-rose-500">*</span>
               </label>
               <input
@@ -304,7 +304,7 @@ export default function JiraIssueModal({
 
             {/* Description */}
             <div>
-              <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+              <label className="block text-[11px] font-bold text-slate-700 tracking-normal mb-1">
                 Description (Wiki / Markdown)
               </label>
               <textarea
@@ -319,7 +319,7 @@ export default function JiraIssueModal({
             {/* Priority & Assignee */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-[11px] font-bold text-slate-700 tracking-normal mb-1">
                   Priority
                 </label>
                 <select
@@ -336,7 +336,7 @@ export default function JiraIssueModal({
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+                <label className="block text-[11px] font-bold text-slate-700 tracking-normal mb-1">
                   Assignee
                 </label>
                 <select
@@ -356,7 +356,7 @@ export default function JiraIssueModal({
 
             {/* Labels */}
             <div>
-              <label className="block text-[11px] font-bold text-slate-700 uppercase tracking-wider mb-1">
+              <label className="block text-[11px] font-bold text-slate-700 tracking-normal mb-1">
                 Labels (comma-separated)
               </label>
               <input
@@ -385,7 +385,7 @@ export default function JiraIssueModal({
                 <button
                   type="submit"
                   disabled={isSubmitting || !summary.trim()}
-                  className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-bold flex items-center gap-1.5 shadow-md shadow-blue-500/20 transition-all hover:scale-105 active:scale-95"
+                  className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-bold flex items-center gap-1.5 shadow-md transition-colors"
                 >
                   {isSubmitting ? (
                     <>
