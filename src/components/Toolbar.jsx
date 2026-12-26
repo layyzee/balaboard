@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import CadenceLogo from './CadenceLogo';
 import { 
   Plus, 
   Clock, 
@@ -345,11 +346,9 @@ export default function Toolbar({
             <span>←</span>
             <span className="hidden 2xl:inline">Portfolio</span>
           </a>
-          <div className="flex items-center gap-1 sm:gap-1.5 pr-1.5 sm:pr-2 border-r border-slate-200">
-            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-xl bg-[#177354] flex items-center justify-center text-white shadow-sm font-semibold text-xs sm:text-sm">
-              C
-            </div>
-            <span className="font-editorial font-semibold text-[#151B26] tracking-tight text-sm sm:text-base hidden lg:inline">Cadence</span>
+          <div className="flex items-center gap-1.5 pr-2 border-r border-slate-200">
+            <CadenceLogo size={26} className="shrink-0" />
+            <span className="font-display font-semibold text-[#151B26] tracking-tight text-sm hidden lg:inline">Cadence</span>
           </div>
 
           {/* Templates Picker */}

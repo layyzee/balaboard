@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import CadenceLogo from './CadenceLogo';
 import { 
   Sparkles, 
   X, 
@@ -67,9 +68,7 @@ export default function RecruiterSandboxModal({
         <div className="px-6 py-5 bg-[#0F0F18] text-white border-b border-white/10">
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#177354] flex items-center justify-center text-white font-semibold text-lg">
-              C
-            </div>
+              <CadenceLogo size={38} className="shrink-0" />
               <div>
                 <div className="flex items-center gap-2">
                   <h1 className="font-editorial text-2xl font-medium tracking-tight">Cadence</h1>

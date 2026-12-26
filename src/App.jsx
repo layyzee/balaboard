@@ -78,7 +78,7 @@ export default function App() {
     if (saved) {
       try { return JSON.parse(saved); } catch {}
     }
-    return TEMPLATES.quick.defaultStickyNotes || [];
+    return [];
   });
 
   // Action Items State
@@ -87,10 +87,7 @@ export default function App() {
     if (saved) {
       try { return JSON.parse(saved); } catch {}
     }
-    return [
-      { id: 'act-1', title: 'Adopt pre-merge smoke tests before staging deploy', assignee: 'Alex', completed: false },
-      { id: 'act-2', title: 'Schedule API contract review with partner team', assignee: 'Sarah', completed: false }
-    ];
+    return [];
   });
 
   // Canvas Viewport State (Zoom & Pan)
@@ -437,12 +434,10 @@ export default function App() {
     setAreNotesRevealed(!newSettings.isPrivateMode);
     setCurrentPhaseIndex(newSettings.enableIcebreaker ? 0 : 1);
 
-    if (template.defaultStickyNotes && template.defaultStickyNotes.length > 0) {
-      setStickyNotes(template.defaultStickyNotes);
-      sendTemplateChange(template.id, template.defaultStickyNotes);
-    } else {
-      sendTemplateChange(template.id, []);
-    }
+    // Real facilitators always get a clean empty board when switching templates.
+    // Pre-populated sample notes load ONLY when explicitly choosing "Explore Sample Board".
+    setStickyNotes([]);
+    sendTemplateChange(template.id, []);
 
     sendRevealToggle(!newSettings.isPrivateMode);
     sendPhaseChange(newSettings.enableIcebreaker ? 0 : 1);

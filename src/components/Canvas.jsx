@@ -200,19 +200,57 @@ export default function Canvas({
         }}
         className="canvas-viewport absolute inset-0 w-[5000px] h-[5000px]"
       >
-        {/* Sailboat Artwork Backdrop */}
+        {/* Architectural Sailboat Metaphor Panorama Backdrop */}
         {template?.id === 'sailboat' && (
-          <div 
-            style={{ transform: 'translate(440px, 340px)' }} 
-            className="absolute pointer-events-none opacity-20 flex flex-col items-center select-none"
+          <div
+            style={{ transform: 'translate(80px, 50px)', width: '1632px', height: '650px' }}
+            className="absolute pointer-events-none select-none overflow-hidden"
+            aria-hidden="true"
           >
-            <svg width="320" height="260" viewBox="0 0 200 160" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M100 10 L100 100 L40 100 Z" fill="#0284c7" />
-              <path d="M105 30 L105 100 L160 100 Z" fill="#38bdf8" />
-              <path d="M20 105 L180 105 L150 140 L50 140 Z" fill="#0369a1" />
-              <line x1="100" y1="10" x2="100" y2="105" stroke="#0f172a" strokeWidth="4" strokeLinecap="round" />
+            <svg width="1632" height="650" viewBox="0 0 1632 650" fill="none" xmlns="http://www.w3.org/2000/svg" className="opacity-[0.22]">
+              {/* Horizon waterline */}
+              <path d="M0 365 Q204 345 408 365 T816 365 T1224 365 T1632 365" stroke="#486596" strokeWidth="2.5" strokeDasharray="10 8" />
+              <path d="M0 385 Q240 370 480 385 T960 385 T1440 385 T1632 385" stroke="#486596" strokeWidth="1.5" opacity="0.5" />
+
+              {/* Wind gusts (Column 1 - Wind) */}
+              <path d="M90 190 H280 C305 190 305 162 280 162" stroke="#177354" strokeWidth="3" strokeLinecap="round" />
+              <path d="M60 230 H320 C350 230 350 202 320 202" stroke="#177354" strokeWidth="2.5" strokeLinecap="round" opacity="0.8" />
+              <path d="M110 270 H260 C282 270 282 294 260 294" stroke="#177354" strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+
+              {/* Goal Island & Lighthouse (Column 2 - Island) */}
+              <ellipse cx="670" cy="365" rx="135" ry="26" fill="#E5DCBD" />
+              <path d="M565 365 Q670 305 775 365 Z" fill="#177354" opacity="0.35" />
+              <rect x="662" y="255" width="22" height="72" rx="3" fill="#33455B" opacity="0.6" />
+              <polygon points="658,255 688,255 673,232" fill="#177354" opacity="0.7" />
+              <circle cx="673" cy="246" r="4" fill="#E5DCBD" />
+
+              {/* Main Sailboat Centerpiece (crossing the horizon) */}
+              <g transform="translate(860, 120)">
+                <line x1="120" y1="10" x2="120" y2="232" stroke="#151B26" strokeWidth="4" strokeLinecap="round" />
+                {/* Billowing main sail */}
+                <path d="M120 20 Q215 110 120 205 Z" fill="#177354" opacity="0.45" />
+                {/* Secondary jib sail */}
+                <path d="M112 45 Q42 130 112 200 Z" fill="#486596" opacity="0.35" />
+                {/* Hull */}
+                <path d="M22 215 H225 L195 256 H52 Z" fill="#33455B" opacity="0.65" />
+              </g>
+
+              {/* Anchor & Chain (Column 3 - Anchors) */}
+              <g transform="translate(970, 395)">
+                <line x1="40" y1="0" x2="40" y2="95" stroke="#33455B" strokeWidth="3" strokeDasharray="7 5" />
+                <circle cx="40" cy="105" r="9" stroke="#33455B" strokeWidth="3" />
+                <line x1="20" y1="125" x2="60" y2="125" stroke="#33455B" strokeWidth="3" strokeLinecap="round" />
+                <line x1="40" y1="114" x2="40" y2="168" stroke="#33455B" strokeWidth="3.5" strokeLinecap="round" />
+                <path d="M12 145 Q40 190 68 145" stroke="#33455B" strokeWidth="3.5" strokeLinecap="round" fill="none" />
+              </g>
+
+              {/* Rocks & Reefs Ahead (Column 4 - Risks) */}
+              <g transform="translate(1310, 345)">
+                <polygon points="10,165 65,45 125,165" fill="#33455B" opacity="0.4" />
+                <polygon points="95,165 160,15 235,165" fill="#33455B" opacity="0.55" />
+                <polygon points="195,165 250,65 305,165" fill="#33455B" opacity="0.35" />
+              </g>
             </svg>
-            <span className="text-xs font-bold text-slate-500 tracking-normal mt-1">Our Team Sprint Journey</span>
           </div>
         )}
 
