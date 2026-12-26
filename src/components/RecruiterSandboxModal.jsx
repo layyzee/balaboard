@@ -95,10 +95,27 @@ export default function RecruiterSandboxModal({
         {/* Content Body */}
         <div className="p-5 sm:p-6 space-y-5 overflow-y-auto">
           
-          {/* Tagline */}
-          <p className="text-xs text-slate-600 leading-relaxed">
-            Run calm sprint retrospectives, root cause analyses, and team workshops with zero signup friction. Choose how to start:
-          </p>
+          {/* Tagline + Colorful Illustrated Templates Strip */}
+          <div className="space-y-3">
+            <p className="text-xs text-slate-600 leading-relaxed">
+              Run engaging sprint retrospectives, root cause analyses, and team workshops with zero signup friction.
+            </p>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {[
+                { label: 'Sailboat', dot: 'bg-sky-500', tint: 'bg-sky-50 text-sky-900 border-sky-200' },
+                { label: 'Starfish', dot: 'bg-emerald-500', tint: 'bg-emerald-50 text-emerald-900 border-emerald-200' },
+                { label: 'Hot Air Balloon', dot: 'bg-orange-500', tint: 'bg-orange-50 text-orange-900 border-orange-200' },
+                { label: 'Mountain Climber', dot: 'bg-teal-600', tint: 'bg-teal-50 text-teal-900 border-teal-200' },
+                { label: 'Speed Car', dot: 'bg-rose-500', tint: 'bg-rose-50 text-rose-900 border-rose-200' },
+                { label: '+16 more', dot: 'bg-slate-400', tint: 'bg-[#F4F7FA] text-slate-600 border-[#D6E0EA]' }
+              ].map((t) => (
+                <span key={t.label} className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-medium border ${t.tint}`}>
+                  <span className={`w-1.5 h-1.5 rounded-full ${t.dot}`} />
+                  <span>{t.label}</span>
+                </span>
+              ))}
+            </div>
+          </div>
 
           {/* Two Perfectly Aligned Option Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-stretch">
@@ -154,7 +171,7 @@ export default function RecruiterSandboxModal({
                     Start Blank Room
                   </h3>
                   <p className="text-xs text-slate-500 leading-relaxed mt-1">
-                    Open a fresh board for your squad with 18 retro, workshop, and root cause analysis templates.
+                    Open a fresh board for your squad with 21 illustrated retro, workshop, and root cause analysis templates.
                   </p>
                 </div>
 
