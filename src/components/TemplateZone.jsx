@@ -10,31 +10,31 @@ export default function TemplateZone({ zone, onAddNote }) {
       style={{
         transform: `translate(${zone.x}px, ${zone.y}px)`,
         width: `${zone.width}px`,
-        height: `${Math.max(zone.height, 740)}px`
+        height: `${zone.height}px`
       }}
-      className={`absolute rounded-2xl border-2 border-dashed p-5 flex flex-col justify-between select-none transition-colors shadow-xs ${zone.color}`}
+      className={`absolute rounded-2xl border border-dashed p-5 flex flex-col justify-between select-none transition-colors ${zone.color}`}
     >
       {/* Zone Header */}
       <div>
-        <div className="flex items-center justify-between mb-1.5">
-          <h3 className="font-bold text-base tracking-tight text-slate-800">{zone.title}</h3>
+        <div className="flex items-center justify-between gap-2 mb-1.5">
+          <h3 className="font-editorial font-medium text-lg tracking-tight text-[#171c23] leading-snug">{zone.title}</h3>
           <button
             onClick={() => onAddNote?.(zone)}
-            className="flex items-center gap-1.5 text-xs px-2.5 py-1 rounded-xl bg-white/90 hover:bg-white text-slate-800 shadow-sm border border-slate-200/80 font-bold transition-colors"
-            title={`Add a matching ${palette.label} sticky note to ${zone.title}`}
+            className="flex items-center gap-1.5 text-[11px] px-2.5 py-1 rounded-lg bg-white/95 hover:bg-white text-[#171c23] border border-slate-200/90 font-medium transition-colors shrink-0"
+            title={`Add a ${palette.label} sticky note to ${zone.title}`}
           >
-            <span className={`w-2.5 h-2.5 rounded-full ${palette.dot} border border-slate-300`} />
-            <Plus size={13} />
-            <span>Add Note</span>
+            <span className={`w-2 h-2 rounded-full ${palette.dot}`} />
+            <Plus size={12} />
+            <span>Add note</span>
           </button>
         </div>
-        <p className="text-xs opacity-75 font-medium leading-relaxed">{zone.subtitle}</p>
+        <p className="text-xs text-slate-600/90 leading-relaxed">{zone.subtitle}</p>
       </div>
 
       {/* Subtle guide message at bottom */}
-      <div className="text-[11px] opacity-40 text-center font-medium mt-auto flex items-center justify-center gap-1.5">
-        <span className={`w-1.5 h-1.5 rounded-full ${palette.dot}`} />
-        <span>Drop {palette.label} sticky notes here</span>
+      <div className="text-[11px] text-slate-400 text-center font-medium mt-auto flex items-center justify-center gap-1.5">
+        <span className={`w-1.5 h-1.5 rounded-full ${palette.dot} opacity-70`} />
+        <span>Drop {palette.label.toLowerCase()} notes here</span>
       </div>
     </div>
   );

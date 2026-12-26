@@ -539,7 +539,7 @@ export default function App() {
       minX = Math.min(minX, z.x);
       minY = Math.min(minY, z.y);
       maxX = Math.max(maxX, z.x + (z.width || 480));
-      maxY = Math.max(maxY, z.y + Math.max(z.height || 380, 740));
+      maxY = Math.max(maxY, z.y + (z.height || 380));
     });
 
     if (notes && notes.length > 0) {

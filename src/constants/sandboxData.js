@@ -8,7 +8,7 @@ export const RECRUITER_SANDBOX_NOTES = [
     width: 175,
     height: 155,
     color: 'green',
-    text: 'Zero downtime during our major BFSI payments cloud migration! 🚀',
+    text: 'Zero downtime during our major BFSI payments cloud migration.',
     author: 'Bala (Scrum Master)',
     votes: 8,
     rotation: -1,
@@ -162,7 +162,7 @@ export const RECRUITER_SANDBOX_NOTES = [
     width: 175,
     height: 155,
     color: 'yellow',
-    text: 'Celebrate sprint win with team lo-fi coffee hour on Friday! ☕',
+    text: 'Celebrate sprint win with team lo-fi coffee hour on Friday.',
     author: 'Elena (QA)',
     votes: 5,
     rotation: -1.5

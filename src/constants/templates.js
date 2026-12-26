@@ -11,66 +11,66 @@ export const RETRO_CATEGORIES = [
 
 export const PASTEL_COLORS = {
   yellow: {
-    bg: 'bg-amber-100/90',
-    border: 'border-amber-300',
-    text: 'text-amber-950',
-    dot: 'bg-amber-400',
-    label: 'Lemon Yellow'
+    bg: "bg-[#fef9e7]",
+    border: "border-[#e9dca8]",
+    text: "text-[#3f3616]",
+    dot: "bg-[#d4a72c]",
+    label: "Warm Butter"
   },
   pink: {
-    bg: 'bg-rose-100/90',
-    border: 'border-rose-300',
-    text: 'text-rose-950',
-    dot: 'bg-rose-400',
-    label: 'Bubblegum Pink'
+    bg: "bg-[#fdf2f2]",
+    border: "border-[#eccaca]",
+    text: "text-[#4a1f1f]",
+    dot: "bg-[#cf6a6a]",
+    label: "Muted Rose"
   },
   green: {
-    bg: 'bg-emerald-100/90',
-    border: 'border-emerald-300',
-    text: 'text-emerald-950',
-    dot: 'bg-emerald-400',
-    label: 'Mint Green'
+    bg: "bg-[#f0f7f4]",
+    border: "border-[#c4dfd3]",
+    text: "text-[#1e3a2d]",
+    dot: "bg-[#3b6750]",
+    label: "Sage Green"
   },
   blue: {
-    bg: 'bg-sky-100/90',
-    border: 'border-sky-300',
-    text: 'text-sky-950',
-    dot: 'bg-sky-400',
-    label: 'Sky Blue'
+    bg: "bg-[#f1f5f9]",
+    border: "border-[#cbd5e1]",
+    text: "text-[#1e293b]",
+    dot: "bg-[#52708f]",
+    label: "Slate Blue"
   },
   orange: {
-    bg: 'bg-orange-100/90',
-    border: 'border-orange-300',
-    text: 'text-orange-950',
-    dot: 'bg-orange-400',
-    label: 'Sunset Orange'
+    bg: "bg-[#fff6ed]",
+    border: "border-[#ebd0b3]",
+    text: "text-[#472a12]",
+    dot: "bg-[#c97a3d]",
+    label: "Soft Apricot"
   },
   purple: {
-    bg: 'bg-purple-100/90',
-    border: 'border-purple-300',
-    text: 'text-purple-950',
-    dot: 'bg-purple-400',
-    label: 'Lavender Purple'
+    bg: "bg-[#f6f4fb]",
+    border: "border-[#d8d0ea]",
+    text: "text-[#2e2444]",
+    dot: "bg-[#7c69a8]",
+    label: "Muted Iris"
   }
 };
 
 export const ICEBREAKER_QUESTIONS = [
-  "🎬 If this sprint was a movie title or genre, what would it be?",
-  "☕ If our team had a custom coffee or tea blend, what would be in it?",
-  "⚡ What was one small personal or team win that made your week?",
-  "🦸 If you could borrow any superhero ability for the next sprint, what would you pick?",
-  "🚀 If our product had a theme song right now, what would it sound like?",
-  "🏖️ Where would you tele-transport our next sprint planning meeting if budget was unlimited?",
-  "💡 What was the most surprising thing you learned or discovered this sprint?",
-  "🍕 What topping represents the energy of our last sprint release?"
+  "If this sprint was a movie title or genre, what would it be?",
+  "If our team had a custom coffee or tea blend, what would be in it?",
+  "What was one small personal or team win that made your week?",
+  "If you could borrow any superhero ability for the next sprint, what would you pick?",
+  "If our product had a theme song right now, what would it sound like?",
+  "Where would you tele-transport our next sprint planning meeting if budget was unlimited?",
+  "What was the most surprising thing you learned or discovered this sprint?",
+  "What topping represents the energy of our last sprint release?"
 ];
 
 export const TEMPLATES = {
   quick: {
     id: 'quick',
-    title: 'Quick Retrospective (Miro Classic)',
+    title: 'Quick Retrospective',
     category: 'Classic Agile',
-    badge: 'Miro Most Popular',
+    badge: 'Most popular',
     recommendedTime: '30 mins',
     teamSize: '3-10 people',
     description: 'The standard 4-quadrant agile retrospective. Fast, direct, and focused on quick improvements.',
@@ -79,49 +79,49 @@ export const TEMPLATES = {
     zones: [
       {
         id: 'went-well',
-        title: '🌟 What Went Well?',
+        title: 'What Went Well?',
         subtitle: 'Celebrations, smooth deliveries, and great teamwork',
         x: 100,
         y: 100,
         width: 480,
         height: 380,
-        color: 'border-emerald-300 bg-emerald-50/70 text-emerald-900',
+        color: 'border-[#c4dfd3] bg-[#f0f7f4]/60 text-emerald-900',
         headerBg: 'bg-emerald-100/90 text-emerald-800',
         stickyColor: 'green'
       },
       {
         id: 'didnt-go-well',
-        title: '⚠️ What Didn’t Go Well?',
+        title: 'What Didn’t Go Well?',
         subtitle: 'Friction, delays, scope creep, and unexpected hurdles',
         x: 620,
         y: 100,
         width: 480,
         height: 380,
-        color: 'border-rose-300 bg-rose-50/70 text-rose-900',
+        color: 'border-[#eccaca] bg-[#fdf2f2]/60 text-rose-900',
         headerBg: 'bg-rose-100/90 text-rose-800',
         stickyColor: 'pink'
       },
       {
         id: 'can-improve',
-        title: '💡 What Can We Improve?',
+        title: 'What Can We Improve?',
         subtitle: 'Specific ideas to streamline process or architecture',
         x: 100,
         y: 520,
         width: 480,
         height: 380,
-        color: 'border-amber-300 bg-amber-50/70 text-amber-900',
+        color: 'border-[#e9dca8] bg-[#fef9e7]/60 text-amber-900',
         headerBg: 'bg-amber-100/90 text-amber-800',
         stickyColor: 'yellow'
       },
       {
         id: 'action-items',
-        title: '🎯 Action Items & Commitments',
+        title: 'Action Items & Commitments',
         subtitle: 'Concrete next steps with assigned owners',
         x: 620,
         y: 520,
         width: 480,
         height: 380,
-        color: 'border-sky-300 bg-sky-50/70 text-sky-900',
+        color: 'border-[#cbd5e1] bg-[#f1f5f9]/70 text-sky-900',
         headerBg: 'bg-sky-100/90 text-sky-800',
         stickyColor: 'blue'
       }
@@ -179,49 +179,49 @@ export const TEMPLATES = {
     zones: [
       {
         id: 'wind',
-        title: '🌬️ Wind (What propelled us forward?)',
+        title: 'Wind (What propelled us forward?)',
         subtitle: 'Things that helped us move fast and succeed this sprint',
         x: 100,
         y: 100,
         width: 480,
         height: 380,
-        color: 'border-sky-300 bg-sky-50/70 text-sky-900',
+        color: 'border-[#cbd5e1] bg-[#f1f5f9]/70 text-sky-900',
         headerBg: 'bg-sky-100/90 text-sky-800',
         stickyColor: 'blue'
       },
       {
         id: 'island',
-        title: '🏝️ The Island (Our Goals & Vision)',
+        title: 'The Island (Our Goals & Vision)',
         subtitle: 'Where we are aiming to land by next sprint',
         x: 620,
         y: 100,
         width: 480,
         height: 380,
-        color: 'border-emerald-300 bg-emerald-50/70 text-emerald-900',
+        color: 'border-[#c4dfd3] bg-[#f0f7f4]/60 text-emerald-900',
         headerBg: 'bg-emerald-100/90 text-emerald-800',
         stickyColor: 'green'
       },
       {
         id: 'anchors',
-        title: '⚓ Anchors (What held us back?)',
+        title: 'Anchors (What held us back?)',
         subtitle: 'Blockers, dependencies, and drag that slowed down delivery',
         x: 100,
         y: 520,
         width: 480,
         height: 380,
-        color: 'border-rose-300 bg-rose-50/70 text-rose-900',
+        color: 'border-[#eccaca] bg-[#fdf2f2]/60 text-rose-900',
         headerBg: 'bg-rose-100/90 text-rose-800',
         stickyColor: 'pink'
       },
       {
         id: 'rocks',
-        title: '🪨 Rocks & Reefs (Risks Ahead)',
+        title: 'Rocks & Reefs (Risks Ahead)',
         subtitle: 'Hidden obstacles or risks we must navigate around soon',
         x: 620,
         y: 520,
         width: 480,
         height: 380,
-        color: 'border-amber-300 bg-amber-50/70 text-amber-900',
+        color: 'border-[#e9dca8] bg-[#fef9e7]/60 text-amber-900',
         headerBg: 'bg-amber-100/90 text-amber-800',
         stickyColor: 'orange'
       }
@@ -291,7 +291,7 @@ export const TEMPLATES = {
     zones: [
       {
         id: 'start',
-        title: '🟢 START (New Practices to Adopt)',
+        title: 'Start — New Practices to Adopt',
         subtitle: 'Ideas and habits that will boost speed or morale',
         x: 100,
         y: 100,
@@ -303,7 +303,7 @@ export const TEMPLATES = {
       },
       {
         id: 'stop',
-        title: '🛑 STOP (Time Wasters & Bad Habits)',
+        title: 'Stop — Time Wasters & Bad Habits',
         subtitle: 'Inefficiencies, anti-patterns, and noisy blockers',
         x: 500,
         y: 100,
@@ -315,7 +315,7 @@ export const TEMPLATES = {
       },
       {
         id: 'continue',
-        title: '🔵 CONTINUE (High-Performing Habits)',
+        title: 'Continue — High-Performing Habits',
         subtitle: 'Proven routines that are working like clockwork',
         x: 900,
         y: 100,
@@ -379,7 +379,7 @@ export const TEMPLATES = {
     zones: [
       {
         id: 'liked',
-        title: '❤️ LIKED (What made us happy?)',
+        title: 'Liked — What made us happy?',
         subtitle: 'Things that brought joy, pride, or celebration',
         x: 100,
         y: 100,
@@ -391,7 +391,7 @@ export const TEMPLATES = {
       },
       {
         id: 'learned',
-        title: '🧠 LEARNED (New skills & wisdom)',
+        title: 'Learned — New skills & wisdom',
         subtitle: 'Discoveries, technical knowledge, or customer insights',
         x: 620,
         y: 100,
@@ -403,25 +403,25 @@ export const TEMPLATES = {
       },
       {
         id: 'lacked',
-        title: '🔍 LACKED (What was missing?)',
+        title: 'Lacked — What was missing?',
         subtitle: 'Tools, documentation, clarity, or team bandwidth',
         x: 100,
         y: 520,
         width: 480,
         height: 380,
-        color: 'border-amber-300 bg-amber-50/70 text-amber-900',
+        color: 'border-[#e9dca8] bg-[#fef9e7]/60 text-amber-900',
         headerBg: 'bg-amber-100/90 text-amber-800',
         stickyColor: 'orange'
       },
       {
         id: 'longed-for',
-        title: '✨ LONGED FOR (Our wishes)',
+        title: 'Longed For — Our wishes',
         subtitle: 'What we truly desire for our team and future sprints',
         x: 620,
         y: 520,
         width: 480,
         height: 380,
-        color: 'border-purple-300 bg-purple-50/70 text-purple-900',
+        color: 'border-[#d8d0ea] bg-[#f6f4fb]/60 text-purple-900',
         headerBg: 'bg-purple-100/90 text-purple-800',
         stickyColor: 'blue'
       }
@@ -467,7 +467,7 @@ export const TEMPLATES = {
     zones: [
       {
         id: 'mad',
-        title: '😡 MAD (Frustrations)',
+        title: 'Mad — Frustrations',
         subtitle: 'Things that blocked, annoyed, or disrupted focus',
         x: 100,
         y: 100,
@@ -479,7 +479,7 @@ export const TEMPLATES = {
       },
       {
         id: 'sad',
-        title: '😢 SAD (Disappointments)',
+        title: 'Sad — Disappointments',
         subtitle: 'Things that could have gone better or missed expectations',
         x: 500,
         y: 100,
@@ -491,7 +491,7 @@ export const TEMPLATES = {
       },
       {
         id: 'glad',
-        title: '😊 GLAD (Successes)',
+        title: 'Glad — Successes',
         subtitle: 'Wins, shout-outs, and highlights we are proud of',
         x: 900,
         y: 100,
@@ -532,7 +532,7 @@ export const TEMPLATES = {
 
   daki: {
     id: 'daki',
-    title: 'DAKI (Drop, Add, Keep, Improve)',
+    title: 'Daki — Drop, Add, Keep, Improve',
     category: 'Continuous Improvement',
     badge: 'Miro Favorite',
     recommendedTime: '40 mins',
@@ -543,49 +543,49 @@ export const TEMPLATES = {
     zones: [
       {
         id: 'drop',
-        title: '🗑️ DROP (Remove)',
+        title: 'Drop — Remove',
         subtitle: 'Unnecessary meetings, redundant reports, dead features',
         x: 100,
         y: 100,
         width: 480,
         height: 380,
-        color: 'border-rose-300 bg-rose-50/70 text-rose-900',
+        color: 'border-[#eccaca] bg-[#fdf2f2]/60 text-rose-900',
         headerBg: 'bg-rose-100/90 text-rose-800',
         stickyColor: 'pink'
       },
       {
         id: 'add',
-        title: '➕ ADD (Introduce)',
+        title: 'Add — Introduce',
         subtitle: 'New tools, pair coding sessions, automated metrics',
         x: 620,
         y: 100,
         width: 480,
         height: 380,
-        color: 'border-emerald-300 bg-emerald-50/70 text-emerald-900',
+        color: 'border-[#c4dfd3] bg-[#f0f7f4]/60 text-emerald-900',
         headerBg: 'bg-emerald-100/90 text-emerald-800',
         stickyColor: 'green'
       },
       {
         id: 'keep',
-        title: '🔒 KEEP (Retain)',
+        title: 'Keep — Retain',
         subtitle: 'Practices that are delivering stellar outcomes',
         x: 100,
         y: 520,
         width: 480,
         height: 380,
-        color: 'border-sky-300 bg-sky-50/70 text-sky-900',
+        color: 'border-[#cbd5e1] bg-[#f1f5f9]/70 text-sky-900',
         headerBg: 'bg-sky-100/90 text-sky-800',
         stickyColor: 'blue'
       },
       {
         id: 'improve',
-        title: '📈 IMPROVE (Upgrade)',
+        title: 'Improve — Upgrade',
         subtitle: 'Things that work well but have higher potential',
         x: 620,
         y: 520,
         width: 480,
         height: 380,
-        color: 'border-amber-300 bg-amber-50/70 text-amber-900',
+        color: 'border-[#e9dca8] bg-[#fef9e7]/60 text-amber-900',
         headerBg: 'bg-amber-100/90 text-amber-800',
         stickyColor: 'yellow'
       }
@@ -631,61 +631,61 @@ export const TEMPLATES = {
     zones: [
       {
         id: 'keep-doing',
-        title: '🛡️ Keep Doing',
+        title: 'Keep Doing',
         subtitle: 'Things delivering continuous value',
         x: 100,
         y: 100,
         width: 360,
         height: 360,
-        color: 'border-sky-300 bg-sky-50/70 text-sky-900',
+        color: 'border-[#cbd5e1] bg-[#f1f5f9]/70 text-sky-900',
         headerBg: 'bg-sky-100/90 text-sky-800',
         stickyColor: 'blue'
       },
       {
         id: 'less-of',
-        title: '📉 Less Of',
+        title: 'Less Of',
         subtitle: 'Helpful in small doses, but currently overdone',
         x: 500,
         y: 100,
         width: 360,
         height: 360,
-        color: 'border-amber-300 bg-amber-50/70 text-amber-900',
+        color: 'border-[#e9dca8] bg-[#fef9e7]/60 text-amber-900',
         headerBg: 'bg-amber-100/90 text-amber-800',
         stickyColor: 'orange'
       },
       {
         id: 'more-of',
-        title: '📈 More Of',
+        title: 'More Of',
         subtitle: 'Valuable efforts that need higher investment',
         x: 900,
         y: 100,
         width: 360,
         height: 360,
-        color: 'border-emerald-300 bg-emerald-50/70 text-emerald-900',
+        color: 'border-[#c4dfd3] bg-[#f0f7f4]/60 text-emerald-900',
         headerBg: 'bg-emerald-100/90 text-emerald-800',
         stickyColor: 'green'
       },
       {
         id: 'stop-doing',
-        title: '⛔ Stop Doing',
+        title: 'Stop Doing',
         subtitle: 'Clear detractors to velocity and quality',
         x: 300,
         y: 500,
         width: 360,
         height: 360,
-        color: 'border-rose-300 bg-rose-50/70 text-rose-900',
+        color: 'border-[#eccaca] bg-[#fdf2f2]/60 text-rose-900',
         headerBg: 'bg-rose-100/90 text-rose-800',
         stickyColor: 'pink'
       },
       {
         id: 'start-doing',
-        title: '🚀 Start Doing',
+        title: 'Start Doing',
         subtitle: 'Fresh experiments to try next sprint',
         x: 700,
         y: 500,
         width: 360,
         height: 360,
-        color: 'border-purple-300 bg-purple-50/70 text-purple-900',
+        color: 'border-[#d8d0ea] bg-[#f6f4fb]/60 text-purple-900',
         headerBg: 'bg-purple-100/90 text-purple-800',
         stickyColor: 'purple'
       }
@@ -731,7 +731,7 @@ export const TEMPLATES = {
     zones: [
       {
         id: 'rose',
-        title: '🌹 Rose (Positive / Success)',
+        title: 'Rose (Positive / Success)',
         subtitle: 'What bloomed and worked beautifully this sprint',
         x: 100,
         y: 100,
@@ -743,7 +743,7 @@ export const TEMPLATES = {
       },
       {
         id: 'thorn',
-        title: '🌵 Thorn (Pain Point / Hurdle)',
+        title: 'Thorn (Pain Point / Hurdle)',
         subtitle: 'What pricked us, hurt velocity, or caused stress',
         x: 500,
         y: 100,
@@ -755,7 +755,7 @@ export const TEMPLATES = {
       },
       {
         id: 'bud',
-        title: '🌱 Bud (Potential / Opportunity)',
+        title: 'Bud (Potential / Opportunity)',
         subtitle: 'Fresh ideas ready to blossom and grow',
         x: 900,
         y: 100,
@@ -807,31 +807,31 @@ export const TEMPLATES = {
     zones: [
       {
         id: 'lift',
-        title: '🔥 Hot Air & Lift (What lifts us up?)',
+        title: 'Hot Air & Lift (What lifts us up?)',
         subtitle: 'Strengths, teamwork, and high-energy boosters',
         x: 100,
         y: 100,
         width: 480,
         height: 380,
-        color: 'border-amber-300 bg-amber-50/70 text-amber-900',
+        color: 'border-[#e9dca8] bg-[#fef9e7]/60 text-amber-900',
         headerBg: 'bg-amber-100/90 text-amber-800',
         stickyColor: 'orange'
       },
       {
         id: 'sunny-skies',
-        title: '☀️ Sunny Skies (Our Destination)',
+        title: 'Sunny Skies (Our Destination)',
         subtitle: 'Where we want to soar next quarter',
         x: 620,
         y: 100,
         width: 480,
         height: 380,
-        color: 'border-sky-300 bg-sky-50/70 text-sky-900',
+        color: 'border-[#cbd5e1] bg-[#f1f5f9]/70 text-sky-900',
         headerBg: 'bg-sky-100/90 text-sky-800',
         stickyColor: 'blue'
       },
       {
         id: 'sandbags',
-        title: '⚖️ Sandbags (What weighs us down?)',
+        title: 'Sandbags (What weighs us down?)',
         subtitle: 'Technical debt, slow reviews, unnecessary friction',
         x: 100,
         y: 520,
@@ -843,13 +843,13 @@ export const TEMPLATES = {
       },
       {
         id: 'storm-clouds',
-        title: '⛈️ Storm Clouds (Approaching Hazards)',
+        title: 'Storm Clouds (Approaching Hazards)',
         subtitle: 'Turbulence, tight deadlines, or third-party shifts',
         x: 620,
         y: 520,
         width: 480,
         height: 380,
-        color: 'border-purple-300 bg-purple-50/70 text-purple-900',
+        color: 'border-[#d8d0ea] bg-[#f6f4fb]/60 text-purple-900',
         headerBg: 'bg-purple-100/90 text-purple-800',
         stickyColor: 'purple'
       }
@@ -895,49 +895,49 @@ export const TEMPLATES = {
     zones: [
       {
         id: 'summit',
-        title: '🏔️ The Summit (The Milestone)',
+        title: 'The Summit (The Milestone)',
         subtitle: 'The peak product goal we are conquering',
         x: 100,
         y: 100,
         width: 480,
         height: 380,
-        color: 'border-sky-300 bg-sky-50/70 text-sky-900',
+        color: 'border-[#cbd5e1] bg-[#f1f5f9]/70 text-sky-900',
         headerBg: 'bg-sky-100/90 text-sky-800',
         stickyColor: 'blue'
       },
       {
         id: 'climbing-ropes',
-        title: '🪢 Climbing Ropes (Our Support)',
+        title: 'Climbing Ropes (Our Support)',
         subtitle: 'Team safety nets, mutual trust, and strong habits',
         x: 620,
         y: 100,
         width: 480,
         height: 380,
-        color: 'border-emerald-300 bg-emerald-50/70 text-emerald-900',
+        color: 'border-[#c4dfd3] bg-[#f0f7f4]/60 text-emerald-900',
         headerBg: 'bg-emerald-100/90 text-emerald-800',
         stickyColor: 'green'
       },
       {
         id: 'steep-cliffs',
-        title: '🧗 Steep Cliffs (Difficult Pitches)',
+        title: 'Steep Cliffs (Difficult Pitches)',
         subtitle: 'The hardest problems we wrestled with',
         x: 100,
         y: 520,
         width: 480,
         height: 380,
-        color: 'border-rose-300 bg-rose-50/70 text-rose-900',
+        color: 'border-[#eccaca] bg-[#fdf2f2]/60 text-rose-900',
         headerBg: 'bg-rose-100/90 text-rose-800',
         stickyColor: 'pink'
       },
       {
         id: 'gear-needed',
-        title: '🎒 Gear Needed (Upgrades for the Next Pitch)',
+        title: 'Gear Needed (Upgrades for the Next Pitch)',
         subtitle: 'Tools, training, or extra resources required',
         x: 620,
         y: 520,
         width: 480,
         height: 380,
-        color: 'border-amber-300 bg-amber-50/70 text-amber-900',
+        color: 'border-[#e9dca8] bg-[#fef9e7]/60 text-amber-900',
         headerBg: 'bg-amber-100/90 text-amber-800',
         stickyColor: 'yellow'
       }
@@ -971,7 +971,7 @@ export const TEMPLATES = {
     zones: [
       {
         id: 'plus',
-        title: '➕ PLUS (+) (What worked well)',
+        title: 'PLUS (+) (What worked well)',
         subtitle: 'Deliverables, behaviors, and decisions that paid off',
         x: 100,
         y: 100,
@@ -983,7 +983,7 @@ export const TEMPLATES = {
       },
       {
         id: 'delta',
-        title: '🔺 DELTA (Δ) (What needs to change)',
+        title: 'DELTA (Δ) (What needs to change)',
         subtitle: 'Constructive modifications for next sprint',
         x: 670,
         y: 100,
@@ -1041,7 +1041,7 @@ export const TEMPLATES = {
         width: 200,
         height: 160,
         color: 'yellow',
-        text: '👋 Welcome to BalaBoard! Double click anywhere to drop your own sticky notes.',
+        text: 'Welcome to BalaBoard! Double click anywhere to drop your own sticky notes.',
         author: 'Bala',
         votes: 3,
         rotation: 0
