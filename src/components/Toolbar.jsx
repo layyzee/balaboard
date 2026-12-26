@@ -358,7 +358,7 @@ export default function Toolbar({
             title="Browse 18 retrospective, workshop, and RCA templates"
           >
             <LayoutGrid size={13} className="text-[#177354] shrink-0" />
-            <span className="truncate max-w-[90px] sm:max-w-[120px]">{activeTemplate?.title?.split('(')[0].trim() || 'Templates'}</span>
+            <span className="truncate max-w-[80px] sm:max-w-[96px]">{activeTemplate?.title?.split('(')[0].trim() || 'Templates'}</span>
             <ChevronDown size={12} className="text-slate-400 shrink-0" />
           </button>
 
