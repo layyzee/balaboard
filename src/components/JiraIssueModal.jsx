@@ -71,7 +71,7 @@ export default function JiraIssueModal({
       const author = it.author || it.assignee || 'Team Member';
       const votes = it.votes ? `\n- Upvotes from team: ${it.votes} votes` : '';
 
-      const initialDesc = `h3. Retrospective Context\n* *Meeting:* ${retroName}\n* *Framework:* ${templateName}\n* *Originated By:* ${author}${votes}\n* *Created Via:* BalaBoard Live Agile Whiteboard\n\nh3. Acceptance Criteria / Follow-Up Details\n- [ ] Concrete delivery or investigation for next sprint cycle\n- [ ] Update retrospective outcome in Jira board`;
+      const initialDesc = `h3. Retrospective Context\n* *Meeting:* ${retroName}\n* *Framework:* ${templateName}\n* *Originated By:* ${author}${votes}\n* *Created Via:* Cadence Live Agile Whiteboard\n\nh3. Acceptance Criteria / Follow-Up Details\n- [ ] Concrete delivery or investigation for next sprint cycle\n- [ ] Update retrospective outcome in Jira board`;
 
       setDescription(initialDesc);
       setAssignee(it.assignee || 'Alex');

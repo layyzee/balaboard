@@ -1,4 +1,4 @@
-// BalaBoard Real-Time WebSocket Synchronization Server
+// Cadence Real-Time WebSocket Synchronization Server
 // Powers live multi-user retrospectives, real-time stickies, Miro live cursors & collaborative sketches
 
 import { WebSocketServer, WebSocket } from 'ws';
@@ -48,7 +48,7 @@ const server = createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'application/json' });
     res.end(JSON.stringify({ 
       status: 'ok', 
-      service: 'BalaBoard Sync Server', 
+      service: 'Cadence Sync Server', 
       port: PORT,
       activeRooms: rooms.size,
       timestamp: new Date().toISOString()
@@ -87,7 +87,7 @@ const server = createServer((req, res) => {
   res.writeHead(200, { 'Content-Type': 'application/json' });
   res.end(JSON.stringify({ 
     status: 'ok', 
-    service: 'BalaBoard Sync Server', 
+    service: 'Cadence Sync Server', 
     port: PORT,
     rooms: rooms.size 
   }));
@@ -197,7 +197,7 @@ wss.on('connection', (ws) => {
           }
         }, ws);
 
-        console.log(`[BalaBoard] User "${currentUser.name}" joined room "${currentRoomId}" (Total: ${room.clients.size})`);
+        console.log(`[Cadence] User "${currentUser.name}" joined room "${currentRoomId}" (Total: ${room.clients.size})`);
       }
 
       if (!currentRoomId) return;
@@ -393,14 +393,14 @@ wss.on('connection', (ws) => {
         payload: { userId: currentUser?.id }
       });
 
-      console.log(`[BalaBoard] User "${currentUser?.name}" disconnected from room "${currentRoomId}" (Remaining: ${room.clients.size})`);
+      console.log(`[Cadence] User "${currentUser?.name}" disconnected from room "${currentRoomId}" (Remaining: ${room.clients.size})`);
     }
   });
 });
 
 server.listen(PORT, HOST, () => {
   console.log(`==================================================`);
-  console.log(`⚡ BalaBoard Real-Time Sync Server is live!`);
+  console.log(`⚡ Cadence Real-Time Sync Server is live!`);
   console.log(`   WebSocket URL: ws://${HOST}:${PORT}`);
   console.log(`==================================================`);
 });

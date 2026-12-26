@@ -154,7 +154,7 @@ export default function AiRetroModal({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base font-bold text-slate-800">BalaBoard AI Intelligence</h2>
+                <h2 className="text-base font-bold text-slate-800">Cadence AI Intelligence</h2>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-[#3b6750]">
                   ⚡ Groq AI (Ultra Fast)
                 </span>

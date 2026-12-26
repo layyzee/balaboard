@@ -68,11 +68,11 @@ export default function RecruiterSandboxModal({
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-xl bg-[#3b6750] flex items-center justify-center text-white font-semibold text-lg">
-                B
-              </div>
+              C
+            </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h1 className="font-editorial text-2xl font-medium tracking-tight">BalaBoard</h1>
+                  <h1 className="font-editorial text-2xl font-medium tracking-tight">Cadence</h1>
                   <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-white/10 text-white/80 border border-white/15">
                     Free &amp; open source
                   </span>
@@ -98,7 +98,7 @@ export default function RecruiterSandboxModal({
           
           {/* Tagline */}
           <p className="text-xs text-slate-600 leading-relaxed">
-            Engineered to eliminate costly SaaS whiteboard licenses ($16/seat) and meeting friction. Choose how you would like to explore BalaBoard:
+            Engineered to eliminate costly SaaS whiteboard licenses ($16/seat) and meeting friction. Choose how you would like to explore Cadence:
           </p>
 
           {/* Two Primary Option Cards */}

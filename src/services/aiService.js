@@ -1,4 +1,4 @@
-// BalaBoard AI Retrospective Intelligence Service
+// Cadence AI Retrospective Intelligence Service
 // Powered by Groq Cloud (Qwen 3.8 27B / GPT-OSS 120B) and local Ollama fallback
 
 const DEFAULT_GROQ_KEY = import.meta.env.VITE_GROQ_API_KEY || '';

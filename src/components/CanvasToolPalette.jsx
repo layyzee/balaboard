@@ -152,7 +152,7 @@ export default function CanvasToolPalette({
           onOpenAiModal();
         }}
         className="p-2 rounded-xl bg-[#3b6750] hover:from-indigo-600 hover:to-purple-700 text-white shadow-md transition-transform"
-        title="BalaBoard AI: Sprint theme synthesis & SMART Action Items"
+        title="Cadence AI: Sprint theme synthesis & SMART Action Items"
       >
         <Sparkles size={18} />
       </button>

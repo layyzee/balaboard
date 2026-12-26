@@ -116,7 +116,7 @@ export default function RetroAnalyticsModal({
       });
     }
 
-    md += `\n---\n*Report generated via BalaBoard Agile Retrospective Whiteboard (https://balaboard.onrender.com)*\n`;
+    md += `\n---\n*Report generated via Cadence Agile Retrospective Whiteboard (https://balaboard.onrender.com)*\n`;
 
     navigator.clipboard.writeText(md);
     setCopiedReport(true);

@@ -92,7 +92,7 @@ export default function PreRetroSetupModal({
         <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-md font-bold text-base">
-              B
+              C
             </div>
             <div>
               <div className="flex items-center gap-2">

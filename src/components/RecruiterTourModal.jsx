@@ -21,9 +21,9 @@ export const TOUR_STEPS = [
   {
     step: 1,
     badge: 'Overview',
-    title: 'Welcome to BalaBoard 👋',
+    title: 'Welcome to Cadence 👋',
     subtitle: 'The 100% Free ($0.00) Real-Time Miro Alternative',
-    desc: 'BalaBoard was engineered to eliminate costly $16/seat SaaS whiteboard licenses and meeting clutter. It combines real-time WebSockets, 12 Miro retrospective templates, and agile facilitator controls into an ultra-fast whiteboard.',
+    desc: 'Cadence was engineered to eliminate costly $16/seat SaaS whiteboard licenses and meeting clutter. It combines real-time WebSockets, 12 Miro retrospective templates, and agile facilitator controls into an ultra-fast whiteboard.',
     icon: '🚀',
     actionText: 'Next: Private Writing Mode',
     autoPan: { x: 80, y: 110, scale: 0.85 }

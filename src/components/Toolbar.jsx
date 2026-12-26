@@ -346,9 +346,9 @@ export default function Toolbar({
           </a>
           <div className="flex items-center gap-1 sm:gap-1.5 pr-1.5 sm:pr-2 border-r border-slate-200">
             <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-xl bg-[#3b6750] flex items-center justify-center text-white shadow-sm font-semibold text-xs sm:text-sm">
-              B
+              C
             </div>
-            <span className="font-editorial font-semibold text-[#171c23] tracking-tight text-sm sm:text-base hidden lg:inline">BalaBoard</span>
+            <span className="font-editorial font-semibold text-[#171c23] tracking-tight text-sm sm:text-base hidden lg:inline">Cadence</span>
           </div>
 
           {/* Miro Retrospective Templates Button */}
