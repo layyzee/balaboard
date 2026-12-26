@@ -801,7 +801,7 @@ export default function App() {
   const activePhase = RETRO_PHASES[currentPhaseIndex] || RETRO_PHASES[0];
 
   return (
-    <div className="w-screen h-screen overflow-hidden flex flex-col bg-slate-50 relative select-none">
+    <div className="w-screen h-screen overflow-hidden flex flex-col bg-[#F4F7FA] relative select-none">
       {/* Unified Facilitator Island Bar (Zero Overlap Guaranteed) */}
       <Toolbar
         activeTemplate={activeTemplate}

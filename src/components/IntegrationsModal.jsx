@@ -167,7 +167,7 @@ export default function IntegrationsModal({
         {/* Header */}
         <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-slate-900 text-white flex items-center justify-center shadow-md">
+            <div className="w-10 h-10 rounded-2xl bg-[#0F0F18] text-white flex items-center justify-center shadow-md">
               <Plug size={20} />
             </div>
             <div>
@@ -196,7 +196,7 @@ export default function IntegrationsModal({
             onClick={() => setActiveTab('slack')}
             className={`flex items-center gap-2 pb-3 px-3 text-xs font-bold border-b-2 transition-colors ${
               activeTab === 'slack'
-                ? 'border-indigo-600 text-[#3b6750]'
+                ? 'border-indigo-600 text-[#177354]'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -207,7 +207,7 @@ export default function IntegrationsModal({
             onClick={() => setActiveTab('jira')}
             className={`flex items-center gap-2 pb-3 px-3 text-xs font-bold border-b-2 transition-colors ${
               activeTab === 'jira'
-                ? 'border-indigo-600 text-[#3b6750]'
+                ? 'border-indigo-600 text-[#177354]'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -218,7 +218,7 @@ export default function IntegrationsModal({
             onClick={() => setActiveTab('github')}
             className={`flex items-center gap-2 pb-3 px-3 text-xs font-bold border-b-2 transition-colors ${
               activeTab === 'github'
-                ? 'border-indigo-600 text-[#3b6750]'
+                ? 'border-indigo-600 text-[#177354]'
                 : 'border-transparent text-slate-500 hover:text-slate-800'
             }`}
           >
@@ -240,7 +240,7 @@ export default function IntegrationsModal({
                   placeholder="https://hooks.slack.com/services/T.../B.../..."
                   value={slackWebhookUrl}
                   onChange={(e) => setSlackWebhookUrl(e.target.value)}
-                  className="w-full px-3 py-2 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[#3b6750]"
+                  className="w-full px-3 py-2 text-xs font-mono bg-[#F4F7FA] border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[#177354]"
                 />
                 <p className="text-[11px] text-slate-400 mt-1">
                   Create an Incoming Webhook in your Slack App Directory to post to your retro channel.
@@ -248,7 +248,7 @@ export default function IntegrationsModal({
               </div>
 
               {/* Preview */}
-              <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs space-y-1.5 text-slate-600">
+              <div className="p-3 bg-[#F4F7FA] border border-slate-200 rounded-xl text-xs space-y-1.5 text-slate-600">
                 <span className="text-[10px] font-bold text-slate-400 tracking-normal block">
                   Message Payload Preview
                 </span>
@@ -293,7 +293,7 @@ export default function IntegrationsModal({
                 <span className="text-xs font-bold text-slate-700">Jira Wiki Markup Format</span>
                 <button
                   onClick={handleCopyJira}
-                  className="px-3 py-1.5 bg-[#3b6750]/10 hover:bg-[#3b6750]/15 text-[#3b6750] rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors"
+                  className="px-3 py-1.5 bg-[#177354]/10 hover:bg-[#177354]/15 text-[#177354] rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors"
                 >
                   {copiedJira ? <Check size={14} /> : <Copy size={14} />}
                   <span>{copiedJira ? 'Copied!' : 'Copy for Jira'}</span>
@@ -303,7 +303,7 @@ export default function IntegrationsModal({
                 readOnly
                 value={getJiraMarkdown()}
                 rows={8}
-                className="w-full p-3 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl resize-none text-slate-700 select-all"
+                className="w-full p-3 text-xs font-mono bg-[#F4F7FA] border border-slate-200 rounded-xl resize-none text-slate-700 select-all"
               />
             </div>
           )}
@@ -315,7 +315,7 @@ export default function IntegrationsModal({
                 <span className="text-xs font-bold text-slate-700">GitHub Markdown Format</span>
                 <button
                   onClick={handleCopyGithub}
-                  className="px-3 py-1.5 bg-[#3b6750]/10 hover:bg-[#3b6750]/15 text-[#3b6750] rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors"
+                  className="px-3 py-1.5 bg-[#177354]/10 hover:bg-[#177354]/15 text-[#177354] rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors"
                 >
                   {copiedGithub ? <Check size={14} /> : <Copy size={14} />}
                   <span>{copiedGithub ? 'Copied!' : 'Copy for GitHub'}</span>
@@ -325,7 +325,7 @@ export default function IntegrationsModal({
                 readOnly
                 value={getGithubMarkdown()}
                 rows={8}
-                className="w-full p-3 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl resize-none text-slate-700 select-all"
+                className="w-full p-3 text-xs font-mono bg-[#F4F7FA] border border-slate-200 rounded-xl resize-none text-slate-700 select-all"
               />
             </div>
           )}

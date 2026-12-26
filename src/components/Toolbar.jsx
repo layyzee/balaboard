@@ -223,7 +223,7 @@ export default function Toolbar({
           {/* Current Facilitation Step */}
           <div 
             onClick={() => onToggleMinimize()}
-            className="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#3b6750]/10 text-[#3b6750] font-bold cursor-pointer hover:bg-[#3b6750]/15 transition-colors"
+            className="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-[#177354]/10 text-[#177354] font-bold cursor-pointer hover:bg-[#177354]/15 transition-colors"
             title="Current Retro Step (Click to Expand)"
           >
             <span>{activePhase.icon}</span>
@@ -273,7 +273,7 @@ export default function Toolbar({
           {/* Share Button */}
           <button
             onClick={onOpenShareModal}
-            className="px-2.5 py-1 rounded-xl bg-[#3b6750] hover:bg-[#2f5340] text-white font-bold flex items-center gap-1 shadow-xs"
+            className="px-2.5 py-1 rounded-xl bg-[#177354] hover:bg-[#486596] text-white font-bold flex items-center gap-1 shadow-xs"
             title="Share Board Link"
           >
             <Share2 size={13} />
@@ -339,25 +339,25 @@ export default function Toolbar({
         <div className="flex items-center gap-1 sm:gap-1.5 bg-white/95 backdrop-blur-md border border-slate-200/90 px-2 sm:px-3 py-1 sm:py-1.5 rounded-2xl shadow-sm shrink-0">
           <a
             href="https://layyzee.github.io/"
-            className="hidden md:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium text-slate-500 hover:text-[#171c23] hover:bg-slate-100 transition-colors"
+            className="hidden md:inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium text-slate-500 hover:text-[#151B26] hover:bg-slate-100 transition-colors"
             title="Back to Balaji Palani's Portfolio"
           >
             ← Portfolio
           </a>
           <div className="flex items-center gap-1 sm:gap-1.5 pr-1.5 sm:pr-2 border-r border-slate-200">
-            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-xl bg-[#3b6750] flex items-center justify-center text-white shadow-sm font-semibold text-xs sm:text-sm">
+            <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-xl bg-[#177354] flex items-center justify-center text-white shadow-sm font-semibold text-xs sm:text-sm">
               C
             </div>
-            <span className="font-editorial font-semibold text-[#171c23] tracking-tight text-sm sm:text-base hidden lg:inline">Cadence</span>
+            <span className="font-editorial font-semibold text-[#151B26] tracking-tight text-sm sm:text-base hidden lg:inline">Cadence</span>
           </div>
 
           {/* Miro Retrospective Templates Button */}
           <button
             onClick={onOpenPreRetroModal}
-            className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-xl bg-[#3b6750]/10 hover:bg-[#3b6750]/15 text-xs font-bold text-[#3b6750] transition-colors border border-[#3b6750]/25"
+            className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-xl bg-[#177354]/10 hover:bg-[#177354]/15 text-xs font-bold text-[#177354] transition-colors border border-[#177354]/25"
             title="Browse 12 Miro Retrospective Templates & Pre-Meeting Setup"
           >
-            <LayoutGrid size={13} className="text-[#3b6750] shrink-0" />
+            <LayoutGrid size={13} className="text-[#177354] shrink-0" />
             <span className="truncate max-w-[85px] sm:max-w-[125px]">{activeTemplate?.title?.split('(')[0] || 'Templates'}</span>
             <ChevronDown size={12} className="text-indigo-400 shrink-0" />
           </button>
@@ -366,7 +366,7 @@ export default function Toolbar({
           {onStartDemoTour && (
             <button
               onClick={onStartDemoTour}
-              className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-xl bg-[#3b6750] hover:from-amber-600 hover:to-orange-700 text-white text-xs font-bold shadow-xs transition-colors"
+              className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 rounded-xl bg-[#177354] hover:from-amber-600 hover:to-orange-700 text-white text-xs font-bold shadow-xs transition-colors"
               title="Start 60-Second Guided Tour for Recruiters & Teams"
             >
               <Sparkles size={12} className="animate-spin text-amber-200" />
@@ -404,7 +404,7 @@ export default function Toolbar({
           {isCompactStepper ? (
             <button
               onClick={() => setIsCompactStepper(false)}
-              className="flex items-center gap-1 px-2 py-0.5 sm:py-1 rounded-xl bg-[#3b6750] text-white text-xs font-bold shadow-xs truncate shrink-0 max-w-[140px] sm:max-w-[190px]"
+              className="flex items-center gap-1 px-2 py-0.5 sm:py-1 rounded-xl bg-[#177354] text-white text-xs font-bold shadow-xs truncate shrink-0 max-w-[140px] sm:max-w-[190px]"
               title="Click to view all steps"
             >
               <span>{activePhase.icon}</span>
@@ -425,7 +425,7 @@ export default function Toolbar({
                     }}
                     className={`flex items-center gap-1 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-xl text-xs font-bold transition-colors shrink-0 ${
                       isActive
-                        ? 'bg-[#3b6750] text-white shadow-sm ring-2 ring-indigo-500/20'
+                        ? 'bg-[#177354] text-white shadow-sm ring-2 ring-indigo-500/20'
                         : isCompleted
                         ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
                         : 'text-slate-400 hover:text-slate-700 hover:bg-slate-100'
@@ -508,7 +508,7 @@ export default function Toolbar({
               }}
               className={`flex items-center gap-1 px-1.5 sm:px-2 py-1 rounded-xl text-xs font-bold transition-colors ${
                 isSpotlightingActive
-                  ? 'bg-[#3b6750] text-white shadow-md ring-2 ring-purple-400 animate-pulse'
+                  ? 'bg-[#177354] text-white shadow-md ring-2 ring-purple-400 animate-pulse'
                   : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
               }`}
               title={isSpotlightingActive ? "Stop spotlighting" : "Miro Spotlight: Bring everyone's viewport to my view"}
@@ -649,7 +649,7 @@ export default function Toolbar({
           {/* Share Board Button */}
           <button
             onClick={onOpenShareModal}
-            className="flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-xl bg-[#3b6750] hover:bg-[#2f5340] text-white text-xs font-bold shadow-md transition-colors"
+            className="flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-xl bg-[#177354] hover:bg-[#486596] text-white text-xs font-bold shadow-md transition-colors"
             title="Share live board link with team"
           >
             <Share2 size={13} />
@@ -686,12 +686,12 @@ export default function Toolbar({
             {/* Action Items Drawer Toggle Button */}
             <button
               onClick={onOpenActionItems}
-              className="p-1 sm:px-1.5 py-1 rounded-xl bg-[#3b6750]/10 hover:bg-[#3b6750]/15 text-[#3b6750] border border-[#3b6750]/25/70 text-xs font-semibold transition-colors relative"
+              className="p-1 sm:px-1.5 py-1 rounded-xl bg-[#177354]/10 hover:bg-[#177354]/15 text-[#177354] border border-[#177354]/25/70 text-xs font-semibold transition-colors relative"
               title="Open Action Items & Voting Summary"
             >
               <CheckSquare size={14} />
               {actionItemsCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-[#3b6750] text-white text-[9px] w-3.5 h-3.5 rounded-full flex items-center justify-center font-bold">
+                <span className="absolute -top-1 -right-1 bg-[#177354] text-white text-[9px] w-3.5 h-3.5 rounded-full flex items-center justify-center font-bold">
                   {actionItemsCount}
                 </span>
               )}

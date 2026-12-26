@@ -18,12 +18,12 @@ export default function TemplateZone({ zone, onAddNote }) {
       <div className="flex items-center justify-between gap-2 mb-2 px-0.5">
         <div className="flex items-center gap-2 min-w-0">
           <span className={`w-2 h-2 rounded-full shrink-0 ${palette.dot}`} />
-          <h3 className="font-medium text-xs tracking-tight text-[#171c23] truncate">{zone.title}</h3>
+          <h3 className="font-medium text-xs tracking-tight text-[#151B26] truncate">{zone.title}</h3>
           <span className="text-[11px] text-slate-400 truncate hidden sm:inline">· {zone.subtitle}</span>
         </div>
         <button
           onClick={() => onAddNote?.(zone)}
-          className="flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md bg-white hover:bg-slate-50 text-[#171c23] border border-slate-200 font-medium transition-colors shrink-0 opacity-80 group-hover:opacity-100"
+          className="flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md bg-white hover:bg-[#F4F7FA] text-[#151B26] border border-slate-200 font-medium transition-colors shrink-0 opacity-80 group-hover:opacity-100"
           title={`Add a ${palette.label} sticky note to ${zone.title}`}
         >
           <Plus size={11} />

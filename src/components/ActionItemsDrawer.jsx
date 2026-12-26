@@ -147,7 +147,7 @@ export default function ActionItemsDrawer({
       {/* Drawer Header */}
       <div className="flex items-center justify-between p-4 border-b border-slate-100">
         <div className="flex items-center gap-2">
-          <div className="p-1.5 rounded-lg bg-[#3b6750]/10 text-[#3b6750]">
+          <div className="p-1.5 rounded-lg bg-[#177354]/10 text-[#177354]">
             <CheckSquare size={18} />
           </div>
           <div>
@@ -175,7 +175,7 @@ export default function ActionItemsDrawer({
           </div>
 
           {topVotedNotes.length === 0 ? (
-            <div className="p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs text-slate-400 text-center">
+            <div className="p-3 rounded-xl bg-[#F4F7FA] border border-slate-100 text-xs text-slate-400 text-center">
               No voted notes yet. Upvote sticky notes on canvas!
             </div>
           ) : (
@@ -183,7 +183,7 @@ export default function ActionItemsDrawer({
               {topVotedNotes.map(n => (
                 <div
                   key={n.id}
-                  className="flex items-center justify-between p-2 rounded-xl border border-slate-200/70 hover:border-indigo-300 bg-white hover:bg-[#3b6750]/10/30 transition-colors text-xs group"
+                  className="flex items-center justify-between p-2 rounded-xl border border-slate-200/70 hover:border-indigo-300 bg-white hover:bg-[#177354]/10/30 transition-colors text-xs group"
                 >
                   <div className="flex items-center gap-2 flex-1 min-w-0 pr-2">
                     <span className="bg-amber-100 text-amber-800 font-bold px-1.5 py-0.5 rounded text-[10px] shrink-0">
@@ -193,7 +193,7 @@ export default function ActionItemsDrawer({
                   </div>
                   <button
                     onClick={() => onConvertNoteToAction(n)}
-                    className="p-1 rounded bg-slate-100 group-hover:bg-[#3b6750] group-hover:text-white text-slate-500 transition-colors shrink-0"
+                    className="p-1 rounded bg-slate-100 group-hover:bg-[#177354] group-hover:text-white text-slate-500 transition-colors shrink-0"
                     title="Turn note into Action Item"
                   >
                     <ArrowRight size={13} />
@@ -210,7 +210,7 @@ export default function ActionItemsDrawer({
             <span className="text-xs font-bold text-slate-700 tracking-normal flex items-center gap-1">
               <CheckSquare size={12} className="text-indigo-500" /> Committed Action Plan
             </span>
-            <span className="text-[11px] font-bold text-[#3b6750]">
+            <span className="text-[11px] font-bold text-[#177354]">
               {actionItems.filter(i => i.completed).length} / {actionItems.length} Done
             </span>
           </div>
@@ -222,7 +222,7 @@ export default function ActionItemsDrawer({
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
               placeholder="What will the team do next sprint?"
-              className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#3b6750]"
+              className="w-full px-3 py-2 bg-[#F4F7FA] border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#177354]"
             />
             <div className="flex gap-2">
               <input
@@ -230,11 +230,11 @@ export default function ActionItemsDrawer({
                 value={newAssignee}
                 onChange={(e) => setNewAssignee(e.target.value)}
                 placeholder="Assignee (e.g. Bala, Team)"
-                className="flex-1 px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#3b6750]"
+                className="flex-1 px-3 py-1.5 bg-[#F4F7FA] border border-slate-200 rounded-xl text-xs text-slate-800 placeholder-slate-400 focus:outline-none focus:border-[#177354]"
               />
               <button
                 type="submit"
-                className="px-3 py-1.5 rounded-xl bg-[#3b6750] hover:bg-[#2f5340] text-white text-xs font-semibold shadow-sm transition-colors"
+                className="px-3 py-1.5 rounded-xl bg-[#177354] hover:bg-[#486596] text-white text-xs font-semibold shadow-sm transition-colors"
               >
                 + Add
               </button>
@@ -262,14 +262,14 @@ export default function ActionItemsDrawer({
                       type="checkbox"
                       checked={item.completed}
                       onChange={() => handleToggle(item.id)}
-                      className="mt-0.5 rounded text-[#3b6750] focus:ring-[#3b6750] cursor-pointer"
+                      className="mt-0.5 rounded text-[#177354] focus:ring-[#177354] cursor-pointer"
                     />
                     <div className="flex-1 min-w-0">
                       <p className={`font-medium break-words leading-snug ${item.completed ? 'line-through text-slate-400' : ''}`}>
                         {item.title}
                       </p>
                       <div className="flex items-center gap-1.5 mt-1 flex-wrap">
-                        <span className="text-[10px] text-[#3b6750] font-semibold">
+                        <span className="text-[10px] text-[#177354] font-semibold">
                           @{item.assignee}
                         </span>
                         {item.jiraIssue ? (
@@ -324,14 +324,14 @@ export default function ActionItemsDrawer({
           <div className="flex items-center gap-3">
             <button
               onClick={handleSaveSnapshot}
-              className="text-[#3b6750] hover:underline font-medium"
+              className="text-[#177354] hover:underline font-medium"
             >
               {snapshotSaved ? 'Saved' : 'Save snapshot'}
             </button>
             {onStartNextSprint && (
               <button
                 onClick={handleStartNextSprint}
-                className="text-slate-700 hover:text-[#171c23] hover:underline font-medium"
+                className="text-slate-700 hover:text-[#151B26] hover:underline font-medium"
                 title="Archive completed actions, carry open actions forward, and clear the board"
               >
                 Next sprint →
@@ -341,7 +341,7 @@ export default function ActionItemsDrawer({
         </div>
         {snapshots.length > 0 && (
           <div className="text-[11px] text-slate-500 bg-white border border-slate-200/80 rounded-lg p-2 space-y-1 max-h-24 overflow-y-auto">
-            <div className="font-medium text-[#171c23]">Past snapshots ({snapshots.length})</div>
+            <div className="font-medium text-[#151B26]">Past snapshots ({snapshots.length})</div>
             {snapshots.slice(0, 3).map((s) => (
               <div key={s.id} className="flex items-center justify-between gap-2 truncate">
                 <span className="font-mono text-[10px] text-slate-400 shrink-0">{s.date}</span>
@@ -352,7 +352,7 @@ export default function ActionItemsDrawer({
         )}
         <button
           onClick={handleCopyMarkdown}
-          className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#171c23] hover:bg-slate-800 text-white text-xs font-semibold shadow-sm transition-colors"
+          className="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-[#0F0F18] hover:bg-slate-800 text-white text-xs font-semibold shadow-sm transition-colors"
         >
           {copied ? (
             <>
@@ -369,7 +369,7 @@ export default function ActionItemsDrawer({
         <button
           onClick={handleExportJiraCsv}
           disabled={actionItems.length === 0}
-          className="flex items-center justify-center gap-2 w-full py-2 rounded-xl bg-white hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-[#171c23] border border-slate-200/90 text-xs font-medium transition-colors"
+          className="flex items-center justify-center gap-2 w-full py-2 rounded-xl bg-white hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed text-[#151B26] border border-slate-200/90 text-xs font-medium transition-colors"
         >
           <span>Export Jira CSV (RFC-4180)</span>
         </button>

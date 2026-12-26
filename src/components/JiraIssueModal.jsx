@@ -128,10 +128,10 @@ export default function JiraIssueModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F0F18]/60 backdrop-blur-sm animate-fadeIn">
       <div className="bg-white rounded-2xl shadow-sm border border-slate-200 w-full max-w-xl overflow-hidden flex flex-col max-h-[92vh]">
         {/* Atlassian Jira Branded Header */}
-        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-[#3b6750] text-white">
+        <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-[#177354] text-white">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-white/20 backdrop-blur-md flex items-center justify-center shadow-inner">
               <svg className="w-5 h-5 fill-white" viewBox="0 0 24 24">
@@ -179,7 +179,7 @@ export default function JiraIssueModal({
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-left space-y-2 text-xs">
+            <div className="p-4 rounded-2xl bg-[#F4F7FA] border border-slate-200 text-left space-y-2 text-xs">
               <div className="flex justify-between py-1 border-b border-slate-200/60">
                 <span className="text-slate-500 font-medium">Issue Key</span>
                 <span className="font-mono font-bold text-blue-700">{createdIssue.key}</span>
@@ -230,7 +230,7 @@ export default function JiraIssueModal({
                   value={jiraDomain}
                   onChange={(e) => setJiraDomain(e.target.value)}
                   placeholder="acme.atlassian.net"
-                  className="flex-1 px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 font-mono text-xs focus:outline-none focus:border-blue-500"
+                  className="flex-1 px-3 py-2 bg-[#F4F7FA] border border-slate-200 rounded-xl text-slate-800 font-mono text-xs focus:outline-none focus:border-blue-500"
                 />
                 <span className="text-[11px] text-emerald-600 font-bold bg-emerald-50 px-2.5 py-1.5 rounded-xl border border-emerald-200/60">
                   Ready
@@ -248,7 +248,7 @@ export default function JiraIssueModal({
                 <select
                   value={projectKey}
                   onChange={(e) => setProjectKey(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 text-xs font-semibold focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 bg-[#F4F7FA] border border-slate-200 rounded-xl text-slate-800 text-xs font-semibold focus:outline-none focus:border-blue-500"
                 >
                   {JIRA_PROJECTS.map(p => (
                     <option key={p.key} value={p.key}>
@@ -275,7 +275,7 @@ export default function JiraIssueModal({
                         className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-semibold transition-colors ${
                           isSelected
                             ? 'bg-blue-600 text-white border-blue-600 shadow-xs ring-2 ring-blue-500/20'
-                            : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200'
+                            : 'bg-white hover:bg-[#F4F7FA] text-slate-700 border-slate-200'
                         }`}
                       >
                         <Icon size={13} className={isSelected ? 'text-white' : ''} />
@@ -298,7 +298,7 @@ export default function JiraIssueModal({
                 value={summary}
                 onChange={(e) => setSummary(e.target.value)}
                 placeholder="Brief description of the action item or task"
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 text-xs font-medium focus:outline-none focus:border-blue-500"
+                className="w-full px-3 py-2 bg-[#F4F7FA] border border-slate-200 rounded-xl text-slate-800 text-xs font-medium focus:outline-none focus:border-blue-500"
               />
             </div>
 
@@ -312,7 +312,7 @@ export default function JiraIssueModal({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Detailed acceptance criteria or retrospective discussion points"
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 text-xs font-mono leading-relaxed focus:outline-none focus:border-blue-500"
+                className="w-full px-3 py-2 bg-[#F4F7FA] border border-slate-200 rounded-xl text-slate-800 text-xs font-mono leading-relaxed focus:outline-none focus:border-blue-500"
               />
             </div>
 
@@ -325,7 +325,7 @@ export default function JiraIssueModal({
                 <select
                   value={priority}
                   onChange={(e) => setPriority(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 text-xs font-semibold focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 bg-[#F4F7FA] border border-slate-200 rounded-xl text-slate-800 text-xs font-semibold focus:outline-none focus:border-blue-500"
                 >
                   {JIRA_PRIORITIES.map(pr => (
                     <option key={pr.id} value={pr.id}>
@@ -342,7 +342,7 @@ export default function JiraIssueModal({
                 <select
                   value={assignee}
                   onChange={(e) => setAssignee(e.target.value)}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 text-xs font-semibold focus:outline-none focus:border-blue-500"
+                  className="w-full px-3 py-2 bg-[#F4F7FA] border border-slate-200 rounded-xl text-slate-800 text-xs font-semibold focus:outline-none focus:border-blue-500"
                 >
                   <option value="Bala">👑 Bala (Scrum Master)</option>
                   <option value="Alex">🎨 Alex (Frontend Lead)</option>
@@ -364,7 +364,7 @@ export default function JiraIssueModal({
                 value={labels}
                 onChange={(e) => setLabels(e.target.value)}
                 placeholder="retrospective, tech-debt, sprint-commitment"
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-800 text-xs font-medium focus:outline-none focus:border-blue-500"
+                className="w-full px-3 py-2 bg-[#F4F7FA] border border-slate-200 rounded-xl text-slate-800 text-xs font-medium focus:outline-none focus:border-blue-500"
               />
             </div>
 

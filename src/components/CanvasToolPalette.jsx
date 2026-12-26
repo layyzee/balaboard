@@ -48,7 +48,7 @@ export default function CanvasToolPalette({
         }}
         className={`p-2 rounded-xl text-xs font-bold transition-colors ${
           activeTool === 'select'
-            ? 'bg-[#3b6750] text-white shadow-sm'
+            ? 'bg-[#177354] text-white shadow-sm'
             : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
         }`}
         title="Select & Pan Tool (V)"
@@ -66,7 +66,7 @@ export default function CanvasToolPalette({
           }}
           className={`p-2 rounded-xl text-xs font-bold transition-colors relative ${
             activeTool === 'pen'
-              ? 'bg-[#3b6750] text-white shadow-sm'
+              ? 'bg-[#177354] text-white shadow-sm'
               : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
           }`}
           title="Freehand Pen Sketch Tool (P)"
@@ -88,7 +88,7 @@ export default function CanvasToolPalette({
         }}
         className={`p-2 rounded-xl text-xs font-bold transition-colors ${
           activeTool === 'highlighter'
-            ? 'bg-[#3b6750] text-white shadow-sm'
+            ? 'bg-[#177354] text-white shadow-sm'
             : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
         }`}
         title="Highlighter Tool (H)"
@@ -121,7 +121,7 @@ export default function CanvasToolPalette({
         }}
         className={`p-2 rounded-xl text-xs font-bold transition-colors relative ${
           activeTool === 'connector'
-            ? 'bg-[#3b6750] text-white shadow-sm animate-pulse'
+            ? 'bg-[#177354] text-white shadow-sm animate-pulse'
             : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
         }`}
         title="Connector Arrow: Click first note, then second note to link them"
@@ -151,7 +151,7 @@ export default function CanvasToolPalette({
           playSound('pop');
           onOpenAiModal();
         }}
-        className="p-2 rounded-xl bg-[#3b6750] hover:from-indigo-600 hover:to-purple-700 text-white shadow-md transition-transform"
+        className="p-2 rounded-xl bg-[#177354] hover:from-indigo-600 hover:to-purple-700 text-white shadow-md transition-transform"
         title="Cadence AI: Sprint theme synthesis & SMART Action Items"
       >
         <Sparkles size={18} />
@@ -171,7 +171,7 @@ export default function CanvasToolPalette({
 
       {/* Connector Instruction Pill */}
       {connectingFromNoteId && (
-        <div className="absolute left-14 top-1/2 -translate-y-1/2 bg-slate-900 text-white text-[11px] font-bold px-3 py-1.5 rounded-xl shadow-sm flex items-center gap-2 whitespace-nowrap animate-slideRight">
+        <div className="absolute left-14 top-1/2 -translate-y-1/2 bg-[#0F0F18] text-white text-[11px] font-bold px-3 py-1.5 rounded-xl shadow-sm flex items-center gap-2 whitespace-nowrap animate-slideRight">
           <span>Click target note to connect</span>
           <button onClick={onCancelConnecting} className="p-0.5 hover:text-slate-300">
             <X size={12} />

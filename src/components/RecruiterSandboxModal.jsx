@@ -64,10 +64,10 @@ export default function RecruiterSandboxModal({
       <div className="bg-white rounded-2xl shadow-sm border border-slate-200/90 w-full max-w-2xl overflow-hidden flex flex-col max-h-[95vh] animate-scaleUp">
         
         {/* Top Header Banner */}
-        <div className="px-6 py-5 bg-[#171c23] text-white border-b border-white/10">
+        <div className="px-6 py-5 bg-[#0F0F18] text-white border-b border-white/10">
           <div className="flex items-start justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-[#3b6750] flex items-center justify-center text-white font-semibold text-lg">
+              <div className="w-10 h-10 rounded-xl bg-[#177354] flex items-center justify-center text-white font-semibold text-lg">
               C
             </div>
               <div>
@@ -143,7 +143,7 @@ export default function RecruiterSandboxModal({
 
               <button
                 onClick={handleLaunchDemo}
-                className="w-full py-2.5 px-3 rounded-xl bg-[#3b6750] hover:from-amber-600 hover:to-orange-600 text-white font-bold text-xs shadow-md flex items-center justify-center gap-1.5 transition-transform"
+                className="w-full py-2.5 px-3 rounded-xl bg-[#177354] hover:from-amber-600 hover:to-orange-600 text-white font-bold text-xs shadow-md flex items-center justify-center gap-1.5 transition-transform"
               >
                 <span>Launch Recruiter Sandbox</span>
                 <Rocket size={13} />
@@ -153,11 +153,11 @@ export default function RecruiterSandboxModal({
             {/* OPTION 2: CLEAN AGILE TEAM ROOM */}
             <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200 hover:border-indigo-300 hover:shadow-sm transition-colors flex flex-col justify-between space-y-4 group">
               <div className="space-y-2.5">
-                <div className="w-9 h-9 rounded-xl bg-[#3b6750]/10 text-[#3b6750] flex items-center justify-center">
-                  <Layers size={18} className="text-[#3b6750]" />
+                <div className="w-9 h-9 rounded-xl bg-[#177354]/10 text-[#177354] flex items-center justify-center">
+                  <Layers size={18} className="text-[#177354]" />
                 </div>
                 <div>
-                  <h3 className="font-bold text-sm text-slate-800 group-hover:text-[#3b6750] transition-colors">
+                  <h3 className="font-bold text-sm text-slate-800 group-hover:text-[#177354] transition-colors">
                     Start Blank Agile Room
                   </h3>
                   <p className="text-[11px] text-slate-500 leading-relaxed mt-1">
@@ -183,7 +183,7 @@ export default function RecruiterSandboxModal({
 
               <button
                 onClick={handleStartClean}
-                className="w-full py-2.5 px-3 rounded-xl bg-[#3b6750]/10 hover:bg-[#3b6750]/15 text-[#3b6750] font-bold text-xs border border-[#3b6750]/25/80 flex items-center justify-center gap-1.5 transition-colors"
+                className="w-full py-2.5 px-3 rounded-xl bg-[#177354]/10 hover:bg-[#177354]/15 text-[#177354] font-bold text-xs border border-[#177354]/25/80 flex items-center justify-center gap-1.5 transition-colors"
               >
                 <span>Create Clean Team Room</span>
                 <ArrowRight size={13} />
@@ -201,13 +201,13 @@ export default function RecruiterSandboxModal({
                   value={customRoomInput}
                   onChange={(e) => setCustomRoomInput(e.target.value)}
                   placeholder="Or join specific room (e.g. sprint-25, payments)..."
-                  className="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#3b6750] focus:bg-white transition-colors"
+                  className="w-full text-xs px-3 py-2 rounded-xl border border-slate-200 bg-[#F4F7FA] text-slate-700 placeholder-slate-400 focus:outline-none focus:border-[#177354] focus:bg-white transition-colors"
                 />
               </div>
               <button
                 type="submit"
                 disabled={!customRoomInput.trim()}
-                className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 disabled:opacity-40 text-white text-xs font-bold transition-colors whitespace-nowrap"
+                className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-[#0F0F18] disabled:opacity-40 text-white text-xs font-bold transition-colors whitespace-nowrap"
               >
                 Join Room →
               </button>
@@ -221,7 +221,7 @@ export default function RecruiterSandboxModal({
                 type="checkbox"
                 checked={dontShowAgain}
                 onChange={(e) => setDontShowAgain(e.target.checked)}
-                className="rounded border-slate-300 text-[#3b6750] focus:ring-0"
+                className="rounded border-slate-300 text-[#177354] focus:ring-0"
               />
               <span>Don't show this welcome screen on startup</span>
             </label>

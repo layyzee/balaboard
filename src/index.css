@@ -3,13 +3,14 @@
 @tailwind utilities;
 
 :root {
-  font-family: 'Hanken Grotesk', system-ui, -apple-system, sans-serif;
-  color: #171c23;
-  background-color: #f8fafc;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: #151B26;
+  background-color: #F4F7FA;
 }
 
-.font-editorial {
-  font-family: 'Newsreader', Georgia, serif;
+.font-editorial,
+.font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
 }
 
 .font-mono {
@@ -33,9 +34,9 @@
   will-change: transform;
 }
 
-/* Quiet keyboard focus ring matching portfolio forest accent */
+/* Quiet keyboard focus ring matching layyzee.github.io teal accent */
 :focus-visible {
-  outline: 2px solid #3b6750;
+  outline: 2px solid #177354;
   outline-offset: 2px;
 }
 

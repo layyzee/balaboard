@@ -30,7 +30,7 @@ export const PASTEL_COLORS = {
     bg: "bg-[#f0f7f4]",
     border: "border-[#c4dfd3]",
     text: "text-[#1e3a2d]",
-    dot: "bg-[#3b6750]",
+    dot: "bg-[#177354]",
     label: "Sage Green"
   },
   blue: {
@@ -77,7 +77,7 @@ export const TEMPLATES = {
     teamSize: '3-10 people',
     description: 'The standard 4-quadrant agile retrospective. Fast, direct, and focused on quick improvements.',
     icon: 'Zap',
-    badgeColor: 'bg-indigo-500/10 text-[#3b6750] border-[#3b6750]/20',
+    badgeColor: 'bg-indigo-500/10 text-[#177354] border-[#177354]/20',
     zones: [
       {
         id: 'went-well',
@@ -360,7 +360,7 @@ export const TEMPLATES = {
         title: 'Learned — New skills & wisdom',
         subtitle: 'Discoveries, technical knowledge, or customer insights',
         x: 494, y: 100, width: 390, height: 580,
-        color: 'border-indigo-300 bg-[#3b6750]/10/70 text-indigo-900',
+        color: 'border-indigo-300 bg-[#177354]/10/70 text-indigo-900',
         headerBg: 'bg-indigo-100/90 text-indigo-800',
         stickyColor: 'purple'
       },
@@ -436,7 +436,7 @@ export const TEMPLATES = {
         title: 'Sad — Disappointments',
         subtitle: 'Things that could have gone better or missed expectations',
         x: 494, y: 100, width: 390, height: 580,
-        color: 'border-indigo-300 bg-[#3b6750]/10 text-indigo-900',
+        color: 'border-indigo-300 bg-[#177354]/10 text-indigo-900',
         headerBg: 'bg-indigo-100/90 text-indigo-800',
         stickyColor: 'purple'
       },
@@ -936,7 +936,7 @@ export const TEMPLATES = {
     teamSize: "3-8 people",
     description: "Peel back symptoms one question at a time to uncover the true systemic cause behind an incident or missed sprint goal.",
     icon: "Search",
-    badgeColor: "bg-[#3b6750]/10 text-[#3b6750] border-[#3b6750]/20",
+    badgeColor: "bg-[#177354]/10 text-[#177354] border-[#177354]/20",
     zones: [
       { id: "problem", title: "Problem Statement", subtitle: "What happened and what was the impact", x: 80, y: 100, width: 390, height: 580, color: "border-[#eccaca] bg-[#fdf2f2]/60 text-[#4a1f1f]", headerBg: "bg-[#fdf2f2] text-[#4a1f1f]", stickyColor: "pink" },
       { id: "why1", title: "Why 1", subtitle: "First immediate reason", x: 494, y: 100, width: 390, height: 580, color: "border-[#e9dca8] bg-[#fef9e7]/60 text-[#3f3616]", headerBg: "bg-[#fef9e7] text-[#3f3616]", stickyColor: "yellow" },
@@ -959,7 +959,7 @@ export const TEMPLATES = {
     teamSize: "4-10 people",
     description: "Categorize contributing causes across people, code, tooling, and dependencies to fix systemic failure modes.",
     icon: "GitBranch",
-    badgeColor: "bg-[#3b6750]/10 text-[#3b6750] border-[#3b6750]/20",
+    badgeColor: "bg-[#177354]/10 text-[#177354] border-[#177354]/20",
     zones: [
       { id: "fb-process", title: "Process & People", subtitle: "Handoffs, clarity, approvals, and communication", x: 80, y: 100, width: 390, height: 580, color: "border-[#e9dca8] bg-[#fef9e7]/60 text-[#3f3616]", headerBg: "bg-[#fef9e7] text-[#3f3616]", stickyColor: "yellow" },
       { id: "fb-code", title: "Architecture & Code", subtitle: "Design flaws, regressions, debt, or missing tests", x: 494, y: 100, width: 390, height: 580, color: "border-[#eccaca] bg-[#fdf2f2]/60 text-[#4a1f1f]", headerBg: "bg-[#fdf2f2] text-[#4a1f1f]", stickyColor: "pink" },
@@ -977,7 +977,7 @@ export const TEMPLATES = {
     teamSize: "4-12 people",
     description: "Review outages calmly without blame: map the timeline, surface contributing factors, and agree on durable fixes.",
     icon: "ShieldCheck",
-    badgeColor: "bg-[#3b6750]/10 text-[#3b6750] border-[#3b6750]/20",
+    badgeColor: "bg-[#177354]/10 text-[#177354] border-[#177354]/20",
     zones: [
       { id: "pm-timeline", title: "Timeline & Impact", subtitle: "Key timestamps, detection, and customer impact", x: 80, y: 100, width: 390, height: 580, color: "border-[#cbd5e1] bg-[#f1f5f9]/70 text-[#1e293b]", headerBg: "bg-[#f1f5f9] text-[#1e293b]", stickyColor: "blue" },
       { id: "pm-factors", title: "Contributing Factors", subtitle: "What made the failure possible or harder to spot", x: 494, y: 100, width: 390, height: 580, color: "border-[#eccaca] bg-[#fdf2f2]/60 text-[#4a1f1f]", headerBg: "bg-[#fdf2f2] text-[#4a1f1f]", stickyColor: "pink" },
@@ -995,7 +995,7 @@ export const TEMPLATES = {
     teamSize: "3-12 people",
     description: "Agenda-less, democratic workshop where the team pitches topics, dot-votes, and timeboxes discussions.",
     icon: "Coffee",
-    badgeColor: "bg-[#3b6750]/10 text-[#3b6750] border-[#3b6750]/20",
+    badgeColor: "bg-[#177354]/10 text-[#177354] border-[#177354]/20",
     zones: [
       { id: "lc-todo", title: "To Discuss", subtitle: "Pitch topics and dot-vote to prioritize", x: 80, y: 100, width: 390, height: 580, color: "border-[#e9dca8] bg-[#fef9e7]/60 text-[#3f3616]", headerBg: "bg-[#fef9e7] text-[#3f3616]", stickyColor: "yellow" },
       { id: "lc-doing", title: "Discussing", subtitle: "Current timeboxed topic (5 min default)", x: 494, y: 100, width: 390, height: 580, color: "border-[#cbd5e1] bg-[#f1f5f9]/70 text-[#1e293b]", headerBg: "bg-[#f1f5f9] text-[#1e293b]", stickyColor: "blue" },
@@ -1012,7 +1012,7 @@ export const TEMPLATES = {
     teamSize: "4-12 people",
     description: "Sort improvement ideas and backlog bets by business value against engineering effort.",
     icon: "Target",
-    badgeColor: "bg-[#3b6750]/10 text-[#3b6750] border-[#3b6750]/20",
+    badgeColor: "bg-[#177354]/10 text-[#177354] border-[#177354]/20",
     zones: [
       { id: "ie-quick", title: "Quick Wins", subtitle: "High impact, low effort — do first", x: 80, y: 100, width: 390, height: 580, color: "border-[#c4dfd3] bg-[#f0f7f4]/60 text-[#1e3a2d]", headerBg: "bg-[#f0f7f4] text-[#1e3a2d]", stickyColor: "green" },
       { id: "ie-major", title: "Major Projects", subtitle: "High impact, high effort — break down and plan", x: 494, y: 100, width: 390, height: 580, color: "border-[#cbd5e1] bg-[#f1f5f9]/70 text-[#1e293b]", headerBg: "bg-[#f1f5f9] text-[#1e293b]", stickyColor: "blue" },
@@ -1030,7 +1030,7 @@ export const TEMPLATES = {
     teamSize: "4-10 people",
     description: "Co-create clear expectations on communication, PR reviews, ceremonies, and focus time for a healthy squad.",
     icon: "Users",
-    badgeColor: "bg-[#3b6750]/10 text-[#3b6750] border-[#3b6750]/20",
+    badgeColor: "bg-[#177354]/10 text-[#177354] border-[#177354]/20",
     zones: [
       { id: "wa-comms", title: "Communication", subtitle: "Slack norms, response SLAs, and async updates", x: 80, y: 100, width: 390, height: 580, color: "border-[#cbd5e1] bg-[#f1f5f9]/70 text-[#1e293b]", headerBg: "bg-[#f1f5f9] text-[#1e293b]", stickyColor: "blue" },
       { id: "wa-code", title: "Code & PR Reviews", subtitle: "Review turnaround, DoD, and pairing norms", x: 494, y: 100, width: 390, height: 580, color: "border-[#d8d0ea] bg-[#f6f4fb]/60 text-[#2e2444]", headerBg: "bg-[#f6f4fb] text-[#2e2444]", stickyColor: "purple" },

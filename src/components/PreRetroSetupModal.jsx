@@ -91,13 +91,13 @@ export default function PreRetroSetupModal({
         {/* Top Header */}
         <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/70">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shadow-md font-bold text-base">
+            <div className="w-9 h-9 rounded-xl bg-[#0F0F18] text-white flex items-center justify-center shadow-md font-bold text-base">
               C
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-lg font-bold text-slate-800">Miro Retrospective Hub</h1>
-                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-[#3b6750]">
+                <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-[#177354]">
                   Pre-Meeting Setup
                 </span>
               </div>
@@ -128,7 +128,7 @@ export default function PreRetroSetupModal({
                   placeholder="Search Miro retro templates (e.g. Sailboat, Start Stop, 4Ls, DAKI)..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[#3b6750]"
+                  className="w-full pl-9 pr-3 py-2 text-xs bg-[#F4F7FA] border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[#177354]"
                 />
               </div>
 
@@ -181,7 +181,7 @@ export default function PreRetroSetupModal({
                       {/* Title & Icon */}
                       <div className="flex items-start gap-2.5 mb-2">
                         <div className={`p-2 rounded-xl transition-colors ${
-                          isSelected ? 'bg-[#3b6750] text-white' : 'bg-slate-100 text-slate-700 group-hover:bg-slate-200'
+                          isSelected ? 'bg-[#177354] text-white' : 'bg-slate-100 text-slate-700 group-hover:bg-slate-200'
                         }`}>
                           <IconComponent size={18} />
                         </div>
@@ -207,7 +207,7 @@ export default function PreRetroSetupModal({
                       </div>
 
                       {isSelected && (
-                        <div className="mt-3 flex items-center gap-1.5 text-xs font-bold text-[#3b6750]">
+                        <div className="mt-3 flex items-center gap-1.5 text-xs font-bold text-[#177354]">
                           <Check size={14} />
                           <span>Selected Template</span>
                         </div>
@@ -241,12 +241,12 @@ export default function PreRetroSetupModal({
                   value={meetingTitle}
                   onChange={(e) => setMeetingTitle(e.target.value)}
                   placeholder="e.g. Sprint 24 Retrospective"
-                  className="w-full px-3 py-2 text-xs font-semibold bg-slate-50 border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[#3b6750]"
+                  className="w-full px-3 py-2 text-xs font-semibold bg-[#F4F7FA] border border-slate-200 rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[#177354]"
                 />
               </div>
 
               {/* Facilitator Info */}
-              <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+              <div className="p-3 rounded-2xl bg-[#F4F7FA] border border-slate-200 flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
                   <span className="text-2xl">{currentUser?.avatar || '👑'}</span>
                   <div>
@@ -277,7 +277,7 @@ export default function PreRetroSetupModal({
                       className={`py-1.5 text-xs font-bold rounded-xl border transition-colors ${
                         durationMinutes === mins
                           ? 'bg-slate-800 text-white border-slate-800 shadow-xs'
-                          : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                          : 'bg-white text-slate-600 border-slate-200 hover:bg-[#F4F7FA]'
                       }`}
                     >
                       {mins}m
@@ -293,12 +293,12 @@ export default function PreRetroSetupModal({
                 </span>
 
                 {/* Private Writing Toggle */}
-                <label className="flex items-start gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                <label className="flex items-start gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-[#F4F7FA] cursor-pointer transition-colors">
                   <input
                     type="checkbox"
                     checked={isPrivateMode}
                     onChange={(e) => setIsPrivateMode(e.target.checked)}
-                    className="mt-0.5 rounded-sm text-[#3b6750] focus:ring-[#3b6750]"
+                    className="mt-0.5 rounded-sm text-[#177354] focus:ring-[#177354]"
                   />
                   <div>
                     <div className="flex items-center gap-1.5">
@@ -312,12 +312,12 @@ export default function PreRetroSetupModal({
                 </label>
 
                 {/* Icebreaker Warmup */}
-                <label className="flex items-start gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 cursor-pointer transition-colors">
+                <label className="flex items-start gap-3 p-2.5 rounded-xl border border-slate-200 hover:bg-[#F4F7FA] cursor-pointer transition-colors">
                   <input
                     type="checkbox"
                     checked={enableIcebreaker}
                     onChange={(e) => setEnableIcebreaker(e.target.checked)}
-                    className="mt-0.5 rounded-sm text-[#3b6750] focus:ring-[#3b6750]"
+                    className="mt-0.5 rounded-sm text-[#177354] focus:ring-[#177354]"
                   />
                   <div>
                     <div className="flex items-center gap-1.5">
@@ -352,7 +352,7 @@ export default function PreRetroSetupModal({
             <div className="pt-4 border-t border-slate-100">
               <button
                 onClick={handleLaunch}
-                className="w-full py-3 px-4 bg-[#3b6750] hover:bg-[#2f5340] text-white rounded-2xl text-xs font-bold shadow-sm flex items-center justify-center gap-2 transition-colors"
+                className="w-full py-3 px-4 bg-[#177354] hover:bg-[#486596] text-white rounded-2xl text-xs font-bold shadow-sm flex items-center justify-center gap-2 transition-colors"
               >
                 <span>Launch {selectedTemplate.title.split('(')[0]}</span>
                 <ArrowRight size={16} />

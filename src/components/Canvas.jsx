@@ -175,7 +175,7 @@ export default function Canvas({
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
       onDoubleClick={handleDoubleClick}
-      className={`w-full h-full relative overflow-hidden bg-slate-50 select-none ${
+      className={`w-full h-full relative overflow-hidden bg-[#F4F7FA] select-none ${
         showGrid ? 'canvas-grid-dots' : ''
       } ${
         activeTool === 'pen'

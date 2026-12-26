@@ -14,7 +14,7 @@ export default function TemplateModal({ isOpen, onClose, currentTemplateId, onSe
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm animate-fade-in">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0F0F18]/40 backdrop-blur-sm animate-fade-in">
       <div 
         className="bg-white rounded-2xl border border-slate-200/80 shadow-sm w-full max-w-3xl overflow-hidden flex flex-col max-h-[85vh]"
         onClick={(e) => e.stopPropagation()}
@@ -48,7 +48,7 @@ export default function TemplateModal({ isOpen, onClose, currentTemplateId, onSe
                 }}
                 className={`flex flex-col p-4 rounded-2xl border-2 transition-colors cursor-pointer group text-left ${
                   isSelected
-                    ? 'border-indigo-600 bg-[#3b6750]/10/40 shadow-sm'
+                    ? 'border-indigo-600 bg-[#177354]/10/40 shadow-sm'
                     : 'border-slate-200 hover:border-slate-400 hover:shadow-md bg-white'
                 }`}
               >
@@ -62,7 +62,7 @@ export default function TemplateModal({ isOpen, onClose, currentTemplateId, onSe
                     </span>
                   </div>
                   {isSelected && (
-                    <div className="w-5 h-5 rounded-full bg-[#3b6750] text-white flex items-center justify-center">
+                    <div className="w-5 h-5 rounded-full bg-[#177354] text-white flex items-center justify-center">
                       <Check size={12} />
                     </div>
                   )}
