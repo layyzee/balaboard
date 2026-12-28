@@ -51,10 +51,10 @@ wss.on('connection', (ws) => {
       const code = String(msg.room || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 24);
       if (!code || !msg.clientId) return ws.send(JSON.stringify({ type: 'error', error: 'room_and_client_required' }));
       const room = getRoom(code);
-      const wantsFacilitator = msg.role === 'Facilitator';
+      const wantsFacilitator = String(msg.role||'').toLowerCase().includes('facil');
       const isFacilitator = wantsFacilitator && (!room.facilitatorId || room.facilitatorId === msg.clientId);
       if (isFacilitator) room.facilitatorId = msg.clientId;
-      ws.meta = { id: msg.clientId, name: String(msg.name || 'Guest').slice(0, 40), role: isFacilitator ? 'Facilitator' : 'Participant', room: code };
+      ws.meta = { id: msg.clientId, name: String(msg.name || 'Guest').slice(0, 40), role: isFacilitator ? 'facilitator' : 'participant', room: code };
       room.clients.add(ws); room.expires = 0;
       ws.send(JSON.stringify({ type: 'joined', room: code, role: ws.meta.role, state: room.state, version: room.version, presence: presence(room) }));
       broadcast(room, { type: 'presence', presence: presence(room) }, ws);
@@ -65,7 +65,7 @@ wss.on('connection', (ws) => {
     if (msg.type === 'state') {
       // Phase/reveal/lock changes are facilitator-only, enforced here.
       const prevPhase = room.state?.phase, nextPhase = msg.state?.phase;
-      if (prevPhase && nextPhase && prevPhase !== nextPhase && ws.meta.role !== 'Facilitator') {
+      if (prevPhase && nextPhase && prevPhase !== nextPhase && ws.meta.role !== 'facilitator') {
         return ws.send(JSON.stringify({ type: 'error', error: 'facilitator_only_phase', state: room.state, version: room.version }));
       }
       room.state = msg.state; room.version += 1;
