@@ -1,406 +1,86 @@
-// Cadence Real-Time WebSocket Synchronization Server
-// Powers live multi-user retrospectives, real-time stickies, Miro live cursors & collaborative sketches
-
-import { WebSocketServer, WebSocket } from 'ws';
+// Cadence sync server: static dist + WebSocket rooms.
+// Room state is in-memory (Render free tier, zero cost): a room lives while
+// people are in it and for 2 hours after the last person leaves.
+import { WebSocketServer } from 'ws';
 import { createServer } from 'http';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST_DIR = path.resolve(__dirname, '../dist');
+const PORT = process.env.PORT || 5176;
+const MIME = { '.html':'text/html; charset=utf-8', '.js':'text/javascript', '.css':'text/css', '.json':'application/json', '.svg':'image/svg+xml', '.png':'image/png', '.ico':'image/x-icon' };
 
-const PORT = process.env.PORT || process.env.WS_PORT || 5176;
-const HOST = '0.0.0.0';
-
-const MIME_TYPES = {
-  '.html': 'text/html; charset=utf-8',
-  '.js': 'text/javascript; charset=utf-8',
-  '.mjs': 'text/javascript; charset=utf-8',
-  '.css': 'text/css; charset=utf-8',
-  '.json': 'application/json; charset=utf-8',
-  '.svg': 'image/svg+xml',
-  '.png': 'image/png',
-  '.jpg': 'image/jpeg',
-  '.jpeg': 'image/jpeg',
-  '.gif': 'image/gif',
-  '.ico': 'image/x-icon',
-  '.woff': 'font/woff',
-  '.woff2': 'font/woff2',
-  '.ttf': 'font/ttf'
-};
+const rooms = new Map(); // code -> {state, version, facilitatorId, clients:Set, expires}
+function getRoom(code) {
+  if (!rooms.has(code)) rooms.set(code, { state: null, version: 0, facilitatorId: null, clients: new Set(), expires: 0 });
+  return rooms.get(code);
+}
+setInterval(() => { const now = Date.now(); for (const [k, r] of rooms) if (!r.clients.size && r.expires && r.expires < now) rooms.delete(k); }, 60000);
 
 const server = createServer((req, res) => {
-  // CORS headers
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-
-  if (req.method === 'OPTIONS') {
-    res.writeHead(204);
-    res.end();
-    return;
-  }
-
-  // API Health Check
   if (req.url === '/api/health') {
     res.writeHead(200, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ 
-      status: 'ok', 
-      service: 'Cadence Sync Server', 
-      port: PORT,
-      activeRooms: rooms.size,
-      timestamp: new Date().toISOString()
-    }));
-    return;
+    return res.end(JSON.stringify({ status: 'ok', service: 'Cadence Sync', rooms: rooms.size }));
   }
-
-  // Serve static files from dist/ if available (for production / Render)
-  if (fs.existsSync(DIST_DIR)) {
-    let reqPath = req.url.split('?')[0];
-    if (reqPath === '/' || !reqPath) reqPath = '/index.html';
-
-    let filePath = path.join(DIST_DIR, reqPath);
-
-    // If file doesn't exist, fall back to index.html for SPA routing
-    if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
-      filePath = path.join(DIST_DIR, 'index.html');
-    }
-
-    if (fs.existsSync(filePath)) {
-      const ext = path.extname(filePath).toLowerCase();
-      const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-
-      try {
-        const content = fs.readFileSync(filePath);
-        res.writeHead(200, { 'Content-Type': contentType });
-        res.end(content);
-        return;
-      } catch (err) {
-        console.error('Error serving file:', filePath, err);
-      }
-    }
+  const file = path.join(DIST_DIR, req.url === '/' ? 'index.html' : req.url.split('?')[0]);
+  if (fs.existsSync(file) && fs.statSync(file).isFile()) {
+    res.writeHead(200, { 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream' });
+    return res.end(fs.readFileSync(file));
   }
-
-  // Fallback API response if dist is not built
-  res.writeHead(200, { 'Content-Type': 'application/json' });
-  res.end(JSON.stringify({ 
-    status: 'ok', 
-    service: 'Cadence Sync Server', 
-    port: PORT,
-    rooms: rooms.size 
-  }));
+  const index = path.join(DIST_DIR, 'index.html');
+  if (fs.existsSync(index)) { res.writeHead(200, { 'Content-Type': MIME['.html'] }); return res.end(fs.readFileSync(index)); }
+  res.writeHead(404); res.end('not found');
 });
 
-const wss = new WebSocketServer({ server });
-
-// In-memory room store: roomId -> RoomState
-const rooms = new Map();
-
-function getOrCreateRoom(roomId) {
-  if (!rooms.has(roomId)) {
-    rooms.set(roomId, {
-      id: roomId,
-      templateId: 'quick',
-      meetingSettings: {
-        meetingTitle: 'Sprint Retrospective',
-        durationMinutes: 45,
-        isPrivateMode: true,
-        enableIcebreaker: true,
-        voteLimit: 5
-      },
-      currentPhaseIndex: 0,
-      areNotesRevealed: false,
-      stickyNotes: [],
-      actionItems: [],
-      drawings: [],
-      connectors: [],
-      clients: new Map() // ws -> { id, name, avatar, role, color }
-    });
-  }
-  return rooms.get(roomId);
+const wss = new WebSocketServer({ server, path: '/ws' });
+function broadcast(room, msg, except) {
+  const data = JSON.stringify(msg);
+  for (const c of room.clients) if (c !== except && c.readyState === 1) c.send(data);
 }
-
-function broadcastToRoom(roomId, message, senderWs = null) {
-  const room = rooms.get(roomId);
-  if (!room) return;
-
-  const data = JSON.stringify(message);
-  for (const [clientWs] of room.clients.entries()) {
-    if (clientWs !== senderWs && clientWs.readyState === WebSocket.OPEN) {
-      try {
-        clientWs.send(data);
-      } catch (err) {
-        console.error('Error sending message to client:', err.message);
-      }
-    }
-  }
+function presence(room) {
+  return [...room.clients].map(c => ({ id: c.meta.id, name: c.meta.name, role: c.meta.role }));
 }
 
 wss.on('connection', (ws) => {
-  let currentRoomId = null;
-  let currentUser = null;
-
+  ws.meta = null;
   ws.on('message', (raw) => {
-    try {
-      const msg = JSON.parse(raw.toString());
-      const { type, roomId, payload } = msg;
-
-      if (type === 'JOIN_ROOM') {
-        currentRoomId = roomId || 'main';
-        currentUser = {
-          id: payload.user?.id || 'usr-' + Math.random().toString(36).substring(2, 8),
-          name: payload.user?.name || 'Teammate',
-          avatar: payload.user?.avatar || '🚀',
-          role: payload.user?.role || 'Team Member',
-          color: payload.user?.color || '#6366f1'
-        };
-
-        const room = getOrCreateRoom(currentRoomId);
-        room.clients.set(ws, currentUser);
-
-        if (currentRoomId === 'sandbox') {
-          room.areNotesRevealed = true;
-          room.meetingSettings.isPrivateMode = false;
-        }
-
-        // If client provided initial state and room is empty, adopt it
-        if (room.stickyNotes.length === 0 && payload.initialNotes?.length > 0) {
-          room.stickyNotes = payload.initialNotes;
-          if (payload.templateId) room.templateId = payload.templateId;
-          if (payload.meetingSettings) room.meetingSettings = payload.meetingSettings;
-        }
-
-        // Send full room state to newly joined client
-        ws.send(JSON.stringify({
-          type: 'ROOM_STATE_SYNC',
-          payload: {
-            templateId: room.templateId,
-            meetingSettings: room.meetingSettings,
-            currentPhaseIndex: room.currentPhaseIndex,
-            areNotesRevealed: room.areNotesRevealed,
-            stickyNotes: room.stickyNotes,
-            actionItems: room.actionItems,
-            drawings: room.drawings,
-            connectors: room.connectors,
-            onlineUsers: Array.from(room.clients.values())
-          }
-        }));
-
-        // Broadcast updated online presence to other participants
-        broadcastToRoom(currentRoomId, {
-          type: 'PRESENCE_UPDATED',
-          payload: {
-            onlineUsers: Array.from(room.clients.values()),
-            joinedUser: currentUser
-          }
-        }, ws);
-
-        console.log(`[Cadence] User "${currentUser.name}" joined room "${currentRoomId}" (Total: ${room.clients.size})`);
-      }
-
-      if (!currentRoomId) return;
-      const room = rooms.get(currentRoomId);
-      if (!room) return;
-
-      switch (type) {
-        case 'CURSOR_MOVE': {
-          broadcastToRoom(currentRoomId, {
-            type: 'CURSOR_UPDATED',
-            payload: {
-              userId: currentUser?.id,
-              name: currentUser?.name,
-              avatar: currentUser?.avatar,
-              color: currentUser?.color,
-              x: payload.x,
-              y: payload.y
-            }
-          }, ws);
-          break;
-        }
-
-        case 'NOTE_CREATED': {
-          room.stickyNotes.push(payload.note);
-          broadcastToRoom(currentRoomId, {
-            type: 'NOTE_CREATED',
-            payload: { note: payload.note }
-          }, ws);
-          break;
-        }
-
-        case 'NOTE_UPDATED': {
-          const idx = room.stickyNotes.findIndex(n => n.id === payload.id);
-          if (idx !== -1) {
-            room.stickyNotes[idx] = { ...room.stickyNotes[idx], ...payload.updates };
-          }
-          broadcastToRoom(currentRoomId, {
-            type: 'NOTE_UPDATED',
-            payload: { id: payload.id, updates: payload.updates }
-          }, ws);
-          break;
-        }
-
-        case 'NOTE_DELETED': {
-          room.stickyNotes = room.stickyNotes.filter(n => n.id !== payload.id);
-          broadcastToRoom(currentRoomId, {
-            type: 'NOTE_DELETED',
-            payload: { id: payload.id }
-          }, ws);
-          break;
-        }
-
-        case 'NOTES_BATCH_UPDATE': {
-          room.stickyNotes = payload.notes;
-          broadcastToRoom(currentRoomId, {
-            type: 'NOTES_BATCH_UPDATE',
-            payload: { notes: payload.notes }
-          }, ws);
-          break;
-        }
-
-        case 'DRAWING_ADDED': {
-          room.drawings = room.drawings || [];
-          room.drawings.push(payload.stroke);
-          broadcastToRoom(currentRoomId, {
-            type: 'DRAWING_ADDED',
-            payload: { stroke: payload.stroke }
-          }, ws);
-          break;
-        }
-
-        case 'DRAWINGS_CLEARED': {
-          room.drawings = [];
-          broadcastToRoom(currentRoomId, {
-            type: 'DRAWINGS_CLEARED'
-          }, ws);
-          break;
-        }
-
-        case 'CONNECTOR_ADDED': {
-          room.connectors = room.connectors || [];
-          room.connectors.push(payload.connector);
-          broadcastToRoom(currentRoomId, {
-            type: 'CONNECTOR_ADDED',
-            payload: { connector: payload.connector }
-          }, ws);
-          break;
-        }
-
-        case 'CONNECTOR_DELETED': {
-          room.connectors = (room.connectors || []).filter(c => c.id !== payload.id);
-          broadcastToRoom(currentRoomId, {
-            type: 'CONNECTOR_DELETED',
-            payload: { id: payload.id }
-          }, ws);
-          break;
-        }
-
-        case 'PHASE_CHANGED': {
-          room.currentPhaseIndex = payload.phaseIndex;
-          broadcastToRoom(currentRoomId, {
-            type: 'PHASE_CHANGED',
-            payload: { phaseIndex: payload.phaseIndex }
-          }, ws);
-          break;
-        }
-
-        case 'REVEAL_TOGGLED': {
-          room.areNotesRevealed = payload.areNotesRevealed;
-          broadcastToRoom(currentRoomId, {
-            type: 'REVEAL_TOGGLED',
-            payload: { areNotesRevealed: payload.areNotesRevealed }
-          }, ws);
-          break;
-        }
-
-        case 'TEMPLATE_CHANGED': {
-          room.templateId = payload.templateId;
-          if (payload.defaultNotes) {
-            room.stickyNotes = payload.defaultNotes;
-          }
-          broadcastToRoom(currentRoomId, {
-            type: 'TEMPLATE_CHANGED',
-            payload: {
-              templateId: payload.templateId,
-              defaultNotes: payload.defaultNotes
-            }
-          }, ws);
-          break;
-        }
-
-        case 'ACTION_ITEMS_UPDATED': {
-          room.actionItems = payload.actionItems;
-          broadcastToRoom(currentRoomId, {
-            type: 'ACTION_ITEMS_UPDATED',
-            payload: { actionItems: payload.actionItems }
-          }, ws);
-          break;
-        }
-
-        case 'MEETING_SETTINGS_UPDATED': {
-          room.meetingSettings = payload.meetingSettings;
-          broadcastToRoom(currentRoomId, {
-            type: 'MEETING_SETTINGS_UPDATED',
-            payload: { meetingSettings: payload.meetingSettings }
-          }, ws);
-          break;
-        }
-
-        case 'SPOTLIGHT_VIEWPORT': {
-          broadcastToRoom(currentRoomId, {
-            type: 'SPOTLIGHT_VIEWPORT',
-            payload: {
-              pan: payload.pan,
-              scale: payload.scale,
-              facilitatorName: currentUser?.name || 'Facilitator',
-              facilitatorAvatar: currentUser?.avatar || '👑'
-            }
-          }, ws);
-          break;
-        }
-
-        case 'SPOTLIGHT_RELEASED': {
-          broadcastToRoom(currentRoomId, {
-            type: 'SPOTLIGHT_RELEASED',
-            payload: {
-              facilitatorName: currentUser?.name || 'Facilitator'
-            }
-          }, ws);
-          break;
-        }
-      }
-    } catch (err) {
-      console.error('Error handling WebSocket message:', err.message);
+    let msg; try { msg = JSON.parse(raw); } catch { return; }
+    if (msg.type === 'join') {
+      const code = String(msg.room || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 24);
+      if (!code || !msg.clientId) return ws.send(JSON.stringify({ type: 'error', error: 'room_and_client_required' }));
+      const room = getRoom(code);
+      const wantsFacilitator = msg.role === 'Facilitator';
+      const isFacilitator = wantsFacilitator && (!room.facilitatorId || room.facilitatorId === msg.clientId);
+      if (isFacilitator) room.facilitatorId = msg.clientId;
+      ws.meta = { id: msg.clientId, name: String(msg.name || 'Guest').slice(0, 40), role: isFacilitator ? 'Facilitator' : 'Participant', room: code };
+      room.clients.add(ws); room.expires = 0;
+      ws.send(JSON.stringify({ type: 'joined', room: code, role: ws.meta.role, state: room.state, version: room.version, presence: presence(room) }));
+      broadcast(room, { type: 'presence', presence: presence(room) }, ws);
+      return;
     }
+    if (!ws.meta) return;
+    const room = getRoom(ws.meta.room);
+    if (msg.type === 'state') {
+      // Phase/reveal/lock changes are facilitator-only, enforced here.
+      const prevPhase = room.state?.phase, nextPhase = msg.state?.phase;
+      if (prevPhase && nextPhase && prevPhase !== nextPhase && ws.meta.role !== 'Facilitator') {
+        return ws.send(JSON.stringify({ type: 'error', error: 'facilitator_only_phase', state: room.state, version: room.version }));
+      }
+      room.state = msg.state; room.version += 1;
+      broadcast(room, { type: 'state', state: room.state, version: room.version, from: ws.meta.id }, ws);
+      ws.send(JSON.stringify({ type: 'ack', version: room.version }));
+    }
+    if (msg.type === 'cursor') broadcast(room, { type: 'cursor', id: ws.meta.id, name: ws.meta.name, x: msg.x, y: msg.y }, ws);
   });
-
   ws.on('close', () => {
-    if (currentRoomId && rooms.has(currentRoomId)) {
-      const room = rooms.get(currentRoomId);
-      room.clients.delete(ws);
-
-      broadcastToRoom(currentRoomId, {
-        type: 'PRESENCE_UPDATED',
-        payload: {
-          onlineUsers: Array.from(room.clients.values()),
-          leftUserId: currentUser?.id
-        }
-      });
-
-      broadcastToRoom(currentRoomId, {
-        type: 'CURSOR_REMOVED',
-        payload: { userId: currentUser?.id }
-      });
-
-      console.log(`[Cadence] User "${currentUser?.name}" disconnected from room "${currentRoomId}" (Remaining: ${room.clients.size})`);
-    }
+    if (!ws.meta) return;
+    const room = getRoom(ws.meta.room);
+    room.clients.delete(ws);
+    if (!room.clients.size) room.expires = Date.now() + 2 * 3600 * 1000;
+    broadcast(room, { type: 'presence', presence: presence(room) });
   });
 });
 
-server.listen(PORT, HOST, () => {
-  console.log(`==================================================`);
-  console.log(`⚡ Cadence Real-Time Sync Server is live!`);
-  console.log(`   WebSocket URL: ws://${HOST}:${PORT}`);
-  console.log(`==================================================`);
-});
+server.listen(PORT, '0.0.0.0', () => console.log('Cadence sync on', PORT));

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="Cadence — retrospectives by Balaji Palani. Private reflection, reveal, dot voting and action items in your browser.">
+<meta name="description" content="Cadence — retrospectives by Balaji Palani. Private reflection, reveal, dot voting and action items, in a live room or a local board.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='4' y='16' width='7' height='18' rx='3.5' fill='%23f7b731'/%3E%3Crect x='16.5' y='6' width='7' height='28' rx='3.5' fill='%23e4572e'/%3E%3Crect x='29' y='11' width='7' height='23' rx='3.5' fill='%230f766e'/%3E%3C/svg%3E">
 <title>Cadence — Retrospectives</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -324,6 +324,15 @@ body.phase-flip .note{animation:notein .38s cubic-bezier(.2,1.2,.35,1) both;anim
 @keyframes clockflash{50%{transform:scale(1.09)}}
 .timer-state{font-size:12.5px;font-weight:800;color:#c7431f}
 :root[data-theme="dark"] .timer-state{color:#ff8a66}
+.badge.sync{background:var(--panel2);color:var(--ink2);border:1px solid var(--line2)}
+.badge.sync.live{background:var(--teal-soft);color:var(--teal);border-color:color-mix(in srgb,var(--teal) 45%,transparent)}
+.badge.sync .pulse{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.badge.sync.live .pulse{animation:pulse 1.8s ease infinite}
+@keyframes pulse{50%{opacity:.35}}
+.roomrow{display:flex;gap:8px}
+.roomrow input{flex:1;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
+.live-toggle{display:flex;gap:9px;align-items:flex-start;margin-top:14px;font-size:13.5px;line-height:1.5;cursor:pointer}
+.live-toggle input{width:18px;height:18px;margin-top:2px;accent-color:var(--teal);flex:none}
 .badge.locked{background:var(--coral-soft);color:#a83a1c;border:1px solid color-mix(in srgb,var(--coral) 45%,transparent)}
 :root[data-theme="dark"] .badge.locked{color:#ffb59d}
 .hintbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:11px 16px;font-size:13px;
@@ -495,6 +504,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     <input id="boardTitle" aria-label="Board title" maxlength="70">
     <span class="badge example" id="exampleBadge">Example board</span>
     <span class="badge locked hidden" id="lockedBadge">Locked by facilitator</span>
+    <span class="badge sync" id="syncBadge" role="status"><span class="pulse"></span><span id="syncBadgeText">Local board</span></span>
   </div>
   <div class="spacer"></div>
   <div class="presence" id="presenceTop" aria-label="People on this board"></div>
@@ -508,7 +518,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
       <span class="btn-label">Export</span>
     </button>
     <div class="menu" id="exportMenu" role="menu">
-      <div class="cap">Copy or download — nothing syncs anywhere</div>
+      <div class="cap">Copy or download this board</div>
       <button data-export="copy">Copy summary (Markdown)</button>
       <button data-export="md">Download Markdown</button>
       <button data-export="csv">Download CSV</button>
@@ -543,7 +553,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 </div>
 
 <div class="banner hidden" id="exampleBanner">
-  <span><b>Example board.</b> A UK underwriting squad retro with demo participants, so you can try every phase. Your edits stay on this device.</span>
+  <span><b>Example board.</b> A UK underwriting squad retro with demo participants, so you can try every phase before your real retro.</span>
   <button class="btn small" id="blankBtn">Start a blank board</button>
   <button class="btn small" id="dismissBanner">Keep exploring</button>
 </div>
@@ -583,7 +593,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
     <p class="demo-note" id="demoNote">Demo participants for the example board. In a live room, people join with their own name — nobody defaults to the facilitator.</p>
     <div class="roomcode">
       Room code<br><b id="roomCode"></b>
-      <div style="margin-top:8px"><button class="btn small" id="copyRoom">Copy invite text</button></div>
+      <div id="syncStatus" style="margin-top:6px;color:var(--ink2)">Local board — this browser only.</div>
+      <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button class="btn small" id="copyRoom">Copy invite link</button><button class="btn small" id="changeRoom">Change room</button></div>
     </div>
     <div class="side-cap">Facilitator controls</div>
     <button class="side-btn" id="facLock">Lock board</button>
@@ -683,9 +694,18 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
             <span>Writes and votes. Can remove only your own notes.</span></label>
         </div>
       </div>
+      <div class="field">
+        <label for="joinRoom">Room code</label>
+        <div class="roomrow">
+          <input type="text" id="joinRoom" placeholder="CAD-XXXX" maxlength="16" autocomplete="off" spellcheck="false">
+          <button class="btn" type="button" id="newRoomCode">New code</button>
+        </div>
+        <label class="live-toggle"><input type="checkbox" id="joinLive" checked>
+          <span><b>Live room</b> — sync notes, votes and phases with everyone in this room, in real time. Untick for a local board on this device only.</span></label>
+      </div>
       <div class="sheet-foot">
         <button class="btn primary" type="submit" style="padding:11px 22px">Join board</button>
-        <span class="note-txt">Cadence runs entirely in your browser — no account, no server, nothing to pay for.</span>
+        <span class="note-txt">No account needed. If the sync server can't be reached, Cadence falls back to a local board and says so.</span>
       </div>
     </form>
   </div>
@@ -782,9 +802,15 @@ var DEMO_PEOPLE=[
  {id:"maya",name:"Maya",role:"Underwriter"}
 ];
 function uid(){return Math.random().toString(36).slice(2,9)}
+var CLIENT_ID=(function(){try{var v=localStorage.getItem("cadence-client-id");
+  if(!v){v=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():"c-"+uid()+uid();
+    localStorage.setItem("cadence-client-id",v)}return v}catch(e){return "c-"+uid()+uid()}})();
+var sync={wantLive:false,room:null,ws:null,joined:false,everJoined:false,presence:[],
+  version:0,dirty:false,attempts:0,gen:0,reconnectTimer:null,sendTimer:null,status:"local"};
+var suppressSync=false;
 function daysFromNow(n){var d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
 function seedState(){
-  var n=function(col,body,authorId,author,votes){return{id:uid(),col:col,body:body,authorId:authorId,author:author,votes:votes,myVotes:0,color:col,tilt:(Math.random()*2.4-1.2).toFixed(2)}};
+  var n=function(col,body,authorId,author,votes){return{id:uid(),col:col,body:body,authorId:authorId,author:author,votes:votes,myVotes:0,baseVotes:votes,votesBy:{},color:col,tilt:(Math.random()*2.4-1.2).toFixed(2)}};
   return{
     version:2,title:"Underwriting squad — Sprint 42 retro",templateId:"quick",phase:"reflect",
     isExample:true,bannerDismissed:false,locked:false,hintDismissed:false,roomCode:"CAD-"+Math.random().toString(36).slice(2,6).toUpperCase(),
@@ -835,14 +861,24 @@ function sanitizeState(s){
     identity:identity,
     notes:s.notes.slice(0,500).filter(function(n){return n&&typeof n.body==="string"&&n.body.trim()}).map(function(n){
       var col=num(n.col,0,tpl.cols.length-1);
-      return{id:uid(),col:col,body:str(n.body,280),
-        authorId:n.authorId==="me"?"me":"other",author:str(n.author,40)||"Someone",
-        votes:num(n.votes,0,999),myVotes:num(n.myVotes,0,5),
+      var votesBy={};
+      if(n.votesBy&&typeof n.votesBy==="object")Object.keys(n.votesBy).slice(0,200).forEach(function(k){
+        if(!/^[A-Za-z0-9_-]{1,64}$/.test(k))return;
+        var v=num(n.votesBy[k],0,5);if(v>0)votesBy[k]=v});
+      var bySum=Object.keys(votesBy).reduce(function(a,k){return a+votesBy[k]},0);
+      var hasBy=Object.keys(votesBy).length>0||typeof n.baseVotes==="number";
+      var baseVotes=hasBy?num(n.baseVotes,0,999):Math.max(0,num(n.votes,0,999)-num(n.myVotes,0,5));
+      return{id:/^[A-Za-z0-9_-]{1,64}$/.test(n.id||"")?n.id:uid(),col:col,body:str(n.body,280),
+        authorId:/^[A-Za-z0-9_-]{1,64}$/.test(n.authorId||"")?n.authorId:"other",
+        author:str(n.author,40)||"Someone",
+        votes:hasBy?baseVotes+bySum:num(n.votes,0,999),
+        myVotes:(CLIENT_ID in votesBy)?votesBy[CLIENT_ID]:num(n.myVotes,0,5),
+        baseVotes:baseVotes,votesBy:votesBy,
         color:(typeof n.color==="number")?num(n.color,0,NOTE_COLORS.length-1):col%NOTE_COLORS.length,
         tilt:(Math.max(-2,Math.min(2,Number(n.tilt)||0))).toFixed(2)};
     }),
     actions:s.actions.slice(0,500).filter(function(a){return a&&typeof a.text==="string"&&a.text.trim()}).map(function(a){
-      return{id:uid(),text:str(a.text,160),owner:str(a.owner,40)||"Unassigned",
+      return{id:/^[A-Za-z0-9_-]{1,64}$/.test(a.id||"")?a.id:uid(),text:str(a.text,160),owner:str(a.owner,40)||"Unassigned",
         due:/^\d{4}-\d{2}-\d{2}$/.test(a.due||"")?a.due:"",
         status:["todo","doing","done"].indexOf(a.status)>-1?a.status:"todo",
         src:str(a.src,120)};
@@ -852,7 +888,8 @@ function sanitizeState(s){
 var state=load()||seedState();
 function load(){try{var raw=localStorage.getItem(LS_KEY)||localStorage.getItem(LEGACY_LS_KEY);
   if(!raw)return null;return sanitizeState(JSON.parse(raw))}catch(e){return null}}
-function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(state))}catch(e){}}
+function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(state))}catch(e){}
+  if(!suppressSync&&typeof scheduleSync==="function")scheduleSync()}
 var zoom=1, editingNote=null, recoloringNote=null, lastVotedId=null;
 var noteQuery="", noteFilter="all", sortByVotes=false, iceIdx=0, noteSeq=0;
 function $(id){return document.getElementById(id)}
@@ -888,9 +925,12 @@ function render(){
   $("exampleBadge").classList.toggle("hidden",!state.isExample);
   $("lockedBadge").classList.toggle("hidden",!state.locked);
   $("hintBar").classList.toggle("hidden",!(state.identity&&!state.hintDismissed));
-  $("demoNote").textContent=state.isExample
-    ?"Demo participants for the example board. In a live room, people join with their own name — nobody defaults to the facilitator."
-    :"This board runs in your browser. Share the room code and invite text; live multi-user sync is not wired up in this build.";
+  $("demoNote").textContent=sync.joined
+    ?"Live room "+sync.room+" — notes, votes and phases sync to everyone here in real time."
+    :state.isExample
+    ?"Demo participants for the example board. Join a live room and real people replace them — nobody defaults to the facilitator."
+    :"Local board, stored in this browser only. Use Invite to open a live room others can join.";
+  renderSync();
   renderFacilitator();renderIcebreaker();
   $("exampleBanner").classList.toggle("hidden",!(state.isExample&&!state.bannerDismissed));
   $("templateName").textContent=template().name;
@@ -921,6 +961,9 @@ function renderIdentity(){
   btn.innerHTML=avatarHTML(id.name)+'<span class="who">'+esc(id.name)+"<small>"+(id.role==="facilitator"?"Facilitator":"Participant")+"</small></span>";
 }
 function people(){
+  if(sync.joined&&sync.presence.length)return sync.presence.map(function(p){
+    return{id:p.id,name:p.name,role:/facil/i.test(p.role||"")?"Facilitator":"Participant",
+      you:p.id===CLIENT_ID,live:true}});
   var list=[];
   if(state.identity)list.push({name:state.identity.name,role:state.identity.role==="facilitator"?"Facilitator":"Participant",you:true});
   if(state.isExample)DEMO_PEOPLE.forEach(function(p){list.push({name:p.name,role:p.role,demo:true})});
@@ -930,10 +973,11 @@ function renderPresence(){
   var list=people();
   $("presenceTop").innerHTML=list.slice(0,6).map(function(p){return avatarHTML(p.name,true)}).join("");
   $("peopleList").innerHTML=list.length?list.map(function(p){
-    var count=state.notes.filter(function(n){return p.you?n.authorId==="me":(n.authorId!=="me"&&n.author===p.name)}).length;
+    var count=state.notes.filter(function(n){return p.you?n.authorId==="me"
+      :(p.id?n.authorId===p.id:(n.authorId!=="me"&&n.author===p.name))}).length;
     var detail=state.phase==="reflect"&&!p.you?"writing privately"
       :count+" note"+(count===1?"":"s")+(state.phase==="reflect"?" · private":"");
-    var badge=p.you&&isFacilitator()?'<span class="role-badge">Facilitator</span>':"";
+    var badge=p.role==="Facilitator"?'<span class="role-badge">Facilitator</span>':"";
     return '<div class="person">'+avatarHTML(p.name,true)+"<div><b>"+esc(p.name)+(p.you?" (you)":"")+"</b>"+badge+"<small>"+esc(p.role)+(p.demo?" · demo":"")+" · "+detail+"</small></div></div>";
   }).join(""):'<p class="demo-note">Nobody here yet — join with your name.</p>';
 }
@@ -1158,19 +1202,35 @@ document.querySelectorAll("[data-close]").forEach(function(b){
 });
 
 /* join / identity */
+function urlRoom(){try{var r=new URLSearchParams(location.search).get("room");
+  return r?normalizeRoom(r):null}catch(e){return null}}
+function normalizeRoom(r){r=String(r||"").trim().toUpperCase().replace(/[^A-Z0-9-]/g,"");
+  if(!r)return null;if(r.indexOf("CAD-")!==0)r="CAD-"+r.replace(/^CAD-?/,"");
+  return r.length>=8?r.slice(0,16):null}
+function newRoomCode(){return "CAD-"+Math.random().toString(36).slice(2,6).toUpperCase()}
 function showJoin(){
   if(state.identity){$("joinName").value=state.identity.name;
     document.querySelector('input[name="role"][value="'+state.identity.role+'"]').checked=true;}
+  $("joinRoom").value=urlRoom()||sync.room||state.roomCode||newRoomCode();
+  $("joinLive").checked=sync.wantLive||!!urlRoom()||!state.identity;
   openOverlay("joinOverlay");setTimeout(function(){$("joinName").focus()},60);
 }
+$("newRoomCode").addEventListener("click",function(){$("joinRoom").value=newRoomCode();$("joinLive").checked=true});
 $("joinForm").addEventListener("submit",function(e){
   e.preventDefault();
   var name=$("joinName").value.trim();
   if(!name){toast("Add your name first — that's how your notes get signed.");$("joinName").focus();return}
   var role=document.querySelector('input[name="role"]:checked').value;
   var first=!state.identity;
-  state.identity={name:name,role:role};save();closeOverlay($("joinOverlay"));render();
-  toast(first?("Welcome, "+name+". You're the "+role+"."):("You're now "+name+", "+role+"."));
+  state.identity={name:name,role:role};
+  suppressSync=true;save();suppressSync=false;
+  closeOverlay($("joinOverlay"));
+  var room=normalizeRoom($("joinRoom").value);
+  if($("joinLive").checked&&room){startLive(room);
+    toast("Joining live room "+room+" as "+name+"…");}
+  else{goLocal();render();
+    toast(first?("Welcome, "+name+". Local board — you're the "+role+".")
+      :("You're now "+name+", "+role+" (local board)."));}
 });
 $("identityBtn").addEventListener("click",showJoin);
 
@@ -1222,7 +1282,7 @@ function addNote(col){
   var body=ta.value.trim();
   if(!body){toast("Write the note first, then add it.");ta.focus();return}
   if(!state.identity){showJoin();toast("Join with your name first, so the note is signed by you.");return}
-  state.notes.push({id:uid(),col:col,body:body,authorId:"me",author:myName(),votes:0,myVotes:0,color:col%NOTE_COLORS.length,
+  state.notes.push({id:uid(),col:col,body:body,authorId:"me",author:myName(),votes:0,myVotes:0,baseVotes:0,votesBy:{},color:col%NOTE_COLORS.length,
     tilt:(Math.random()*2.4-1.2).toFixed(2)});
   save();render();
   var next=document.querySelector('[data-composer="'+col+'"]');if(next)next.focus();
@@ -1238,14 +1298,14 @@ $("board").addEventListener("click",function(e){
     if(guardLocked())return;
     if(state.phase!=="vote"){toast("Voting opens after reveal.");return}
     if(votesUsed()>=5){toast("All 5 dots used. Remove one (−) to move it.");return}
-    note.votes++;note.myVotes++;lastVotedId=note.id;
+    note.votes++;note.myVotes++;note.votesBy=note.votesBy||{};note.votesBy[CLIENT_ID]=note.myVotes;lastVotedId=note.id;
     var max=Math.max.apply(null,state.notes.map(function(n){return n.votes}));
     save();render();
     setTimeout(function(){lastVotedId=null},500);
     if(note.votes===max&&note.votes>=5)toast("★ That's the top-voted note right now.");
   }
   else if(act==="unvote"){if(guardLocked())return;
-    if(note.myVotes>0){note.myVotes--;note.votes=Math.max(0,note.votes-1);lastVotedId=note.id;save();render();
+    if(note.myVotes>0){note.myVotes--;note.votes=Math.max(0,note.votes-1);note.votesBy=note.votesBy||{};if(note.myVotes>0)note.votesBy[CLIENT_ID]=note.myVotes;else delete note.votesBy[CLIENT_ID];lastVotedId=note.id;save();render();
       setTimeout(function(){lastVotedId=null},500)}}
   else if(act==="recolor"){if(note.authorId!=="me"){toast("Only the author can recolour a note.");return}
     recoloringNote=recoloringNote===note.id?null:note.id;render()}
@@ -1369,11 +1429,11 @@ function toggleLock(){
 }
 function resetVotes(){
   if(!requireFacilitator())return;
-  var snapshot=state.notes.map(function(n){return{id:n.id,votes:n.votes,myVotes:n.myVotes}});
-  state.notes.forEach(function(n){n.votes=0;n.myVotes=0});save();render();
+  var snapshot=state.notes.map(function(n){return{id:n.id,votes:n.votes,myVotes:n.myVotes,baseVotes:n.baseVotes,votesBy:n.votesBy}});
+  state.notes.forEach(function(n){n.votes=0;n.myVotes=0;n.baseVotes=0;n.votesBy={}});save();render();
   toast("All votes reset to zero.","Undo",function(){
     snapshot.forEach(function(snap){var n=state.notes.filter(function(x){return x.id===snap.id})[0];
-      if(n){n.votes=snap.votes;n.myVotes=snap.myVotes}});
+      if(n){n.votes=snap.votes;n.myVotes=snap.myVotes;n.baseVotes=snap.baseVotes;n.votesBy=snap.votesBy}});
     save();render();toast("Votes restored.")});
 }
 function clearExample(){
@@ -1435,6 +1495,7 @@ $("tplGrid").addEventListener("click",function(e){
   var b=e.target.closest("[data-template]");if(!b)return;
   var t=TEMPLATES.filter(function(x){return x.id===b.dataset.template})[0];
   if(t.id===state.templateId){closeOverlay($("tplOverlay"));return}
+  if(liveFacilitatorOnly("switch the template for everyone")){closeOverlay($("tplOverlay"));return}
   state.templateId=t.id;
   state.notes.forEach(function(n){n.col=Math.min(n.col,t.cols.length-1)});
   save();closeOverlay($("tplOverlay"));render();
@@ -1591,6 +1652,9 @@ $("importFile").addEventListener("change",function(){
     try{
       var s=sanitizeState(JSON.parse(text));
       if(!s)throw new Error("shape");
+      if(liveFacilitatorOnly("import a board over the live room"))return;
+      var keepId=state.identity;s.identity=keepId||s.identity;
+      if(sync.room)s.roomCode=sync.room;
       state=s;editingNote=null;recoloringNote=null;clearFilter();save();render();
       toast("Board imported: “"+state.title+"”.");
       if(!state.identity)showJoin();
@@ -1599,21 +1663,40 @@ $("importFile").addEventListener("change",function(){
 });
 
 /* invite */
+function roomLink(){var room=sync.room||state.roomCode;
+  if(location.protocol==="http:"||location.protocol==="https:")
+    return location.origin+location.pathname+"?room="+encodeURIComponent(room);
+  return null}
 function inviteText(){
-  return "Join my Cadence retro: “"+state.title+"”\nRoom code: "+state.roomCode+
-    "\nOpen Cadence, join with your own name, and use the room code. Reflect privately first — notes reveal when the facilitator says so.";
+  var link=roomLink();
+  return "Join my Cadence retro: “"+state.title+"”\nRoom code: "+(sync.room||state.roomCode)+
+    (link?"\n"+link:"")+
+    "\nJoin with your own name. Reflect privately first — notes reveal when the facilitator says so.";
 }
-$("shareBtn").addEventListener("click",function(){copyText(inviteText(),"Invite text copied — room code "+state.roomCode+".")});
-$("copyRoom").addEventListener("click",function(){copyText(inviteText(),"Invite text copied — room code "+state.roomCode+".")});
+function shareInvite(){
+  if(!state.identity){showJoin();toast("Join with your name first, then invite your squad.");return}
+  if(!sync.wantLive)startLive(state.roomCode);
+  var link=roomLink();
+  if(link)copyText(link,"Invite link copied — room "+(sync.room||state.roomCode)+". Anyone opening it joins this board.");
+  else copyText(inviteText(),"Invite text copied — room code "+(sync.room||state.roomCode)+".");
+}
+$("shareBtn").addEventListener("click",shareInvite);
+$("copyRoom").addEventListener("click",shareInvite);
+$("changeRoom").addEventListener("click",function(){closeSidebar();showJoin()});
 
 /* board reset */
+function liveFacilitatorOnly(what){
+  if(sync.joined&&!isFacilitator()){toast("Only the facilitator can "+what+" in a live room.");return true}
+  return false}
 function startBlank(){
+  if(liveFacilitatorOnly("start a blank board for everyone"))return;
   var identity=state.identity,hint=state.hintDismissed;state=blankState(identity);
   state.hintDismissed=hint;editingNote=null;recoloringNote=null;clearFilter();save();render();closeSidebar();
   toast("Blank board. Pick a template or start adding notes.");
   if(!state.identity)showJoin();
 }
 function restoreExample(){
+  if(liveFacilitatorOnly("restore the example board for everyone"))return;
   var identity=state.identity,hint=state.hintDismissed;state=seedState();state.identity=identity;
   state.hintDismissed=hint;editingNote=null;recoloringNote=null;clearFilter();save();render();closeSidebar();
   toast("Example board restored.");
@@ -1648,7 +1731,7 @@ $("zoomFit").addEventListener("click",function(){
 });
 
 /* timer */
-var timerLeft=300,timerInt=null,timerEnded=false;
+var timerLeft=300,timerInt=null,timerEnded=false,timerEndsAt=null,lastTimerSig="";
 function drawClock(){
   var m=Math.floor(timerLeft/60),s=timerLeft%60;
   $("clock").textContent=(m<10?"0":"")+m+":"+(s<10?"0":"")+s;
@@ -1658,21 +1741,40 @@ function drawClock(){
 }
 function stopTimer(){$("timerToggle").textContent="Start";
   if(timerInt){clearInterval(timerInt);timerInt=null}}
-$("timerMins").addEventListener("change",function(){stopTimer();timerEnded=false;timerLeft=parseInt(this.value,10)*60;drawClock()});
+function timerPayload(){return{left:timerLeft,running:!!timerInt,endsAt:timerEndsAt,
+  mins:parseInt($("timerMins").value,10)||5,ended:timerEnded}}
+function startTimerInterval(){
+  if(timerInt)clearInterval(timerInt);
+  $("timerToggle").textContent="Pause";
+  timerInt=setInterval(function(){
+    timerLeft=timerEndsAt?Math.max(0,Math.round((timerEndsAt-Date.now())/1000)):timerLeft-1;
+    drawClock();
+    if(timerLeft<=0){timerLeft=0;timerEnded=true;timerEndsAt=null;stopTimer();drawClock();
+      toast("Time's up. Facilitator — reveal or wrap up this phase.");confetti();scheduleSync()}
+  },500);
+}
+function applyRemoteTimer(t){
+  if(!t||typeof t!=="object")return;
+  var sig=JSON.stringify([!!t.running,t.endsAt||null,t.mins||5,t.running?0:(t.left||0),!!t.ended]);
+  if(sig===lastTimerSig)return;lastTimerSig=sig;
+  if(t.mins)$("timerMins").value=String(t.mins);
+  timerEnded=!!t.ended;
+  if(t.running&&t.endsAt){timerEndsAt=t.endsAt;
+    timerLeft=Math.max(0,Math.round((timerEndsAt-Date.now())/1000));startTimerInterval()}
+  else{timerEndsAt=null;timerLeft=Math.max(0,Math.floor(Number(t.left)||0));stopTimer()}
+  drawClock();
+}
+$("timerMins").addEventListener("change",function(){stopTimer();timerEnded=false;timerEndsAt=null;
+  timerLeft=parseInt(this.value,10)*60;drawClock();scheduleSync()});
 $("timerToggle").addEventListener("click",function(){
-  if(timerInt){stopTimer();return}
+  if(timerInt){timerLeft=timerEndsAt?Math.max(0,Math.round((timerEndsAt-Date.now())/1000)):timerLeft;
+    timerEndsAt=null;stopTimer();drawClock();scheduleSync();return}
   timerEnded=false;
   if(timerLeft<=0)timerLeft=parseInt($("timerMins").value,10)*60;
-  drawClock();
-  this.textContent="Pause";
-  timerInt=setInterval(function(){
-    timerLeft--;drawClock();
-    if(timerLeft<=0){timerLeft=0;timerEnded=true;stopTimer();drawClock();
-      toast("Time's up. Facilitator — reveal or wrap up this phase.");confetti()}
-  },1000);
+  timerEndsAt=Date.now()+timerLeft*1000;drawClock();startTimerInterval();scheduleSync();
 });
-$("timerReset").addEventListener("click",function(){stopTimer();timerEnded=false;
-  timerLeft=parseInt($("timerMins").value,10)*60;drawClock()});
+$("timerReset").addEventListener("click",function(){stopTimer();timerEnded=false;timerEndsAt=null;
+  timerLeft=parseInt($("timerMins").value,10)*60;drawClock();scheduleSync()});
 drawClock();
 
 /* theme */
@@ -1695,7 +1797,7 @@ var COMMANDS=[
  {label:"Group similar notes (local)",key:"G",run:openGroups},
  {label:"Go to action items",key:"A",run:function(){$("actionsSection").scrollIntoView({behavior:scrollBehavior()})}},
  {label:"Copy summary (Markdown)",key:"C",run:copySummary},
- {label:"Copy invite text",key:"I",run:function(){copyText(inviteText(),"Invite text copied.")}},
+ {label:"Copy invite link",key:"I",run:shareInvite},
  {label:"Start / pause timer",key:"Space",run:function(){$("timerToggle").click()}},
  {label:"Toggle dark mode",key:"D",run:function(){$("themeBtn").click()}},
  {label:"New blank board",key:"",run:startBlank},
@@ -1756,9 +1858,155 @@ document.addEventListener("keydown",function(e){
   if(k in map){e.preventDefault();COMMANDS[map[k]].run()}
 });
 
+/* ================= live sync =================
+   Protocol (same origin): WebSocket /ws.
+   join -> joined{role,state,version,presence}; state<->state;
+   presence updates; error facilitator_only_phase rolls back.
+   Any failure degrades to the local board, labelled as such. */
+function persistSyncPrefs(){try{localStorage.setItem("cadence-sync",
+  JSON.stringify({room:sync.room,wantLive:sync.wantLive}))}catch(e){}}
+function renderSync(){
+  var badge=$("syncBadge"),txt=$("syncBadgeText"),status=$("syncStatus");
+  if(!badge)return;
+  var n=sync.presence.length;
+  if(sync.joined){badge.className="badge sync live";
+    txt.textContent="Live room "+sync.room+" · "+n+" online";
+    if(status)status.textContent="Live — "+n+" online. Changes sync in real time.";}
+  else if(sync.wantLive){badge.className="badge sync";
+    txt.textContent=(sync.everJoined?"Reconnecting to ":"Connecting to ")+(sync.room||"room")+"…";
+    if(status)status.textContent="Connecting to "+(sync.room||"room")+"…";}
+  else{badge.className="badge sync";txt.textContent="Local board";
+    if(status)status.textContent="Local board — this browser only.";}
+}
+function serializeBoard(){
+  var board=JSON.parse(JSON.stringify(state));
+  delete board.identity;
+  board.roomCode=sync.room||state.roomCode;
+  board.notes.forEach(function(n){
+    if(n.authorId==="me")n.authorId=CLIENT_ID;
+    n.votesBy=n.votesBy||{};
+    if(n.myVotes>0)n.votesBy[CLIENT_ID]=n.myVotes;else delete n.votesBy[CLIENT_ID];
+    var sum=Object.keys(n.votesBy).reduce(function(a,k){return a+n.votesBy[k]},0);
+    if(typeof n.baseVotes!=="number")n.baseVotes=Math.max(0,n.votes-sum);
+    n.votes=n.baseVotes+sum;
+  });
+  board.timer=timerPayload();
+  lastTimerSig=JSON.stringify([!!board.timer.running,board.timer.endsAt||null,
+    board.timer.mins,board.timer.running?0:board.timer.left,!!board.timer.ended]);
+  return board;
+}
+function adoptRemote(raw){
+  var clean=sanitizeState(raw);if(!clean)return false;
+  var identity=state.identity,hint=state.hintDismissed,banner=state.bannerDismissed;
+  clean.identity=identity;clean.hintDismissed=hint;clean.bannerDismissed=banner;
+  clean.roomCode=sync.room||clean.roomCode;
+  clean.notes.forEach(function(n){if(n.authorId===CLIENT_ID)n.authorId="me"});
+  state=clean;
+  if(editingNote&&!state.notes.some(function(n){return n.id===editingNote}))editingNote=null;
+  suppressSync=true;save();suppressSync=false;
+  render();
+  if(raw&&raw.timer)applyRemoteTimer(raw.timer);
+  return true;
+}
+function pushState(){
+  if(!sync.ws||sync.ws.readyState!==1||!sync.joined)return;
+  try{sync.ws.send(JSON.stringify({type:"state",state:serializeBoard()}));sync.dirty=false}catch(e){}
+}
+function scheduleSync(){
+  if(!sync.wantLive)return;
+  sync.dirty=true;
+  if(sync.sendTimer)clearTimeout(sync.sendTimer);
+  sync.sendTimer=setTimeout(pushState,300);
+}
+function startLive(room){
+  room=normalizeRoom(room);if(!room||!state.identity)return;
+  sync.room=room;sync.wantLive=true;state.roomCode=room;
+  suppressSync=true;save();suppressSync=false;
+  persistSyncPrefs();connectSync();render();
+}
+function goLocal(){
+  sync.wantLive=false;sync.joined=false;sync.presence=[];sync.gen++;
+  if(sync.reconnectTimer)clearTimeout(sync.reconnectTimer);
+  if(sync.ws){try{sync.ws.close()}catch(e){}sync.ws=null}
+  persistSyncPrefs();render();
+}
+function connectSync(){
+  if(!sync.wantLive||!sync.room||!state.identity)return;
+  var gen=++sync.gen;
+  if(sync.ws){try{sync.ws.close()}catch(e){}}
+  var proto=location.protocol==="https:"?"wss:":"ws:";
+  var ws;
+  try{ws=new WebSocket(proto+"//"+location.host+"/ws")}
+  catch(e){syncFailed(gen);return}
+  sync.ws=ws;renderSync();
+  ws.onopen=function(){
+    if(gen!==sync.gen)return;
+    ws.send(JSON.stringify({type:"join",room:sync.room,clientId:CLIENT_ID,
+      name:state.identity.name,role:state.identity.role}));
+  };
+  ws.onmessage=function(ev){
+    if(gen!==sync.gen)return;
+    var msg;try{msg=JSON.parse(ev.data)}catch(e){return}
+    if(msg.type==="joined"){
+      var wasJoined=sync.everJoined;
+      sync.joined=true;sync.everJoined=true;sync.attempts=0;
+      if(typeof msg.version==="number")sync.version=msg.version;
+      if(Array.isArray(msg.presence))sync.presence=msg.presence;
+      var serverRole=/facil/i.test(msg.role||"")?"facilitator":"participant";
+      if(state.identity&&serverRole!==state.identity.role){
+        state.identity.role=serverRole;
+        suppressSync=true;save();suppressSync=false;
+        toast("This room already has a facilitator, so you joined as a participant.");
+      }
+      if(msg.state&&!(wasJoined&&sync.dirty))adoptRemote(msg.state);
+      else if(!msg.state&&serverRole==="facilitator"){sync.dirty=true;pushState()}
+      else if(wasJoined&&sync.dirty)pushState();
+      render();
+      toast(wasJoined?"Reconnected to "+sync.room+".":"You're live in "+sync.room+". Share the invite link to bring your squad in.");
+    }
+    else if(msg.type==="state"){
+      if(msg.from&&msg.from===CLIENT_ID)return;
+      if(typeof msg.version==="number"){if(msg.version<=sync.version)return;sync.version=msg.version}
+      adoptRemote(msg.state);
+    }
+    else if(msg.type==="presence"){
+      if(Array.isArray(msg.presence)){sync.presence=msg.presence;render()}
+    }
+    else if(msg.type==="error"){
+      if(typeof msg.version==="number")sync.version=msg.version;
+      if(msg.state)adoptRemote(msg.state);
+      toast(msg.error==="facilitator_only_phase"
+        ?"Only the facilitator can change the phase — board restored to the room's version."
+        :"The room rejected that change — board restored.");
+    }
+  };
+  ws.onclose=function(){if(gen===sync.gen)syncFailed(gen)};
+  ws.onerror=function(){try{ws.close()}catch(e){}};
+}
+function syncFailed(gen){
+  if(gen!==sync.gen||!sync.wantLive)return;
+  var wasJoined=sync.joined;sync.joined=false;sync.ws=null;
+  sync.attempts++;
+  if(!sync.everJoined&&sync.attempts>=3){
+    sync.wantLive=false;sync.presence=[];persistSyncPrefs();render();
+    toast("Couldn't reach the sync server, so this is a local board on this device. Invite retries the live room.");
+    return;
+  }
+  renderSync();
+  if(wasJoined)toast("Connection lost — reconnecting. Your edits queue and sync when you're back.");
+  var delay=Math.min(30000,1000*Math.pow(2,Math.min(sync.attempts,5)));
+  if(sync.reconnectTimer)clearTimeout(sync.reconnectTimer);
+  sync.reconnectTimer=setTimeout(function(){if(sync.wantLive)connectSync()},delay);
+}
+
 /* boot */
-render();
-if(!state.identity)showJoin();
+(function(){
+  var prefs=null;try{prefs=JSON.parse(localStorage.getItem("cadence-sync")||"null")}catch(e){}
+  var room=urlRoom()||(prefs&&prefs.room)||null;
+  render();
+  if(state.identity&&room&&(urlRoom()||(prefs&&prefs.wantLive)))startLive(room);
+  else if(!state.identity)showJoin();
+})();
 </script>
 </body>
 </html>
