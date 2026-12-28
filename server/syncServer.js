@@ -35,9 +35,30 @@ const server = createServer((req, res) => {
 });
 
 const wss = new WebSocketServer({ server, path: '/ws' });
+// Privacy: during Reflect, other people's notes never leave the server.
+// Body, author and votes are withheld per-recipient until reveal.
+function transformFor(state, clientId) {
+  if (!state || state.phase !== 'reflect' || !Array.isArray(state.notes)) return state;
+  const copy = JSON.parse(JSON.stringify(state));
+  copy.notes = copy.notes.map(n => (n.authorId === clientId || n.authorId === 'me') ? n : {
+    ...n, body: 'Private note', author: 'Private', authorId: 'private',
+    votes: 0, myVotes: 0, baseVotes: 0, votesBy: {}, masked: true,
+  });
+  return copy;
+}
+// A client that adopted masked notes must not overwrite the real ones.
+function mergeMasked(prev, next) {
+  if (!prev || !next || !Array.isArray(prev.notes) || !Array.isArray(next.notes)) return next;
+  const real = new Map(prev.notes.map(n => [n.id, n]));
+  next.notes = next.notes.map(n => (n.masked && real.has(n.id)) ? real.get(n.id) : n);
+  return next;
+}
 function broadcast(room, msg, except) {
-  const data = JSON.stringify(msg);
-  for (const c of room.clients) if (c !== except && c.readyState === 1) c.send(data);
+  for (const c of room.clients) {
+    if (c === except || c.readyState !== 1) continue;
+    const out = msg.state ? { ...msg, state: transformFor(msg.state, c.meta.id) } : msg;
+    c.send(JSON.stringify(out));
+  }
 }
 function presence(room) {
   return [...room.clients].map(c => ({ id: c.meta.id, name: c.meta.name, role: c.meta.role }));
@@ -56,7 +77,7 @@ wss.on('connection', (ws) => {
       if (isFacilitator) room.facilitatorId = msg.clientId;
       ws.meta = { id: msg.clientId, name: String(msg.name || 'Guest').slice(0, 40), role: isFacilitator ? 'facilitator' : 'participant', room: code };
       room.clients.add(ws); room.expires = 0;
-      ws.send(JSON.stringify({ type: 'joined', room: code, role: ws.meta.role, state: room.state, version: room.version, presence: presence(room) }));
+      ws.send(JSON.stringify({ type: 'joined', room: code, role: ws.meta.role, state: transformFor(room.state, msg.clientId), version: room.version, presence: presence(room) }));
       broadcast(room, { type: 'presence', presence: presence(room) }, ws);
       return;
     }
@@ -66,9 +87,9 @@ wss.on('connection', (ws) => {
       // Phase/reveal/lock changes are facilitator-only, enforced here.
       const prevPhase = room.state?.phase, nextPhase = msg.state?.phase;
       if (prevPhase && nextPhase && prevPhase !== nextPhase && ws.meta.role !== 'facilitator') {
-        return ws.send(JSON.stringify({ type: 'error', error: 'facilitator_only_phase', state: room.state, version: room.version }));
+        return ws.send(JSON.stringify({ type: 'error', error: 'facilitator_only_phase', state: transformFor(room.state, ws.meta.id), version: room.version }));
       }
-      room.state = msg.state; room.version += 1;
+      room.state = mergeMasked(room.state, msg.state); room.version += 1;
       broadcast(room, { type: 'state', state: room.state, version: room.version, from: ws.meta.id }, ws);
       ws.send(JSON.stringify({ type: 'ack', version: room.version }));
     }
