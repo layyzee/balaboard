@@ -1,8 +1,8 @@
-# BalaBoard
+# Cadence
 
 Retrospective whiteboard for Agile teams, by Balaji Palani.
 
-Live: https://balaboard.onrender.com
+Live: https://balaboard.onrender.com (Cadence)
 
 Join with your name and role, reflect privately, reveal together, vote with a 5-dot budget, and turn notes into owned actions. 12 templates (Quick Retro, Sailboat, Starfish, Mad Sad Glad, 4Ls, Rose Thorn Bud, Start Stop Continue, DAKI, Plus Delta, KALM, Hot Air Balloon, Mountain Climb), timer, local note grouping, Markdown/CSV/PNG/JSON export.
 

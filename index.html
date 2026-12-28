@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:,">
-<title>BalaBoard — Retrospectives</title>
+<meta name="description" content="Cadence — retrospectives by Balaji Palani. Private reflection, reveal, dot voting and action items in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='4' y='16' width='7' height='18' rx='3.5' fill='%23f7b731'/%3E%3Crect x='16.5' y='6' width='7' height='28' rx='3.5' fill='%23e4572e'/%3E%3Crect x='29' y='11' width='7' height='23' rx='3.5' fill='%230f766e'/%3E%3C/svg%3E">
+<title>Cadence — Retrospectives</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
@@ -372,6 +373,56 @@ body.phase-flip .note{animation:notein .38s cubic-bezier(.2,1.2,.35,1) both;anim
 :root[data-theme="dark"] .side-btn.danger{color:#ff9d7e}
 .side-btn:disabled{opacity:.45;cursor:not-allowed}
 .bottombar{display:none}
+.join-brand{display:flex;align-items:center;gap:9px;font-family:"Bricolage Grotesque";font-weight:800;font-size:20px;letter-spacing:-.02em;margin-bottom:12px}
+.join-brand .mark{width:32px;height:32px}
+.app-footer{display:flex;align-items:center;justify-content:center;gap:9px;padding:22px 16px 34px;
+  color:var(--ink2);font-size:13.5px;text-align:center}
+.app-footer .mark{width:22px;height:22px;flex:none}
+.app-footer b{color:var(--ink);font-family:"Bricolage Grotesque";font-size:15px}
+.toast.announce{background:var(--amber);color:#2e1c00;border:2px solid color-mix(in srgb,var(--amber) 55%,#000 12%);font-size:14px;padding:13px 19px}
+:root[data-theme="dark"] .toast.announce{background:#ffb84d;color:#331507}
+.vote-summary{border:1px solid var(--line);border-radius:14px;background:var(--panel2);padding:14px 16px;margin:10px 0 6px}
+.vote-summary h3{font-size:16px}
+.vote-summary .sub{color:var(--ink2);font-size:12.5px}
+.vote-row{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.vote-row:last-of-type{border-bottom:none}
+.vote-rank{width:24px;height:24px;border-radius:50%;background:var(--amber-soft);color:#8a5200;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center}
+:root[data-theme="dark"] .vote-rank{color:#ffb84d}
+.vote-row .vt{font-weight:600;font-size:14px;line-height:1.4}
+.vote-row .vm{font-size:12px;color:var(--ink2);margin-top:2px}
+.vote-bar{height:7px;border-radius:99px;background:var(--bg2);overflow:hidden;margin-top:6px;max-width:420px}
+.vote-bar i{display:block;height:100%;background:var(--coral);border-radius:99px}
+.vote-total{font-family:"Bricolage Grotesque";font-weight:800;font-size:18px;white-space:nowrap}
+.vote-total small{display:block;font-family:"Public Sans";font-weight:700;font-size:10.5px;color:var(--ink2);text-align:right}
+.carryover{margin-top:16px;border:1.5px dashed var(--line2);border-radius:14px;padding:14px 16px;background:var(--panel2)}
+.carryover h3{font-size:15.5px}
+.carryover p{margin:4px 0 0;font-size:12.5px;color:var(--ink2);line-height:1.55}
+.carryover ul{margin:10px 0;padding-left:19px;font-size:13.5px;line-height:1.7}
+.carryover .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{
+  outline:3px solid var(--amber);outline-offset:2px}
+.composer textarea:focus,.field input:focus,.board-filter .searchbox:focus-within{box-shadow:0 0 0 3px var(--amber-soft)}
+@media (prefers-reduced-motion:reduce){
+  .note:hover{transform:rotate(var(--tilt,0deg))}
+  .step.active{transform:none}
+  .tpl:hover{transform:none}
+  body.phase-flip .note{animation:none}
+}
+@media print{
+  :root{--bg:#fff;--panel:#fff;--panel2:#fff;--ink:#1c140c;--ink2:#4c3d2c;--line:#cbb894}
+  body{background:#fff;padding-bottom:0}
+  .topbar,.phasebar,.banner,.hintbar,.sidebar,.scrim,.bottombar,.board-tools .zoomctl,
+  .icebreaker,.board-filter,.col-jump,.composer,.note-actions,.overlay,#toasts,
+  .add-action,.action-item .iconbtn,.carryover .row{display:none!important}
+  .layout{display:block;max-width:none}
+  .boardwrap{padding:8px 0;background-image:none}
+  .board{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));overflow:visible;gap:12px}
+  .column{background:#fff;break-inside:avoid}
+  .note{box-shadow:none;transform:none;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .note::before{display:none}
+  .actions{box-shadow:none;break-inside:avoid}
+  .app-footer{padding:16px 0 4px}
+}
 
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
@@ -388,7 +439,7 @@ body.phase-flip .note{animation:notein .38s cubic-bezier(.2,1.2,.35,1) both;anim
   .topbar{padding:8px 10px;gap:7px}
   .logo small{display:none}
   .logo{font-size:17px}
-  #boardTitle{width:26vw;font-size:13.5px}
+  #boardTitle{display:none}
   .badge.example{display:none}
   .presence{display:none}
   .identity .who{display:none}
@@ -434,11 +485,11 @@ body.phase-flip .note{animation:notein .38s cubic-bezier(.2,1.2,.35,1) both;anim
   </button>
   <div class="logo">
     <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
-      <rect x="3" y="7" width="22" height="22" rx="3" fill="#f7b731" transform="rotate(-6 14 18)"/>
-      <rect x="14" y="11" width="22" height="22" rx="3" fill="#ff7a52" transform="rotate(5 25 22)"/>
-      <path d="M19 19h12M19 24h9" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+      <rect x="4" y="16" width="7" height="18" rx="3.5" fill="#f7b731"/>
+      <rect x="16.5" y="6" width="7" height="28" rx="3.5" fill="#e4572e"/>
+      <rect x="29" y="11" width="7" height="23" rx="3.5" fill="#0f766e"/>
     </svg>
-    <span>BalaBoard<small>RETROSPECTIVES</small></span>
+    <span>Cadence<small>RETROSPECTIVES</small></span>
   </div>
   <div class="titlewrap">
     <input id="boardTitle" aria-label="Board title" maxlength="70">
@@ -587,7 +638,9 @@ body.phase-flip .note{animation:notein .38s cubic-bezier(.2,1.2,.35,1) both;anim
         <span class="sub">Owner, due date and status on every item. Convert any revealed note into an action.</span>
         <span class="action-progress" id="actionProgress"></span>
       </div>
+      <div class="vote-summary hidden" id="voteSummary"></div>
       <div class="action-list" id="actionList"></div>
+      <div class="carryover hidden" id="carryover"></div>
       <form class="add-action" id="addActionForm">
         <input type="text" id="newActionText" placeholder="New action — e.g. Book UW office hours" maxlength="160" aria-label="Action text">
         <select id="newActionOwner" aria-label="Action owner"></select>
@@ -597,6 +650,11 @@ body.phase-flip .note{animation:notein .38s cubic-bezier(.2,1.2,.35,1) both;anim
     </section>
   </main>
 </div>
+
+<footer class="app-footer">
+  <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="16" width="7" height="18" rx="3.5" fill="#f7b731"/><rect x="16.5" y="6" width="7" height="28" rx="3.5" fill="#e4572e"/><rect x="29" y="11" width="7" height="23" rx="3.5" fill="#0f766e"/></svg>
+  <span><b>Cadence</b> — retrospectives by Balaji Palani</span>
+</footer>
 
 <nav class="bottombar" aria-label="Quick actions">
   <button id="bbNote">+ Note</button>
@@ -608,6 +666,7 @@ body.phase-flip .note{animation:notein .38s cubic-bezier(.2,1.2,.35,1) both;anim
 <!-- Join -->
 <div class="overlay" id="joinOverlay" role="dialog" aria-modal="true" aria-labelledby="joinTitle">
   <div class="sheet">
+    <div class="join-brand"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="16" width="7" height="18" rx="3.5" fill="#f7b731"/><rect x="16.5" y="6" width="7" height="28" rx="3.5" fill="#e4572e"/><rect x="29" y="11" width="7" height="23" rx="3.5" fill="#0f766e"/></svg><span>Cadence</span></div>
     <h2 id="joinTitle">Join this board</h2>
     <p class="lede">Use your own name. The facilitator runs the phases and reveals notes; participants write, vote and own actions. You can change this later from your name chip.</p>
     <form id="joinForm">
@@ -626,7 +685,7 @@ body.phase-flip .note{animation:notein .38s cubic-bezier(.2,1.2,.35,1) both;anim
       </div>
       <div class="sheet-foot">
         <button class="btn primary" type="submit" style="padding:11px 22px">Join board</button>
-        <span class="note-txt">This revamp runs entirely in your browser — no account, no server, nothing to pay for.</span>
+        <span class="note-txt">Cadence runs entirely in your browser — no account, no server, nothing to pay for.</span>
       </div>
     </form>
   </div>
@@ -728,7 +787,7 @@ function seedState(){
   var n=function(col,body,authorId,author,votes){return{id:uid(),col:col,body:body,authorId:authorId,author:author,votes:votes,myVotes:0,color:col,tilt:(Math.random()*2.4-1.2).toFixed(2)}};
   return{
     version:2,title:"Underwriting squad — Sprint 42 retro",templateId:"quick",phase:"reflect",
-    isExample:true,bannerDismissed:false,locked:false,hintDismissed:false,roomCode:"BALA-"+Math.random().toString(36).slice(2,6).toUpperCase(),
+    isExample:true,bannerDismissed:false,locked:false,hintDismissed:false,roomCode:"CAD-"+Math.random().toString(36).slice(2,6).toUpperCase(),
     identity:null,
     notes:[
       n(0,"Broker portal release went out Thursday, no rollback needed","me","You",2),
@@ -750,11 +809,11 @@ function seedState(){
 }
 function blankState(identity){
   return{version:2,title:"Untitled retro",templateId:"quick",phase:"reflect",isExample:false,
-    bannerDismissed:true,locked:false,hintDismissed:false,roomCode:"BALA-"+Math.random().toString(36).slice(2,6).toUpperCase(),
+    bannerDismissed:true,locked:false,hintDismissed:false,roomCode:"CAD-"+Math.random().toString(36).slice(2,6).toUpperCase(),
     identity:identity||null,notes:[],actions:[]};
 }
 /* ================= state + persistence ================= */
-var LS_KEY="balaboard-revamp-v2";
+var LS_KEY="cadence-retro-v2",LEGACY_LS_KEY="balaboard-revamp-v2";
 /* Strict schema for anything read back (storage or imported file):
    whitelist enums, regenerate ids, clamp numbers, cap string lengths. */
 function sanitizeState(s){
@@ -772,7 +831,7 @@ function sanitizeState(s){
     templateId:tpl.id,phase:phase,
     isExample:s.isExample===true,bannerDismissed:s.bannerDismissed===true,
     locked:s.locked===true,hintDismissed:s.hintDismissed===true,
-    roomCode:/^[A-Z0-9-]{4,16}$/.test(s.roomCode||"")?s.roomCode:"BALA-"+uid().slice(0,4).toUpperCase(),
+    roomCode:/^[A-Z0-9-]{4,16}$/.test(s.roomCode||"")?String(s.roomCode).replace(/^BALA-/,"CAD-"):"CAD-"+uid().slice(0,4).toUpperCase(),
     identity:identity,
     notes:s.notes.slice(0,500).filter(function(n){return n&&typeof n.body==="string"&&n.body.trim()}).map(function(n){
       var col=num(n.col,0,tpl.cols.length-1);
@@ -791,12 +850,13 @@ function sanitizeState(s){
   };
 }
 var state=load()||seedState();
-function load(){try{var raw=localStorage.getItem(LS_KEY);if(!raw)return null;
-  return sanitizeState(JSON.parse(raw))}catch(e){return null}}
+function load(){try{var raw=localStorage.getItem(LS_KEY)||localStorage.getItem(LEGACY_LS_KEY);
+  if(!raw)return null;return sanitizeState(JSON.parse(raw))}catch(e){return null}}
 function save(){try{localStorage.setItem(LS_KEY,JSON.stringify(state))}catch(e){}}
 var zoom=1, editingNote=null, recoloringNote=null, lastVotedId=null;
 var noteQuery="", noteFilter="all", sortByVotes=false, iceIdx=0, noteSeq=0;
 function $(id){return document.getElementById(id)}
+function scrollBehavior(){return window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function template(){return TEMPLATES.filter(function(t){return t.id===state.templateId})[0]||TEMPLATES[0]}
 function phaseIdx(){return PHASES.map(function(p){return p.id}).indexOf(state.phase)}
@@ -805,13 +865,13 @@ function myName(){return state.identity?state.identity.name:"You"}
 function initials(name){return name.split(/\s+/).map(function(w){return w[0]}).join("").slice(0,2).toUpperCase()}
 function colorFor(name){var h=0;for(var i=0;i<name.length;i++)h=(h*31+name.charCodeAt(i))>>>0;return AVATAR_COLORS[h%AVATAR_COLORS.length]}
 function avatarHTML(name,online){return '<span class="avatar" style="background:'+colorFor(name)+'" title="'+esc(name)+'">'+esc(initials(name))+(online?'<span class="on"></span>':"")+"</span>"}
-function toast(msg,actionLabel,actionFn){
-  var t=document.createElement("div");t.className="toast";
+function toast(msg,actionLabel,actionFn,kind){
+  var t=document.createElement("div");t.className="toast"+(kind?" "+kind:"");if(kind==="announce")t.setAttribute("role","status");
   var span=document.createElement("span");span.textContent=msg;t.appendChild(span);
   if(actionLabel&&actionFn){var b=document.createElement("button");b.textContent=actionLabel;
     b.addEventListener("click",function(){actionFn();t.remove()});t.appendChild(b)}
   $("toasts").appendChild(t);
-  setTimeout(function(){t.style.opacity="0";t.style.transition="opacity .3s";setTimeout(function(){t.remove()},320)},actionFn?6500:3400)}
+  setTimeout(function(){t.style.opacity="0";t.style.transition="opacity .3s";setTimeout(function(){t.remove()},320)},actionFn?6500:(kind==="announce"?5200:3400))}
 function guardLocked(){
   if(!state.locked)return false;
   toast(isFacilitator()?"Board is locked. Unlock it from Facilitator controls to make changes."
@@ -837,7 +897,7 @@ function render(){
   $("boardSub").textContent=template().cols.length+" columns · "+state.notes.length+" notes · "+state.actions.length+" actions";
   $("roomCode").textContent=state.roomCode;
   $("actionCount").textContent=state.actions.length;
-  renderIdentity();renderPresence();renderStepper();renderBoard();renderActions();renderOwnerOptions();
+  renderIdentity();renderPresence();renderStepper();renderBoard();renderVoteSummary();renderActions();renderCarryover();renderOwnerOptions();
 }
 function renderFacilitator(){
   var fac=isFacilitator();
@@ -979,7 +1039,8 @@ function renderBoard(){
   if(filtering)$("filterCount").textContent=visibleTotal+" of "+state.notes.length+" notes";
   $("searchEmpty").classList.toggle("hidden",!(filtering&&visibleTotal===0));
   $("colJump").innerHTML=tpl.cols.map(function(c,i){
-    return '<a href="#col-'+i+'"><span style="width:9px;height:9px;border-radius:3px;background:'+NOTE_COLORS[i%NOTE_COLORS.length]+';display:inline-block;margin-right:6px"></span>'+esc(c[0])+"</a>";
+    var cnt=state.notes.filter(function(n){return n.col===i}).length;
+    return '<a href="#col-'+i+'"><span style="width:9px;height:9px;border-radius:3px;background:'+NOTE_COLORS[i%NOTE_COLORS.length]+';display:inline-block;margin-right:6px"></span>'+esc(c[0])+' <span style="color:var(--ink2)">· '+cnt+"</span></a>";
   }).join("");
   $("board").innerHTML=tpl.cols.map(function(col,i){
     var all=state.notes.filter(function(n){return n.col===i});
@@ -991,7 +1052,7 @@ function renderBoard(){
     return '<section class="column" id="col-'+i+'" data-col="'+i+'" aria-label="'+esc(col[0])+' column">'+
       '<div class="col-head"><span class="col-swatch" style="background:'+NOTE_COLORS[i%NOTE_COLORS.length]+'"></span>'+
       "<div><h3>"+esc(col[0])+"</h3><p>"+esc(col[1])+"</p></div>"+
-      '<span class="col-count">'+(filtering?notes.length+" / "+all.length:all.length)+"</span></div>"+
+      '<span class="col-count" aria-label="'+all.length+' notes in this column">'+(filtering?notes.length+" / "+all.length+" notes":all.length+(all.length===1?" note":" notes"))+"</span></div>"+
       '<div class="notes">'+(notes.length?notes.map(function(n){return noteHTML(n,i)}).join("")
         :'<div class="col-empty">'+empty+"</div>")+"</div>"+
       '<div class="composer"><textarea data-composer="'+i+'" rows="2" maxlength="280" '+(state.locked?"disabled":"")+
@@ -1004,6 +1065,39 @@ function renderBoard(){
     if(drafts[ta.dataset.composer])ta.value=drafts[ta.dataset.composer]});
   var newEdit=document.querySelector("[data-edit]");
   if(newEdit&&editDraft!==null)newEdit.value=editDraft;
+}
+function renderVoteSummary(){
+  var box=$("voteSummary");
+  if(state.phase!=="actions"){box.classList.add("hidden");box.innerHTML="";return}
+  box.classList.remove("hidden");
+  var tpl=template();
+  var ranked=state.notes.slice().sort(function(a,b){return b.votes-a.votes});
+  var total=ranked.reduce(function(a,n){return a+n.votes},0);
+  var max=ranked.length?ranked[0].votes:0;
+  if(!total){box.innerHTML="<h3>Vote results</h3><p class='sub'>No votes were cast, so there is no ranking yet. Go back to the Vote phase if the squad still wants to dot-vote.</p>";return}
+  var top=ranked.filter(function(n){return n.votes>0}).slice(0,5);
+  box.innerHTML="<h3>Vote results</h3><span class='sub'>Top "+top.length+" of "+ranked.length+" notes · "+total+" votes cast. Turn the highest into actions below.</span>"+
+    top.map(function(n,i){
+      return '<div class="vote-row"><span class="vote-rank">'+(i+1)+'</span><div><div class="vt">'+esc(n.body)+'</div>'+
+        '<div class="vm">'+esc(tpl.cols[n.col][0])+" · "+esc(n.authorId==="me"?myName():n.author)+'</div>'+
+        '<div class="vote-bar"><i style="width:'+Math.round(n.votes/max*100)+'%"></i></div></div>'+
+        '<span class="vote-total">'+n.votes+'<small>vote'+(n.votes===1?"":"s")+"</small></span></div>";
+    }).join("");
+}
+function renderCarryover(){
+  var box=$("carryover");
+  var carry=state.actions.filter(function(a){return a.status!=="done"});
+  if(!state.actions.length){box.classList.add("hidden");box.innerHTML="";return}
+  box.classList.remove("hidden");
+  if(!carry.length){box.innerHTML="<h3>Carry over to next retro</h3><p>Nothing to carry over — every action is done. Clean board.</p>";return}
+  box.innerHTML="<h3>Carry over to next retro</h3><p>"+carry.length+" unfinished action"+(carry.length===1?"":"s")+
+    " will still be open when this retro ends. Copy the list into the next retro or your tracker.</p><ul>"+
+    carry.map(function(a){return "<li><b>"+esc(a.text)+"</b> — "+esc(a.owner)+(a.due?", due "+esc(a.due):"")+" ("+a.status+")</li>"}).join("")+
+    '</ul><div class="row"><button class="btn small" id="copyCarry">Copy carry-over list</button></div>';
+  $("copyCarry").addEventListener("click",function(){
+    copyText("Carry over to next retro ("+state.title+"):\n"+carry.map(function(a){
+      return "- [ ] "+a.text+" — owner: "+a.owner+", due: "+(a.due||"not set")+", status: "+a.status}).join("\n"),
+      "Carry-over list copied.");});
 }
 function renderOwnerOptions(){
   var names=people().map(function(p){return p.name});
@@ -1091,9 +1185,11 @@ function setPhase(id,announce){
   document.body.classList.add("phase-flip");
   setTimeout(function(){document.body.classList.remove("phase-flip")},900);
   if(id==="reveal")confetti();
-  if(announce)toast({reflect:"Back to private reflection — other notes hidden again.",
-    reveal:"Notes revealed. Authors and votes are visible now.",
-    vote:"Voting open — 5 dots each.",actions:"Action time. Owners and due dates, please."}[id]);
+  if(announce)toast("Facilitator announcement · "+PHASES[phaseIdx()].name+": "+
+    {reflect:"back to private reflection — other notes hidden again.",
+    reveal:"notes revealed. Authors and votes are visible now.",
+    vote:"voting open — 5 dots each.",actions:"action time. Owners and due dates, please."}[id],
+    null,null,"announce");
 }
 $("stepper").addEventListener("click",function(e){
   var b=e.target.closest("[data-phase]");if(!b||b.disabled)return;setPhase(b.dataset.phase,true);
@@ -1185,7 +1281,7 @@ $("board").addEventListener("click",function(e){
       owner:"Unassigned",due:daysFromNow(7),status:"todo",
       src:"From note by "+(note.authorId==="me"?myName():note.author)+" · "+note.votes+" votes"});
     save();render();toast("Action created — give it an owner and due date below.");
-    $("actionsSection").scrollIntoView({behavior:"smooth",block:"start"});
+    $("actionsSection").scrollIntoView({behavior:scrollBehavior(),block:"start"});
   }
 });
 $("board").addEventListener("keydown",function(e){
@@ -1268,8 +1364,8 @@ function requireFacilitator(){
 function toggleLock(){
   if(!requireFacilitator())return;
   state.locked=!state.locked;editingNote=null;recoloringNote=null;save();render();
-  toast(state.locked?"Board locked. Notes, votes and actions are frozen."
-    :"Board unlocked. Everyone can edit again.");
+  toast("Facilitator announcement: "+(state.locked?"board locked. Notes, votes and actions are frozen."
+    :"board unlocked. Everyone can edit again."),null,null,"announce");
 }
 function resetVotes(){
   if(!requireFacilitator())return;
@@ -1308,9 +1404,9 @@ $("hintDismiss").addEventListener("click",function(){state.hintDismissed=true;sa
 $("bbNote").addEventListener("click",function(){
   if(guardLocked())return;
   var ta=document.querySelector("[data-composer]:not([disabled])");
-  if(ta){ta.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(function(){ta.focus()},350)}});
+  if(ta){ta.scrollIntoView({behavior:scrollBehavior(),block:"center"});setTimeout(function(){ta.focus()},350)}});
 $("bbPhase").addEventListener("click",function(){$("nextPhaseBtn").click()});
-$("bbActions").addEventListener("click",function(){$("actionsSection").scrollIntoView({behavior:"smooth"})});
+$("bbActions").addEventListener("click",function(){$("actionsSection").scrollIntoView({behavior:scrollBehavior()})});
 $("bbMenu").addEventListener("click",function(){
   $("sidebar").classList.add("open");$("scrim").classList.add("open")});
 
@@ -1392,6 +1488,10 @@ function summaryMarkdown(){
     lines.push("- ["+(a.status==="done"?"x":" ")+"] "+a.text+" — owner: "+a.owner+
       ", due: "+(a.due||"not set")+", status: "+a.status);
   });
+  var carry=state.actions.filter(function(a){return a.status!=="done"});
+  if(carry.length){lines.push("","## Carry over to next retro");
+    carry.forEach(function(a){lines.push("- [ ] "+a.text+" — owner: "+a.owner+", due: "+(a.due||"not set"))});}
+  lines.push("","---","Cadence — retrospectives by Balaji Palani");
   return lines.join("\n");
 }
 function download(name,content,type){
@@ -1419,7 +1519,7 @@ function exportCSV(){
   state.actions.forEach(function(a){
     rows.push(["action","",a.text,a.owner,a.due,a.status].map(cell).join(","));
   });
-  download("balaboard.csv",rows.join("\n"),"text/csv");toast("CSV downloaded.");
+  download("cadence.csv",rows.join("\n"),"text/csv");toast("CSV downloaded.");
 }
 function exportPNG(){
   var tpl=template(),colW=340,gap=24,pad=36;
@@ -1433,7 +1533,7 @@ function exportPNG(){
   ctx.fillStyle="#241a12";ctx.font="700 34px 'Bricolage Grotesque',sans-serif";
   ctx.fillText(state.title,pad,58);
   ctx.font="500 19px 'Public Sans',sans-serif";ctx.fillStyle="#6d5c4c";
-  ctx.fillText("BalaBoard · "+tpl.name+" · "+PHASES[phaseIdx()].name,pad,90);
+  ctx.fillText("Cadence · "+tpl.name+" · "+PHASES[phaseIdx()].name,pad,90);
   function wrap(text,x,y,maxW,lh,maxLines){
     var words=text.split(/\s+/),line="",lines=0;
     for(var i=0;i<words.length;i++){
@@ -1463,7 +1563,7 @@ function exportPNG(){
       }
     });
   });
-  canvas.toBlob(function(blob){download("balaboard.png",blob);toast("Board image downloaded.")},"image/png");
+  canvas.toBlob(function(blob){download("cadence.png",blob);toast("Board image downloaded.")},"image/png");
 }
 $("exportBtn").addEventListener("click",function(e){
   e.stopPropagation();
@@ -1478,10 +1578,10 @@ $("exportMenu").addEventListener("click",function(e){
   $("exportMenu").classList.remove("open");
   var kind=b.dataset.export;
   if(kind==="copy")copySummary();
-  else if(kind==="md"){download("balaboard-summary.md",summaryMarkdown(),"text/markdown");toast("Markdown summary downloaded.")}
+  else if(kind==="md"){download("cadence-summary.md",summaryMarkdown(),"text/markdown");toast("Markdown summary downloaded.")}
   else if(kind==="csv")exportCSV();
   else if(kind==="png")exportPNG();
-  else if(kind==="json"){download("balaboard-board.json",JSON.stringify(state,null,2),"application/json");
+  else if(kind==="json"){download("cadence-board.json",JSON.stringify(state,null,2),"application/json");
     toast("Board file downloaded. Import it anywhere to restore this exact board.")}
   else if(kind==="import")$("importFile").click();
 });
@@ -1494,14 +1594,14 @@ $("importFile").addEventListener("change",function(){
       state=s;editingNote=null;recoloringNote=null;clearFilter();save();render();
       toast("Board imported: “"+state.title+"”.");
       if(!state.identity)showJoin();
-    }catch(err){toast("That file isn't a BalaBoard board file. Nothing changed.")}
+    }catch(err){toast("That file isn't a Cadence board file. Nothing changed.")}
   });
 });
 
 /* invite */
 function inviteText(){
-  return "Join my BalaBoard retro: “"+state.title+"”\nRoom code: "+state.roomCode+
-    "\nOpen BalaBoard, join with your own name, and use the room code. Reflect privately first — notes reveal when the facilitator says so.";
+  return "Join my Cadence retro: “"+state.title+"”\nRoom code: "+state.roomCode+
+    "\nOpen Cadence, join with your own name, and use the room code. Reflect privately first — notes reveal when the facilitator says so.";
 }
 $("shareBtn").addEventListener("click",function(){copyText(inviteText(),"Invite text copied — room code "+state.roomCode+".")});
 $("copyRoom").addEventListener("click",function(){copyText(inviteText(),"Invite text copied — room code "+state.roomCode+".")});
@@ -1533,7 +1633,7 @@ $("scrim").addEventListener("click",closeSidebar);
 $("sideTemplates").addEventListener("click",function(){closeSidebar();openTemplates()});
 $("sideGroup").addEventListener("click",function(){closeSidebar();openGroups()});
 $("sideActions").addEventListener("click",function(){closeSidebar();
-  $("actionsSection").scrollIntoView({behavior:"smooth"})});
+  $("actionsSection").scrollIntoView({behavior:scrollBehavior()})});
 $("sidePalette").addEventListener("click",function(){closeSidebar();openPalette()});
 $("sideHelp").addEventListener("click",function(){closeSidebar();openHelp()});
 
@@ -1577,9 +1677,9 @@ drawClock();
 
 /* theme */
 function applyTheme(t){document.documentElement.dataset.theme=t;
-  try{localStorage.setItem("balaboard-theme",t)}catch(e){}}
+  try{localStorage.setItem("cadence-theme",t)}catch(e){}}
 (function(){
-  var saved=null;try{saved=localStorage.getItem("balaboard-theme")}catch(e){}
+  var saved=null;try{saved=localStorage.getItem("cadence-theme")||localStorage.getItem("balaboard-theme")}catch(e){}
   applyTheme(saved||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"));
 })();
 $("themeBtn").addEventListener("click",function(){
@@ -1589,11 +1689,11 @@ $("themeBtn").addEventListener("click",function(){
 /* command palette + shortcuts */
 var COMMANDS=[
  {label:"Add a note (first column)",key:"N",run:function(){
-   var ta=document.querySelector("[data-composer]");if(ta){ta.focus();ta.scrollIntoView({behavior:"smooth",block:"center"})}}},
+   var ta=document.querySelector("[data-composer]");if(ta){ta.focus();ta.scrollIntoView({behavior:scrollBehavior(),block:"center"})}}},
  {label:"Reveal all notes / next phase",key:"R",run:function(){$("nextPhaseBtn").click()}},
  {label:"Open templates (12)",key:"T",run:openTemplates},
  {label:"Group similar notes (local)",key:"G",run:openGroups},
- {label:"Go to action items",key:"A",run:function(){$("actionsSection").scrollIntoView({behavior:"smooth"})}},
+ {label:"Go to action items",key:"A",run:function(){$("actionsSection").scrollIntoView({behavior:scrollBehavior()})}},
  {label:"Copy summary (Markdown)",key:"C",run:copySummary},
  {label:"Copy invite text",key:"I",run:function(){copyText(inviteText(),"Invite text copied.")}},
  {label:"Start / pause timer",key:"Space",run:function(){$("timerToggle").click()}},
@@ -1601,7 +1701,7 @@ var COMMANDS=[
  {label:"New blank board",key:"",run:startBlank},
  {label:"Restore example board",key:"",run:restoreExample},
  {label:"Keyboard shortcuts",key:"?",run:openHelp},
- {label:"Search notes",key:"/",run:function(){$("noteSearch").focus();$("noteSearch").scrollIntoView({behavior:"smooth",block:"center"})}},
+ {label:"Search notes",key:"/",run:function(){$("noteSearch").focus();$("noteSearch").scrollIntoView({behavior:scrollBehavior(),block:"center"})}},
  {label:"Sort columns by votes",key:"S",run:function(){$("sortVotes").click()}},
  {label:"Lock / unlock board (facilitator)",key:"L",run:toggleLock},
  {label:"Reset all votes (facilitator)",key:"",run:resetVotes},
