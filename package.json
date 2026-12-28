@@ -7,7 +7,7 @@
     "dev": "vite --port 5175 --host 0.0.0.0",
     "server": "node server/syncServer.js",
     "start": "node server/syncServer.js",
-    "build": "vite build",
+    "build": "mkdir -p dist && cp index.html dist/index.html",
     "preview": "vite preview"
   },
   "dependencies": {
