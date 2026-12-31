@@ -41,7 +41,7 @@ function transformFor(state, clientId) {
   if (!state || state.phase !== 'reflect' || !Array.isArray(state.notes)) return state;
   const copy = JSON.parse(JSON.stringify(state));
   copy.notes = copy.notes.map(n => (n.authorId === clientId || n.authorId === 'me') ? n : {
-    ...n, body: 'Private note', author: 'Private', authorId: 'private',
+    ...n, body: 'Private note', text: 'Private note', author: 'Private', authorId: 'private',
     votes: 0, myVotes: 0, baseVotes: 0, votesBy: {}, masked: true,
   });
   return copy;
