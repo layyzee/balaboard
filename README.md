@@ -1,50 +1,52 @@
-# Cadence
+<div align="center">
 
-Retrospectives that improve — by Balaji Palani.
+<a href="https://balaboard.onrender.com"><img src="assets/header.svg" width="100%" alt="Cadence" /></a>
 
-Live: https://balaboard.onrender.com
+[![Live](https://img.shields.io/badge/Live-balaboard.onrender.com-7c3aed?style=for-the-badge)](https://balaboard.onrender.com)
+[![Realtime](https://img.shields.io/badge/Real--time-WebSocket_sync-0f172a?style=for-the-badge)](#how-it-works)
+[![Cost](https://img.shields.io/badge/Runs_on-₹0_free_tiers-0f172a?style=for-the-badge)](#honest-status)
 
-A facilitated retrospective canvas, the way retros actually run:
-Previous actions → Icebreaker → Silent brainstorm (private stickies,
-synced 15-minute timer) → Reveal & group (drag stickies, theme labels,
-merge duplicates) → Vote (5 each, anonymous by default) → Discuss
-(safety check, 5 Whys + fishbone-lite root cause) → Actions (owner +
-due, carried into the next retro) → Star of the Sprint → Markdown
-summary for Jira/Confluence/Apex Pages.
+</div>
 
-The board is a real canvas: pan/zoom, unlimited movable stickies,
-add/rename sections, theme labels, and screenshot drop/paste (e.g. a
-Jira/Apex burndown or velocity chart, client-compressed, max 6 per
-board). Templates: Went well/To improve/Ideas, 4 Ls, Mad/Sad/Glad,
-Start/Stop/Continue, Starfish, Sailboat, DAKI, KALM, Timeline, blank.
-A labelled example retro is separate — a real retro always starts empty.
+Retrospective whiteboard for Agile teams. Join with your name and role, reflect privately, reveal together, vote, and turn notes into owned actions.
 
-## Live rooms, roles & privacy
+## ✨ What it does
 
-- Facilitator creates a room and gets an unguessable facilitator token
-  (kept in their browser); guests join name-only via the invite link
-  (`?room=CAD-XXXXXXXX`) — no account.
-- Sync is operation-based over WebSocket (note/section/image/vote/phase
-  ops), validated server-side per role and phase. Phase changes, timers
-  and settings are facilitator-only, enforced on the server.
-- During silent brainstorm the server withholds other people's stickies
-  per-recipient (text and author never leave the server until reveal).
-  Anonymous voting exposes only totals.
-- Live cursors with names, presence, follow-the-facilitator view,
-  reconnect with resync, bad-code error page with input preserved.
+- **Real multi-user rooms** — shareable `?room=` links, live presence, reconnect handling
+- **Reflect → Reveal → Vote → Actions** — a proper retro flow, not just a sticky-note canvas
+- **Private reflection, enforced by the server** — during Reflect, other people's note text, author and votes are withheld server-side, not just hidden in the UI
+- **12 templates** — Quick Retro, Sailboat, Starfish, Mad Sad Glad, 4Ls, Rose Thorn Bud, Start Stop Continue, DAKI, Plus Delta, KALM, Hot Air Balloon, Mountain Climb
+- **Facilitator & participant roles** — phase changes are facilitator-only, enforced server-side
+- **5-dot voting budget**, timer, note grouping
+- **Honest exports** — Markdown, CSV, PNG, JSON of exactly what's on the board
+- **Mobile layout** — join from your phone in the room
 
-## Honest limits (₹0 free tier)
+## 🧭 How it works
 
-Rooms are in-memory on Render free tier and expire 2 hours after
-everyone leaves; there is no database configured on the service, so
-nothing is durable server-side. Past retros and carried actions persist
-in the facilitator's browser (`localStorage`); export the Markdown
-summary for the record. First load after a quiet spell can take a few
-seconds while the free server wakes. Images are capped (6/board,
-compressed) to protect free-tier bandwidth. Apex/Jira/Slack push is not
-built — copy the Markdown summary instead; nothing is sent anywhere.
+Create a room, share the link, everyone joins with a name and role. Notes stay private until the facilitator reveals them — that's when the real conversation starts. Vote with your 5 dots, then convert the top items into action items with owners.
 
-Run locally: `npm install && npm run build && npm start`, then open the
-printed port. Tests: `npm test` (two-client WebSocket protocol test:
-facilitator token, guest join, private-note masking, reveal, vote
-limit, phase gate).
+## 🧭 Honest status
+
+- Rooms are **ephemeral by design** and live in server memory on a free tier — a restart clears them. Export before you leave. Don't put secrets in a retro.
+- Room codes are short for easy sharing; treat the link like a meeting invite, not a password.
+- No AI key, no fake integrations, no cost.
+
+## 🛠️ Stack
+
+React · Vite · Tailwind CSS · Node.js · WebSockets (`ws`) · Render (free tier)
+
+## ▶️ Run locally
+
+```bash
+npm install
+npm start   # app + sync server
+```
+
+---
+
+<div align="center">
+
+Built by **[Balaji Palani](https://github.com/layyzee)** — Senior Scrum Master who still reads the code.<br/>
+[🖥️ Balaji OS portfolio](https://layyzee.github.io/) · [💼 LinkedIn](https://www.linkedin.com/in/balajipalani92)
+
+</div>
