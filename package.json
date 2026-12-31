@@ -1,15 +1,4 @@
 {
-  "name": "cadence",
-  "private": true,
-  "version": "2.0.0",
-  "type": "module",
-  "scripts": {
-    "dev": "vite --port 5175 --host 0.0.0.0",
-    "server": "node server/syncServer.js",
-    "start": "node server/syncServer.js",
-    "build": "mkdir -p dist && cp index.html dist/index.html",
-    "preview": "vite preview"
-  },
   "dependencies": {
     "@vitejs/plugin-react": "^5.2.0",
     "autoprefixer": "^10.4.18",
@@ -22,5 +11,17 @@
     "tailwindcss": "^3.4.1",
     "vite": "^8.4.6",
     "ws": "^8.23.0"
-  }
+  },
+  "name": "cadence",
+  "private": true,
+  "scripts": {
+    "build": "mkdir -p dist && cp index.html dist/index.html",
+    "dev": "vite --port 5175 --host 0.0.0.0",
+    "preview": "vite preview",
+    "server": "node server/syncServer.js",
+    "start": "node server/syncServer.js",
+    "test": "node --test tests/sync.test.mjs"
+  },
+  "type": "module",
+  "version": "2.0.0"
 }
